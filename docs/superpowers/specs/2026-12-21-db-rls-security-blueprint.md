@@ -583,6 +583,8 @@ $$;
 CREATE OR REPLACE FUNCTION public.trg_tasks_sync_milestone()
 RETURNS trigger
 LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 BEGIN
   IF TG_OP = 'DELETE' THEN
@@ -795,7 +797,6 @@ LANGUAGE plpgsql
 AS $$
 DECLARE
   v_valid_ids uuid[];
-  v_bad_id    uuid;
 BEGIN
   IF TG_OP = 'DELETE' THEN
     IF OLD.status = 'published' THEN
@@ -818,19 +819,18 @@ BEGIN
       USING ERRCODE = '42501';
   END IF;
 
-  -- Validate featured_deliverable_ids only reference leadership_visible deliverables present in leadership_payload
+  -- Validate featured_deliverable_ids contains no NULLs and references only leadership_visible deliverables in leadership_payload
   IF array_length(NEW.featured_deliverable_ids, 1) IS NOT NULL THEN
     SELECT COALESCE(array_agg((d->>'id')::uuid), '{}')
     INTO v_valid_ids
     FROM jsonb_array_elements(COALESCE(NEW.leadership_payload->'deliverables', '[]'::jsonb)) d;
 
-    SELECT fid INTO v_bad_id
-    FROM unnest(NEW.featured_deliverable_ids) fid
-    WHERE NOT (fid = ANY(v_valid_ids))
-    LIMIT 1;
-
-    IF v_bad_id IS NOT NULL THEN
-      RAISE EXCEPTION 'featured_deliverable_ids contains ID % not present in leadership_payload.deliverables', v_bad_id
+    IF EXISTS (
+      SELECT 1
+      FROM unnest(NEW.featured_deliverable_ids) fid
+      WHERE fid IS NULL OR NOT (fid = ANY(v_valid_ids))
+    ) THEN
+      RAISE EXCEPTION 'featured_deliverable_ids contains NULL or an ID not present in leadership_payload.deliverables'
         USING ERRCODE = '23514';
     END IF;
   END IF;
@@ -906,7 +906,7 @@ BEGIN
   IF auth.uid() IS NOT NULL THEN
     v_caller_role := public.current_user_role();
 
-    IF TG_OP = 'UPDATE' AND v_caller_role <> 'admin' THEN
+    IF TG_OP = 'UPDATE' AND v_caller_role IS DISTINCT FROM 'admin' THEN
       IF NEW.role IS DISTINCT FROM OLD.role
          OR NEW.viewer_tier IS DISTINCT FROM OLD.viewer_tier
          OR NEW.email IS DISTINCT FROM OLD.email
@@ -959,8 +959,11 @@ BEGIN
 
     IF auth.uid() IS NOT NULL THEN
       v_caller_role := public.current_user_role();
+      IF v_caller_role IS NULL THEN
+        RAISE EXCEPTION 'Forbidden: active user account required'
+          USING ERRCODE = '42501';
       -- Viewers may edit ONLY their own comment body (cannot flip is_resolved or is_followup_flag)
-      IF v_caller_role = 'viewer' THEN
+      ELSIF v_caller_role = 'viewer' THEN
         IF NEW.is_resolved IS DISTINCT FROM OLD.is_resolved
            OR NEW.is_followup_flag IS DISTINCT FROM OLD.is_followup_flag
            OR NEW.visibility IS DISTINCT FROM OLD.visibility THEN
@@ -1276,7 +1279,7 @@ GRANT EXECUTE ON FUNCTION public.get_team_roster() TO authenticated;
 -- colleague display names (`owner_id`, `author_id`, `checked_by`, `performed_by`, `created_by`) via `supabase.rpc('get_team_roster')`
 -- rather than direct PostgREST `profiles(...)` foreign-key joins. (Historical snapshots already embed `*_name` in `leadership_payload`.)
 
--- Storage deletion guard: returns true if an object path is referenced by any captured deliverable or published snapshot
+-- Storage deletion guard: returns true if an object path is referenced by any captured deliverable or published snapshot (fail-closed true for non-team roles)
 CREATE OR REPLACE FUNCTION public.is_deliverable_object_captured(p_object_path text)
 RETURNS boolean
 LANGUAGE sql
@@ -1284,29 +1287,33 @@ STABLE
 SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $$
-  SELECT
-    EXISTS (
-      SELECT 1 FROM public.deliverables d
-      WHERE d.captured_in_snapshot_id IS NOT NULL
-        AND (d.image_path = p_object_path OR d.before_image_path = p_object_path)
+  SELECT CASE
+    WHEN COALESCE(public.current_user_role(), '') IN ('admin', 'editor') THEN (
+      EXISTS (
+        SELECT 1 FROM public.deliverables d
+        WHERE d.captured_in_snapshot_id IS NOT NULL
+          AND (d.image_path = p_object_path OR d.before_image_path = p_object_path)
+      )
+      OR EXISTS (
+        SELECT 1 FROM public.weekly_snapshots ws
+        WHERE ws.status = 'published'
+          AND EXISTS (
+            SELECT 1 FROM jsonb_array_elements(COALESCE(ws.leadership_payload->'deliverables', '[]'::jsonb)) d
+            WHERE d->>'image_path' = p_object_path OR d->>'before_image_path' = p_object_path
+          )
+      )
+      OR EXISTS (
+        SELECT 1 FROM public.weekly_snapshots ws
+        JOIN public.snapshot_internal_notes sin ON sin.snapshot_id = ws.id
+        WHERE ws.status = 'published'
+          AND EXISTS (
+            SELECT 1 FROM jsonb_array_elements(COALESCE(sin.internal_payload->'deliverables', '[]'::jsonb)) d
+            WHERE d->>'image_path' = p_object_path OR d->>'before_image_path' = p_object_path
+          )
+      )
     )
-    OR EXISTS (
-      SELECT 1 FROM public.weekly_snapshots ws
-      WHERE ws.status = 'published'
-        AND EXISTS (
-          SELECT 1 FROM jsonb_array_elements(COALESCE(ws.leadership_payload->'deliverables', '[]'::jsonb)) d
-          WHERE d->>'image_path' = p_object_path OR d->>'before_image_path' = p_object_path
-        )
-    )
-    OR EXISTS (
-      SELECT 1 FROM public.weekly_snapshots ws
-      JOIN public.snapshot_internal_notes sin ON sin.snapshot_id = ws.id
-      WHERE ws.status = 'published'
-        AND EXISTS (
-          SELECT 1 FROM jsonb_array_elements(COALESCE(sin.internal_payload->'deliverables', '[]'::jsonb)) d
-          WHERE d->>'image_path' = p_object_path OR d->>'before_image_path' = p_object_path
-        )
-    );
+    ELSE true
+  END;
 $$;
 
 REVOKE ALL ON FUNCTION public.is_deliverable_object_captured(text) FROM PUBLIC;
@@ -1997,7 +2004,7 @@ DECLARE
   v_snapshot_id        uuid;
   v_is_new             boolean := false;
 BEGIN
-  IF public.current_user_role() NOT IN ('admin', 'editor') THEN
+  IF COALESCE(public.current_user_role(), '') NOT IN ('admin', 'editor') THEN
     RAISE EXCEPTION 'Forbidden: admin or editor role required' USING ERRCODE = '42501';
   END IF;
 
@@ -2141,7 +2148,7 @@ DECLARE
   v_carried_tasks       integer := 0;
   v_carried_issues      integer := 0;
 BEGIN
-  IF public.current_user_role() NOT IN ('admin', 'editor') THEN
+  IF COALESCE(public.current_user_role(), '') NOT IN ('admin', 'editor') THEN
     RAISE EXCEPTION 'Forbidden: admin or editor role required' USING ERRCODE = '42501';
   END IF;
 
@@ -2299,7 +2306,7 @@ DECLARE
   v_new_cycle_id   uuid;
   v_cloned_count   integer := 0;
 BEGIN
-  IF public.current_user_role() NOT IN ('admin', 'editor') THEN
+  IF COALESCE(public.current_user_role(), '') NOT IN ('admin', 'editor') THEN
     RAISE EXCEPTION 'Forbidden: admin or editor role required' USING ERRCODE = '42501';
   END IF;
 
@@ -2378,7 +2385,7 @@ GRANT EXECUTE ON FUNCTION public.clone_cycle(uuid, text, boolean) TO authenticat
 ### 5.5 Routine Run Auto-Initialization Pattern (`public.ensure_weekly_routine_run`)
 
 To support Weekly Routine Log creation without duplicating runs, mutating past template steps, or allowing `viewer` writes:
-- `public.ensure_weekly_routine_run(p_template_id uuid, p_week_key text DEFAULT NULL)` runs as **`SECURITY INVOKER`** (subject to RLS) **and** explicitly asserts `public.current_user_role() IN ('admin', 'editor')` (raising `42501` for `viewer`).
+- `public.ensure_weekly_routine_run(p_template_id uuid, p_week_key text DEFAULT NULL)` runs as **`SECURITY INVOKER`** (subject to RLS), explicitly asserts `COALESCE(public.current_user_role(), '') IN ('admin', 'editor')` (raising `42501` for `viewer` or deactivated users), and rejects inactive templates (`is_active = false`, `22023`).
 - Executes an idempotent `INSERT INTO public.routine_runs (...) SELECT ... FROM public.routine_templates ... ON CONFLICT (template_id, week_key) DO NOTHING`, projecting each template step into `step_states` as `{"step_id": s->>'id', "order": (s->>'order')::int, "title": s->>'title', "is_required": COALESCE((s->>'is_required')::boolean, true), "checked": false, "checked_at": null, "checked_by": null}`.
 - `viewer` page loads NEVER invoke `ensure_weekly_routine_run`; when no run exists yet, the UI displays a read-only `pending` placeholder derived from the active template.
 
