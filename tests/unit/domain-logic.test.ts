@@ -7,6 +7,7 @@ import {
   getWeekBounds,
   formatThaiWeekRange,
   formatWeekLabel,
+  recentWeekKeys,
 } from '@/lib/domain/iso-week';
 import { isCarryOverEligible } from '@/lib/domain/carry-over';
 import { buildLiveWeeklyDiff } from '@/lib/domain/weekly-diff';
@@ -94,6 +95,12 @@ describe('ISO week edge cases (Bangkok)', () => {
     expect(computeIssueAgeDays('2026-12-20T23:30:00+07:00', ref)).toBe(1);
     expect(computeIssueAgeDays('2026-12-14T10:00:00+07:00', ref)).toBe(7);
     expect(computeIssueAgeDays('2026-12-22T10:00:00+07:00', ref)).toBe(0);
+  });
+
+  it('lists recent week keys across the 53-week year boundary', () => {
+    expect(recentWeekKeys('2027-W02', 4)).toEqual(['2026-W52', '2026-W53', '2027-W01', '2027-W02']);
+    expect(recentWeekKeys('2026-W52', 12)).toHaveLength(12);
+    expect(recentWeekKeys('2026-W52', 12)[0]).toBe('2026-W41');
   });
 
   it('formats Thai week ranges within and across months and years', () => {

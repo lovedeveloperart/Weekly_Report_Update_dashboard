@@ -85,3 +85,9 @@ export function formatWeekLabel(weekKey: string): string {
   const { weekStart, weekEnd } = getWeekBounds(weekKey);
   return `${weekKey} · ${formatThaiWeekRange(weekStart, weekEnd)}`;
 }
+
+/** The `n` week keys ending at `weekKey` (oldest first), crossing year boundaries correctly. */
+export function recentWeekKeys(weekKey: string, n: number): string[] {
+  const monday = new Date(`${getWeekBounds(weekKey).weekStart}T12:00:00+07:00`).getTime();
+  return Array.from({ length: n }, (_, i) => getBangkokIsoWeek(new Date(monday - (n - 1 - i) * 7 * 86_400_000)).weekKey);
+}

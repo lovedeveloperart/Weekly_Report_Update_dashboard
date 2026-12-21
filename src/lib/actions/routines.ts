@@ -89,3 +89,44 @@ export async function updateRoutineTemplateAction(input: z.input<typeof routineT
   revalidatePath('/', 'layout');
   return ok(null);
 }
+
+/**
+ * Bring a still-pending run in line with the current template after a template edit, keeping the
+ * ticks of steps that still exist. Runs that are already completed/skipped are never touched.
+ */
+export async function syncPendingRunWithTemplateAction(input: { run_id: string }): Promise<ActionResult> {
+  const parsed = z.object({ run_id: z.guid() }).safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const s = await actionSession();
+  if (!s) return SIGNED_OUT;
+  const { data: run } = await s.supabase.from('routine_runs').select('id, status, template_id, step_states').eq('id', parsed.data.run_id).maybeSingle();
+  if (!run) return notAllowed;
+  if (run.status !== 'pending') return { ok: false, error: 'อัปเดตได้เฉพาะรอบที่ยังไม่ทำ' };
+  const { data: tpl } = await s.supabase.from('routine_templates').select('steps').eq('id', run.template_id).maybeSingle();
+  if (!tpl) return notAllowed;
+  const previous = new Map((run.step_states as unknown as RoutineStepState[]).map((st) => [st.step_id, st]));
+  const steps = (tpl.steps as unknown as { id: string; order: number; title: string; is_required?: boolean }[])
+    .slice()
+    .sort((a, b) => a.order - b.order)
+    .map((st) => {
+      const old = previous.get(st.id);
+      return {
+        step_id: st.id,
+        order: st.order,
+        title: st.title,
+        is_required: st.is_required ?? true,
+        checked: old?.checked ?? false,
+        checked_at: old?.checked_at ?? null,
+        checked_by: old?.checked_by ?? null,
+      };
+    });
+  const { data, error } = await s.supabase
+    .from('routine_runs')
+    .update({ step_states: steps as unknown as never })
+    .eq('id', run.id)
+    .select('id');
+  if (error) return dbError(error);
+  if (!data?.length) return notAllowed;
+  revalidatePath('/', 'layout');
+  return ok(null);
+}
