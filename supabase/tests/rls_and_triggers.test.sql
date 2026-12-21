@@ -6,6 +6,22 @@
 
 BEGIN;
 
+-- pgTAP wrapper: the DO block below raises on the first failed assertion; reaching pass() means every assertion held.
+CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
+SELECT plan(1);
+
+-- Isolate from seed data: drop existing snapshot rows inside this rolled-back transaction so fixed week keys never collide.
+ALTER TABLE public.weekly_snapshots DISABLE TRIGGER USER;
+ALTER TABLE public.snapshot_internal_notes DISABLE TRIGGER USER;
+DELETE FROM public.action_items WHERE snapshot_id IS NOT NULL;
+DELETE FROM public.snapshot_internal_notes;
+UPDATE public.tasks SET captured_in_snapshot_id = NULL WHERE captured_in_snapshot_id IS NOT NULL;
+UPDATE public.issues SET captured_in_snapshot_id = NULL WHERE captured_in_snapshot_id IS NOT NULL;
+UPDATE public.deliverables SET captured_in_snapshot_id = NULL WHERE captured_in_snapshot_id IS NOT NULL;
+DELETE FROM public.weekly_snapshots;
+ALTER TABLE public.snapshot_internal_notes ENABLE TRIGGER USER;
+ALTER TABLE public.weekly_snapshots ENABLE TRIGGER USER;
+
 -- Test fixture UUIDs
 DO $$
 DECLARE
@@ -263,6 +279,7 @@ BEGIN
   IF NOT v_caught THEN RAISE EXCEPTION 'T-08 FAILED: editor archived workstream'; END IF;
 
   -- T-08: editor cannot delete captured storage object (0 rows affected via RLS)
+  PERFORM set_config('storage.allow_delete_query', 'true', true); -- what the Storage API sets; RLS still applies
   DELETE FROM storage.objects WHERE bucket_id = 'deliverables' AND name = v_obj_cap_path;
   GET DIAGNOSTICS v_cnt = ROW_COUNT;
   IF v_cnt <> 0 THEN RAISE EXCEPTION 'T-08 FAILED: editor deleted captured storage object'; END IF;
@@ -331,6 +348,7 @@ BEGIN
   PERFORM set_config('request.jwt.claim.sub', v_admin_id::text, true);
   PERFORM set_config('request.jwt.claims', jsonb_build_object('sub', v_admin_id, 'role', 'authenticated')::text, true);
   EXECUTE 'SET LOCAL ROLE authenticated';
+  PERFORM set_config('storage.allow_delete_query', 'true', true); -- what the Storage API sets; RLS still applies
   DELETE FROM storage.objects WHERE bucket_id = 'deliverables' AND name = v_obj_cap_path;
   GET DIAGNOSTICS v_cnt = ROW_COUNT;
   IF v_cnt <> 1 THEN RAISE EXCEPTION 'Admin Emergency Purge FAILED: deleted % rows', v_cnt; END IF;
@@ -341,5 +359,8 @@ BEGIN
   RAISE NOTICE 'ALL RLS, TRIGGER & STORAGE ASSERTIONS PASSED (T-01..T-10, T-13, T-15, RF-4)';
 END;
 $$;
+
+SELECT pass('RLS, trigger and storage assertions (T-01..T-10, T-13, T-15, RF-4)');
+SELECT * FROM finish();
 
 ROLLBACK;

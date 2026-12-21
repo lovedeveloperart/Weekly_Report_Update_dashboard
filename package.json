@@ -1,0 +1,21 @@
+{
+  "name": "cadence",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset",
+    "test:db": "supabase test db",
+    "db:types": "supabase gen types typescript --local > src/types/supabase.generated.ts"
+  },
+  "devDependencies": {
+    "supabase": "^2.122.1"
+  }
+}
