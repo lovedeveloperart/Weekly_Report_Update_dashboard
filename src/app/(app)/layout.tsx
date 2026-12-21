@@ -5,6 +5,7 @@ import { isSupabaseUnavailable, timeoutSignal } from '@/lib/supabase/availabilit
 import { AppShell, type ShellWorkstream } from '@/components/layout/app-shell';
 import { MeetingModeProvider } from '@/components/layout/meeting-mode-context';
 import { SupabasePauseNotice } from '@/components/ui/supabase-pause-notice';
+import { isMeetingModeRequest } from '@/lib/meeting-mode-server';
 import type { Profile } from '@/types/database';
 
 /** Authenticated frame: loads the caller's profile, nav workstreams and workspace settings (RLS-scoped). */
@@ -48,7 +49,11 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
   if (!profile || !profile.is_active) redirect('/auth/sign-out?reason=inactive');
 
   return (
-    <MeetingModeProvider defaultView={profile.default_view} defaultMaskAliases={settingsRes.data?.default_mask_aliases ?? true}>
+    <MeetingModeProvider
+      defaultView={profile.default_view}
+      defaultMaskAliases={settingsRes.data?.default_mask_aliases ?? true}
+      initialMeetingMode={await isMeetingModeRequest()}
+    >
       <AppShell
         profile={profile}
         workstreams={(workstreamsRes.data ?? []) as ShellWorkstream[]}

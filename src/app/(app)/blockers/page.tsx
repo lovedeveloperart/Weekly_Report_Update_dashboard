@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { loadRoster } from '@/lib/supabase/roster';
 import { NAV_LABELS } from '@/lib/domain/glossary';
+import { isMeetingModeRequest, leadershipOnly } from '@/lib/meeting-mode-server';
 import { PageBody, PageHeader } from '@/components/layout/page-header';
 import { BlockersHubView, type HubActionItem, type HubIssue } from '@/components/blockers/blockers-hub-view';
 
@@ -30,7 +31,8 @@ export default async function BlockersPage() {
     origin_week_key: (weekly_snapshots as { week_key: string } | null)?.week_key ?? null,
   })) as HubActionItem[];
   // The embedded workstreams(status) column only filters out archived workstreams; drop it.
-  const blockers = (issues ?? []).map((row) => {
+  const meeting = await isMeetingModeRequest();
+  const blockers = leadershipOnly(issues, meeting).map((row) => {
     const { workstreams, ...issue } = row;
     void workstreams;
     return issue;

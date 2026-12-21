@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Check, Eye, EyeOff, FileDown, Link2, Lock, Presentation, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Eye, EyeOff, FileDown, Link2, Lock, Presentation } from 'lucide-react';
 import type { SnapshotCycleEntity, TeamRosterMember, ViewMode } from '@/types/database';
 import { formatCycleEntityLabel } from '@/lib/domain/alias-mask';
 import { formatDateTime } from '@/lib/domain/datetime';
@@ -23,12 +23,17 @@ import { Modal } from '@/components/ui/modal';
 import { StatusPill } from '@/components/ui/status-pill';
 import { cx } from '@/components/ui/tone';
 import { FollowupBanner, type BannerItem } from './followup-banner';
+import { MeetingModeBar } from './meeting-mode-bar';
+import { MeetingModeDock } from './meeting-mode-dock';
 import { SnapshotDraftControls, type ControlsSnapshot } from './snapshot-draft-controls';
 import { WeekSelector, type WeekOption } from './week-selector';
 import { WeeklyDiffColumns } from './weekly-diff-columns';
 import { WorkstreamHealthGrid } from './workstream-health-grid';
 
 type Deliv = ViewPayload['deliverables'][number];
+
+/** Presentation anchors stepped through with ←/→ in Meeting Mode (§5.2). */
+const SECTIONS = ['Follow-up & Weekly Headline', 'Workstreams Overview', 'Visual Deliverables', 'Weekly Diff & Blockers', 'Cadence & Comments'];
 
 export interface WeeklyReviewProps {
   mode: 'live' | 'draft' | 'published';
@@ -56,6 +61,18 @@ export function WeeklyReviewView(props: WeeklyReviewProps) {
   const { meetingMode, setMeetingMode, maskAliases, toggleMaskAliases, viewMode, setViewMode } = useMeetingMode();
   const canEdit = profile.role === 'admin' || profile.role === 'editor';
   const [lightbox, setLightbox] = useState<Deliv | null>(null);
+  const [section, setSection] = useState(0);
+  const sectionCount = SECTIONS.length;
+  const goTo = useCallback((i: number) => {
+    const next = Math.max(0, Math.min(SECTIONS.length - 1, i));
+    document.querySelector(`[data-present-section="${next}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setSection(next);
+  }, []);
+  useEffect(() => {
+    if (!meetingMode) setSection(0);
+  }, [meetingMode]);
+  const sectionClass = (i: number) =>
+    cx('flex flex-col gap-6 scroll-mt-24 [.meeting-mode_&]:gap-8', meetingMode && section === i && 'border-l-2 border-l-accent pl-4 -ml-[18px]');
 
   const payload = useMemo(() => projectMeetingSafeView(props.payload, { meetingMode }), [props.payload, meetingMode]);
   const diff = useMemo(() => buildDiffFromPayload(payload, viewMode), [payload, viewMode]);
@@ -80,17 +97,11 @@ export function WeeklyReviewView(props: WeeklyReviewProps) {
         <div className="mx-auto flex max-w-[var(--content-max)] flex-wrap items-center gap-x-4 gap-y-2 px-6 py-2.5 lg:px-8 [.meeting-mode_&]:max-w-[var(--content-max-meeting)]">
           <h1 className="text-[18px] font-semibold leading-[1.35] text-ink-primary">Weekly Review</h1>
           {meetingMode ? (
-            <span className="font-mono text-[13px] tabular-nums text-ink-secondary">{formatWeekLabel(weekKey)}</span>
+            <MeetingModeBar weekLabel={formatWeekLabel(weekKey)} isDraft={mode === 'draft'} sectionIndex={section} sectionCount={sectionCount} sectionLabel={SECTIONS[section]} />
           ) : (
             <WeekSelector weeks={props.weeks} selected={mode === 'live' ? 'live' : weekKey} liveWeekKey={props.liveWeekKey} />
           )}
           <div className="ml-auto flex flex-wrap items-center gap-2">
-            {meetingMode ? (
-              <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-ok-border bg-ok-bg px-2 py-1 text-[12.5px] text-ok-ink">
-                <ShieldCheck size={14} strokeWidth={1.5} aria-hidden="true" />
-                {mode === 'draft' ? 'Draft Preview' : 'Meeting Safe'} · ซ่อน Internal แล้ว
-              </span>
-            ) : null}
             <Segmented<ViewMode>
               label="มุมมอง"
               value={viewMode}
@@ -140,6 +151,7 @@ export function WeeklyReviewView(props: WeeklyReviewProps) {
           <p className="rounded-[6px] border border-warn-border bg-warn-bg px-4 py-2 text-[13px] text-warn-ink">{MICROCOPY.meetingModeDraftBanner}</p>
         ) : null}
 
+        <div data-present-section="0" className={sectionClass(0)}>
         <FollowupBanner items={props.actionItems} canEdit={canEdit} viewMode={viewMode} />
 
         <section data-present-anchor="headline" className="rounded-[8px] border border-border-default border-l-[3px] border-l-accent bg-surface px-5 py-4">
@@ -166,12 +178,14 @@ export function WeeklyReviewView(props: WeeklyReviewProps) {
           ) : null}
         </section>
 
-        <section data-present-anchor="workstreams" className="flex flex-col gap-3">
+        </div>
+
+        <section data-present-anchor="workstreams" data-present-section="1" className={cx('flex flex-col gap-3 scroll-mt-24', meetingMode && section === 1 && 'border-l-2 border-l-accent pl-4 -ml-[18px]')}>
           <p className="eyebrow-en">Workstreams overview ({payload.workstreams.length})</p>
           <WorkstreamHealthGrid workstreams={payload.workstreams} viewMode={viewMode} />
         </section>
 
-        <section data-present-anchor="deliverables" className="flex flex-col gap-3">
+        <section data-present-anchor="deliverables" data-present-section="2" className={cx('flex flex-col gap-3 scroll-mt-24', meetingMode && section === 2 && 'border-l-2 border-l-accent pl-4 -ml-[18px]')}>
           <div className="flex items-center justify-between">
             <p className="eyebrow-en">
               {viewMode === 'executive' ? 'Featured deliverables' : 'Visual deliverables'} ({deliverables.length})
@@ -225,11 +239,12 @@ export function WeeklyReviewView(props: WeeklyReviewProps) {
           )}
         </section>
 
-        <section data-present-anchor="diff" className="flex flex-col gap-3">
+        <section data-present-anchor="diff" data-present-section="3" className={cx('flex flex-col gap-3 scroll-mt-24', meetingMode && section === 3 && 'border-l-2 border-l-accent pl-4 -ml-[18px]')}>
           <p className="eyebrow-en">Weekly diff · เสร็จแล้ว / ค้างต่อ / ติดขัด</p>
           <WeeklyDiffColumns {...diff} viewMode={viewMode} />
         </section>
 
+        <div data-present-section="4" className={sectionClass(4)}>
         {viewMode === 'operational' ? <CadenceAccordion payload={payload} maskAliases={maskAliases} /> : null}
 
         {snapshot && mode !== 'live' ? (
@@ -239,7 +254,10 @@ export function WeeklyReviewView(props: WeeklyReviewProps) {
             </EditorialCard>
           </section>
         ) : null}
+        </div>
       </div>
+
+      {meetingMode ? <MeetingModeDock sectionIndex={section} sectionCount={sectionCount} onPrev={() => goTo(section - 1)} onNext={() => goTo(section + 1)} /> : null}
 
       {lightbox ? (
         <Modal title={`${lightbox.workstream_name} · ${lightbox.week_key} · ${lightbox.title}`} onClose={() => setLightbox(null)} width="max-w-[1160px]">

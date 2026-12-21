@@ -10,6 +10,7 @@ import { NAV_LABELS, STATUS_LABELS, STATUS_TONES } from '@/lib/domain/glossary';
 import type { UserRole, ViewMode, ViewerTier, WorkstreamHealth } from '@/types/database';
 import { TONE_DOT, cx } from '@/components/ui/tone';
 import { useMeetingMode } from './meeting-mode-context';
+import { MeetingHotkeys, MeetingModeServerSync } from './meeting-hotkeys';
 
 export interface ShellProfile {
   full_name: string;
@@ -200,11 +201,27 @@ export function AppShell({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const railProps = { profile, workstreams, workspaceName, openBlockerCount, pathname };
 
+  const presentation = (
+    <>
+      <MeetingHotkeys />
+      <MeetingModeServerSync />
+    </>
+  );
+
+  // Hotkeys and the server-veil sync stay mounted at one stable position; remounting them on each
+  // Meeting Mode flip would make the sync treat every change as its first render.
   if (meetingMode) {
-    return <main className="min-h-dvh bg-canvas">{children}</main>;
+    return (
+      <>
+        {presentation}
+        <main className="min-h-dvh bg-canvas">{children}</main>
+      </>
+    );
   }
 
   return (
+    <>
+    {presentation}
     <div className="min-h-dvh bg-canvas lg:grid lg:grid-cols-[var(--rail-width)_1fr]">
       <aside className="sticky top-0 hidden h-dvh overflow-y-auto border-r border-border-default bg-subtle lg:block">
         <Rail {...railProps} />
@@ -245,5 +262,6 @@ export function AppShell({
 
       <main className="min-w-0">{children}</main>
     </div>
+    </>
   );
 }

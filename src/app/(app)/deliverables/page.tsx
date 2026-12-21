@@ -3,6 +3,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { signPathsFromRlsRows } from '@/lib/supabase/signed-urls';
 import { loadRoster, rosterNames } from '@/lib/supabase/roster';
 import { getBangkokIsoWeek } from '@/lib/domain/iso-week';
+import { isMeetingModeRequest, leadershipOnly } from '@/lib/meeting-mode-server';
 import { NAV_LABELS } from '@/lib/domain/glossary';
 import { PageBody, PageHeader } from '@/components/layout/page-header';
 import { DeliverablesGallery, type GalleryDeliverable } from '@/components/deliverables/deliverables-gallery';
@@ -28,7 +29,7 @@ export default async function DeliverablesPage() {
     loadRoster(supabase),
   ]);
 
-  const rows = (deliverables ?? []) as GalleryDeliverable[];
+  const rows = leadershipOnly(deliverables as GalleryDeliverable[], await isMeetingModeRequest());
   // Rows above were read with the caller's JWT, so RLS already authorized every path we sign here.
   const signedUrls = await signPathsFromRlsRows(rows.flatMap((d) => [d.image_path, d.before_image_path]));
   const weeks = recentWeeks();

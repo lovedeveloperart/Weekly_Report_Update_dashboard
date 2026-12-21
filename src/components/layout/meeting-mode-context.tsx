@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { ViewMode } from '@/types/database';
+import { writeMeetingCookie } from '@/lib/meeting-cookie';
 
 interface MeetingModeState {
   meetingMode: boolean;
@@ -30,7 +31,13 @@ export function MeetingModeProvider({
   initialMeetingMode?: boolean;
   children: ReactNode;
 }) {
-  const [meetingMode, setMeetingMode] = useState(initialMeetingMode);
+  const [meetingMode, setMeetingModeState] = useState(initialMeetingMode);
+  // Write the cookie synchronously, before MeetingModeServerSync refreshes Server Components, so the
+  // server-side veil (no team_internal data at all) applies to that very refresh.
+  const setMeetingMode = useCallback((v: boolean) => {
+    writeMeetingCookie(v);
+    setMeetingModeState(v);
+  }, []);
   const [maskAliases, setMaskAliases] = useState(defaultMaskAliases);
   const [viewMode, setViewMode] = useState<ViewMode>(defaultView);
   const toggleMaskAliases = useCallback(() => setMaskAliases((v) => !v), []);
@@ -42,7 +49,7 @@ export function MeetingModeProvider({
 
   const value = useMemo(
     () => ({ meetingMode, setMeetingMode, maskAliases, toggleMaskAliases, viewMode, setViewMode }),
-    [meetingMode, maskAliases, toggleMaskAliases, viewMode],
+    [meetingMode, setMeetingMode, maskAliases, toggleMaskAliases, viewMode],
   );
   return <MeetingModeContext.Provider value={value}>{children}</MeetingModeContext.Provider>;
 }

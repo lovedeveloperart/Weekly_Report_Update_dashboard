@@ -189,3 +189,12 @@
 @media (prefers-reduced-motion: reduce) {
   .skeleton { animation: none; }
 }
+
+/* === Meeting Mode projector legibility (§5.2: body 14 -> 16.5px, KPI 20 -> 26px) ===
+   One proportional zoom keeps every explicit text size, gap and control in step. */
+.meeting-mode main {
+  zoom: 1.18;
+}
+.meeting-mode main .no-zoom {
+  zoom: calc(1 / 1.18);
+}

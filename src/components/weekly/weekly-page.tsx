@@ -18,11 +18,11 @@ export async function renderWeekly(ctx: Ctx, target: { kind: 'live' } | { kind: 
   };
 
   if (target.kind === 'live') {
-    const live = await loadLiveData(ctx.supabase);
+    const live = await loadLiveData(ctx.supabase, ctx.meeting);
     return <WeeklyReviewView {...common} mode="live" weekKey={ctx.liveWeekKey} payload={live.payload} snapshot={null} comments={[]} signedUrls={live.signedUrls} />;
   }
 
-  const data = await loadSnapshotData(ctx.supabase, target.weekKey, ctx.role);
+  const data = await loadSnapshotData(ctx.supabase, target.weekKey, ctx.role, ctx.meeting);
   if (!data) redirect(ctx.role === 'viewer' ? '/weekly' : '/weekly?mode=live');
   return (
     <WeeklyReviewView

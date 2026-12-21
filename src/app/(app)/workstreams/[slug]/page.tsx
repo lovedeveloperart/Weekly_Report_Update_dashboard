@@ -4,6 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { loadRoster, rosterNames } from '@/lib/supabase/roster';
 import { signPathsFromRlsRows } from '@/lib/supabase/signed-urls';
 import { getBangkokIsoWeek, recentWeekKeys } from '@/lib/domain/iso-week';
+import { isMeetingModeRequest, leadershipOnly } from '@/lib/meeting-mode-server';
 import type { CycleDefinition, CycleEntity, EnabledModules, Profile, RoutineRun, RoutineTemplate, Workstream } from '@/types/database';
 import { CommentsThread } from '@/components/comments/comments-thread';
 import { CycleMatrixTab } from '@/components/cycles/cycle-matrix-tab';
@@ -62,12 +63,14 @@ export default async function WorkstreamDetailPage({ params }: { params: Promise
   ]);
 
   const role = roleRes.data as string | null;
+  // Meeting Mode: drop team_internal rows on the server so they never reach the browser.
+  const meeting = await isMeetingModeRequest();
   const canEdit = role === 'admin' || role === 'editor';
   const names = rosterNames(roster);
-  const deliverables = (delivRes.data ?? []) as GalleryDeliverable[];
+  const deliverables = leadershipOnly(delivRes.data as GalleryDeliverable[], meeting);
   const signedUrls = await signPathsFromRlsRows(deliverables.flatMap((d) => [d.image_path, d.before_image_path]));
-  const tasks = taskRes.data ?? [];
-  const issues = issueRes.data ?? [];
+  const tasks = leadershipOnly(taskRes.data, meeting);
+  const issues = leadershipOnly(issueRes.data, meeting);
   const liveList = allWs.data ?? [];
   const idx = liveList.findIndex((w) => w.slug === ws.slug);
   const profile = profileRes.data as Pick<Profile, 'id' | 'role' | 'full_name' | 'viewer_tier'>;
@@ -125,7 +128,7 @@ export default async function WorkstreamDetailPage({ params }: { params: Promise
               targetType="workstream"
               targetId={ws.id}
               workstreamId={ws.id}
-              comments={(commentRes.data ?? []) as never}
+              comments={leadershipOnly(commentRes.data, meeting) as never}
               roster={roster}
               currentProfile={profile}
             />
@@ -141,7 +144,7 @@ export default async function WorkstreamDetailPage({ params }: { params: Promise
         <MilestonesTasksTab
           workstreamId={ws.id}
           workstreamStatus={ws.status}
-          milestones={(msRes.data ?? []) as never}
+          milestones={leadershipOnly(msRes.data, meeting) as never}
           tasks={tasks as never}
           roster={roster}
           canEdit={canEdit && ws.status !== 'archived'}
@@ -163,7 +166,7 @@ export default async function WorkstreamDetailPage({ params }: { params: Promise
         <WeeklyRoutineTab
           workstreamId={ws.id}
           template={tplRes.data as unknown as RoutineTemplate | null}
-          runs12w={(runRes.data ?? []) as unknown as RoutineRun[]}
+          runs12w={leadershipOnly(runRes.data as { visibility: string }[], meeting) as unknown as RoutineRun[]}
           currentWeekKey={weekKey}
           canEdit={canEdit && ws.status !== 'archived'}
           names={names}
@@ -179,7 +182,7 @@ export default async function WorkstreamDetailPage({ params }: { params: Promise
         <CycleMatrixTab
           workstreamId={ws.id}
           cycles={(cycleRes.data ?? []) as unknown as CycleDefinition[]}
-          entities={(entityRes.data ?? []) as unknown as CycleEntity[]}
+          entities={leadershipOnly(entityRes.data as { visibility: string }[], meeting) as unknown as CycleEntity[]}
           canEdit={canEdit && ws.status !== 'archived'}
           names={names}
         />
