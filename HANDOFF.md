@@ -1,108 +1,255 @@
-# Cadence — Agent Handoff Brief (Ready for Claude)
+# Cadence — Handoff (Build complete, Tasks 1–16)
 
-- **Date**: 2026-12-21
-- **Project**: **Cadence** — Internal Team Work-Tracking & Weekly Executive Review Dashboard
-- **User Language**: **Communicate with the user in Thai** (natural Thai + English technical terms). App UI is **Thai + English hybrid** (zero emojis).
-- **GitHub Repository**: `https://github.com/lovedeveloperart/Weekly_Report_Update_dashboard.git` (branch `main`, local author `lovedeveloperart <artpeerapon3@gmail.com>`)
-- **Active Code Workspace (OUTSIDE OneDrive)**: `D:\dev\cadence`
-  - **CRITICAL Windows OneDrive Rule**: Keep all `npm install`, `node_modules/`, `.next/`, `next build`, and `.env.local` strictly inside **`D:\dev\cadence`** (or another non-OneDrive path). Do **NOT** install packages or build inside `d:\OneDrive - Benchachinda Group\follow up by week task` (that folder is only the earlier docs-only clone; OneDrive causes file locks on `node_modules/` & `.next/`).
-
----
-
-## 1. Project Summary
-
-A small internal data/analytics team (**Project Owner** + **Business Analyst**) manages 4 concurrent dashboards and currently prepares manual weekly presentation slides for their **Manager** (operational detail) and **Head of Procurement** (high-level readiness). **Cadence** replaces weekly slides with a calm, editorial, boardroom-grade web application tracking:
-1. **Procurement Dashboard** (`active`) — SAP PO → SQL daily pipeline, Star Schema/Vendor Dim, plus **Weekly Routine Log** (5-step Thai vendor-name cleaning checklist + 12-week consistency strip).
-2. **Partnership Dashboard** (`active`) — Quarterly/annual partner rebate cycle across 10+ distributors via **7-Stage Periodic Cycle Matrix** + non-financial Reconciliation (`not_checked | matched | mismatch`) + **Alias Mask** (`DIST-01`..`DIST-10`).
-3. **IT Asset Data Dashboard** (`maintenance`) — 10+ years of IT hardware/software ownership history.
-4. **Sub-contract Dashboard** (`active`) — Construction subcontracting dashboard currently in development.
+- **Date:** 2026-12-21
+- **Branch:** `claude/great-planck-t8qu5v`. Everything is pushed. It is **not merged into `main` yet**: `main` is still at `f1ed4a8` (specs, plan and SQL only).
+- **User language:** talk to the user in **Thai**, with technical terms in English. The app UI is Thai + English and contains zero emoji.
+- **Previous handoff** (written before the build, by Antigravity): `docs/archive/HANDOFF-2026-12-21-pre-build.md`.
+- **Source of truth:**
+  - Specs: `docs/superpowers/specs/*.md` (4 files)
+  - Plan: `docs/superpowers/plans/2026-12-21-cadence-implementation-plan.md` (16 tasks)
+  - Ops guide: `docs/deployment-runbook.md`
 
 ---
 
-## 2. Locked User Decisions (Approved — Do NOT Reopen)
+## 1. Status at a glance
 
-1. **Architecture & Budget**: **Approach 1 — Next.js 15+ (App Router, TypeScript, Tailwind CSS v4) + Supabase Free Tier (PostgreSQL 15+, Auth, Private Storage, RLS) + Vercel Hobby**. Strictly **$0/month**, zero credit card, strictly **2 cloud accounts** (Vercel + Supabase), zero corporate IT / Entra ID / SAP / Power BI API integration.
-2. **ZERO Financial / Baht Data (Hard Invariant)**: Never store or display baht amounts, PO values, sales totals, rebate percentages, or currency figures anywhere in the schema, JSONB, seed data, UI, or PDF exports. Exact baht math stays exclusively in the owner's company Excel files.
-3. **Auth & Invite = Option A (LOCKED — Option B Rejected)**:
-   - Invite-only **Email + Password (`>= 12` chars) + optional native Supabase TOTP 2FA ONLY**.
-   - Public sign-up **OFF**. Zero custom SMTP, **NO Magic Link**, **NO Email OTP** (do NOT implement `signInWithOtp` or `inviteUserByEmail`).
-   - Admin invites/resets users from `/settings` via `/api/admin/users/*` using `supabaseAdmin.auth.admin.generateLink()` returning an **anti-prefetch safe** app link (`/auth/accept-invite?token_hash=<hashed_token>&type=invite|recovery`) copied manually into Teams/LINE. `GET /auth/accept-invite` renders an inert confirmation button (zero token verification on `GET` so Teams/LINE preview bots & Microsoft Defender Safe Links never burn single-use tokens).
-4. **Viewer Mid-Week Landing = Option A (LOCKED — Option B Rejected)**:
-   - `workspace_settings.viewer_default_landing` is locked via `CHECK (= 'latest_published')`.
-   - Viewers (**Manager**: default `operational`; **Head of Procurement**: default `executive`) land on the **Latest Published Weekly Snapshot** on `/weekly`, with a 1-click **`Live · สัปดาห์นี้`** tab showing strictly `leadership_visible` live progress (falling back to `Live` only when zero snapshots are published). `admin` / `editor` always land on `Live`.
-5. **Visibility, Snapshots & Carry-Over Rules**:
-   - All ISO Mon–Sun weeks (`IYYY-"W"IW`), cutoffs, and `age_days` use **`Asia/Bangkok` (`UTC+07:00`)**.
-   - `tasks.status` separates `backlog` (future roadmap — never appears in Weekly Diff, never increments `carry_over_count`) from active committed work (`todo | in_progress | blocked | done`).
-   - Delta capture (`captured_in_snapshot_id` + Bangkok `cutoff_at`) ensures Friday-evening completions after a mid-week publish are never dropped, and late Monday previous-week drafts cap at Sunday `23:59:59.999+07`.
-   - `carry_over_count` increments ONLY on `todo | in_progress | blocked` tasks (`created_at <= cutoff_at`) and `open | in_progress` issues (`opened_at <= cutoff_at`) across `active` & `maintenance` workstreams (never `backlog`, `done`, `resolved`, or `archived`), guarded by `last_carried_week_key`.
-   - `weekly_snapshots.leadership_payload` (`schema_version: 1`) freezes complete `leadership_visible` operational + executive detail (including BOTH `display_name` and `alias_code` for Partnership rows); `snapshot_internal_notes` (separate table, zero `viewer` RLS) stores editable `notes` + frozen `internal_payload`.
-   - Published snapshots stay `status = 'published'` permanently (triggers lock `leadership_payload` & `internal_payload` and block `DELETE`); post-publish edits allow ONLY `headline`, `featured_deliverable_ids` (rendering source of truth for snapshot featured visuals), `snapshot_internal_notes.notes`, and appending `action_items`/`comments`.
-   - **Meeting Mode** hard-unmounts ALL `team_internal` records and `snapshot_internal_notes` even when `admin`/`editor` previews a `draft`. **Print-to-PDF** (`/weekly/[weekKey]/print`) always strips internal data and omits `display_name` from HTML when `maskAliases=true`.
-   - **Private Storage & Client-Side Redaction**: Bucket `deliverables` (`public = false`, max 5 MB, `image/webp`/`image/png` ONLY — SVG blocked), path `{workstream_id}/{uuid}.webp`, zero direct `viewer` Storage `SELECT`, server-side RLS-checked 15-min Signed URLs (`POST /api/deliverables/signed-urls`, `Cache-Control: private, no-store`), irreversible HTML5 Canvas blur/solid-mask + `<= 1920px` WebP compression BEFORE upload.
-6. **Editorial Non-AI Visual Craft**:
-   - Warm Neutral Light Mode (`#F8F7F4` canvas, `#FFFFFF` surface, `#F2F0EB` subtle, `1px solid #E6E3DC` border, `#1E3A5F` Deep Forest Slate accent, botanical `#15803D` / ochre `#B45309` / brick `#B91C1C` semantic tones).
-   - **Zero** purple/neon gradients, **zero** glassmorphism (`backdrop-filter: blur`), **zero** decorative sparklines/pie charts, **zero** emoji icons (Lucide React `strokeWidth={1.5}` only).
-   - Fonts: `IBM Plex Sans` + `IBM Plex Sans Thai` + `IBM Plex Mono` (`next/font/google`), `tabular-nums`, Thai line-height `>= 1.35` headings / `>= 1.45` controls & tables (`py-[2px]` on truncated cells), zero positive `letter-spacing` on Thai.
+| Area | State |
+|---|---|
+| Implementation plan Tasks 1–16 | **All done**, committed one task per commit (see §5) |
+| Full verification gate | **Green**: SQL 5/5 files · Vitest 17 files / 100 tests · `tsc` · `eslint --max-warnings 0` · `next build` · Playwright 7/7 |
+| Production deployment (Vercel + Supabase cloud) | **Not done.** Only the local Supabase stack has been used (see §9) |
+| Merge to `main` | **Not done.** It needs the user's go-ahead (PR or merge) |
 
 ---
 
-## 3. Completed & QA-Audited Deliverables (Already Committed on `main`)
+## 2. Architecture & tech stack
 
-### Approved Design Specifications (`docs/superpowers/specs/`)
-- `docs/superpowers/specs/2026-12-21-weekly-work-tracker-design.md` — Master Design Spec (User Approved)
-- `docs/superpowers/specs/2026-12-21-db-rls-security-blueprint.md` — Complete 15-table DDL, 9 triggers, RLS matrix, Private Storage, 4 RPCs, Auth Option A, Security Headers, `T-01`..`T-17`
-- `docs/superpowers/specs/2026-12-21-editorial-design-system.md` — Tailwind v4 `@theme` tokens, Anti-AI Charter, screen wireframes, Quick Redact Canvas, Print PDF `@media print`
-- `docs/superpowers/specs/2026-12-21-workflows-and-seed-spec.md` — State machines, seed data spec, Thai+English zero-emoji microcopy glossary, ownership map
+- **Hosting:** Next.js 15 App Router (React 19, TypeScript 6, Tailwind CSS v4) on Vercel Hobby.
+- **Backend:** Supabase Free: Postgres 17 locally (spec says 15+), Auth, a private Storage bucket and RLS on all 15 tables. Strictly 2 cloud accounts and $0/month.
+- **Security lives in the database:**
+  - RLS, triggers and 5 SQL RPCs.
+  - The UI never decides access. It only hides controls.
+  - Server code uses the caller's own JWT (`createServerSupabaseClient`).
+  - The service-role client (`createAdminSupabaseClient`) is used only after an RLS-scoped check: in admin routes, for signing URLs, and in the bootstrap script.
+- **Data flow for the Weekly Review:**
+  - **Live:** the `live_weekly_preview()` RPC calls the same SQL builder that `publish_weekly_snapshot()` uses, so Live shows exactly what would be frozen.
+  - **Snapshots:** read `weekly_snapshots.leadership_payload` (frozen JSONB). Admin/editor also get `snapshot_internal_notes.internal_payload`.
+  - **One renderer for both:** `mergePayloads()` tags internal items as `visibility: 'team_internal'`, and the Meeting Mode veil (`projectMeetingSafeView`) strips them.
+- **Libraries:**
+  - Auth: `@supabase/ssr` with cookie sessions, refreshed in `src/middleware.ts`.
+  - Validation: Zod 4 in `src/lib/validation/schemas.ts`.
+  - Dates: `date-fns` + `@date-fns/tz` (Asia/Bangkok ISO weeks).
+  - Icons: `lucide-react` (strokeWidth 1.5).
+  - Fonts: IBM Plex Sans / Sans Thai / Mono via `next/font`.
+- **Tests:**
+  - Unit and integration: Vitest + Testing Library (jsdom).
+  - SQL: pgTAP through `supabase test db`.
+  - E2E: Playwright against a production build on a freshly reset local DB.
 
-### QA-Approved Implementation Plan (`docs/superpowers/plans/`)
-- `docs/superpowers/plans/2026-12-21-cadence-implementation-plan.md` — 16 TDD tasks across Waves `0 → 1A → 1B → 2 → 3 → 4 → 5`, with all 5 Review Focus failure modes (`RF-1`..`RF-5`) and `T-01`..`T-17` pinned.
+### Dependencies (package.json)
 
-### QA-Audited PostgreSQL Migrations, Seed & SQL Tests (`supabase/`)
-*(Tasks 2, 3, and the SQL portion of Task 4 are already written and passed deep static QA security audit!)*
-- `supabase/migrations/20261221000001_initial_schema.sql` — 15 tables, CHECK constraints, indexes, `current_user_role()` (`is_active = true`), locked `viewer_default_landing = 'latest_published'`, `comments_followup_visibility_chk`, zero financial columns, all 9 domain triggers.
-- `supabase/migrations/20261221000002_rls_and_storage.sql` — 15-table RLS + `REVOKE ALL FROM anon`, `get_team_roster()`, `can_viewer_access_target()`, fail-closed `is_deliverable_object_captured()`, private `deliverables` bucket + split `admin`/`editor` Storage `DELETE` RLS.
-- `supabase/migrations/20261221000003_rpcs.sql` — `_build_visibility_payload`, `_build_snapshot_payloads`, `prepare_weekly_draft`, `publish_weekly_snapshot`, `clone_cycle`, and `SECURITY INVOKER` `ensure_weekly_routine_run`.
-- `supabase/seed.sql` — Idempotent, strictly non-confidential starter seed (dynamic Bangkok ISO weeks, singleton `workspace_settings`, 4 workstreams, 11 milestones, 18 tasks with `backlog`/`team_internal`/`last_carried_week_key`, 4 issues, Procurement 5-step template + 4 runs, Partnership `Q4 2026` 7-stage cycle `DIST-01`..`DIST-10`, starter `prev_week` published snapshot + isolated internal notes + 2 open action items, 0 deliverables).
-- `supabase/tests/rls_and_triggers.test.sql` & `supabase/tests/rpcs.test.sql` — Transaction-rolled-back SQL tests covering `T-01`..`T-15`, `RF-3`, `RF-4`, and Locked Decision #2.
+| Kind | Packages |
+|---|---|
+| Runtime | `next@^15.5`, `react`/`react-dom@^19.3`, `@supabase/ssr`, `@supabase/supabase-js`, `zod@^4`, `date-fns@^4`, `@date-fns/tz`, `lucide-react`, `server-only` |
+| Dev | `typescript@^6`, `tailwindcss@^4` + `@tailwindcss/postcss`, `eslint@9` + `eslint-config-next@15` + `@eslint/eslintrc`, `vitest@^5` + `@vitejs/plugin-react` + `jsdom` + `@testing-library/{react,jest-dom,user-event}`, `@playwright/test@1.63.0` (pinned to the preinstalled browser), `supabase@^2` (CLI), `tsx` |
 
-**Notable Security & SQL Bugs Already Caught & Fixed During QA Audit**:
-1. Fixed PostgreSQL three-valued logic `NULL NOT IN (...)` bypass across all 4 RPCs (`COALESCE(public.current_user_role(), '')`), `trg_profiles_security_guard` (`IS DISTINCT FROM 'admin'`), and `trg_comments_guard` (`IS NULL`) so deactivated users (`is_active = false`, live JWT) are strictly blocked (`42501`).
-2. Made `trg_tasks_sync_milestone()` `SECURITY DEFINER SET search_path = public, pg_temp` so authenticated `admin`/`editor` task writes can call revoked `recompute_milestone_progress()`.
-3. Fixed stale `request.jwt.claim.sub` / `request.jwt.claims` reset in SQL test suites.
-4. Hardened `is_deliverable_object_captured()` fail-closed (`ELSE true`) for non-team roles, guarded `featured_deliverable_ids` against `ARRAY[NULL::uuid]`, and rejected inactive `routine_templates` in `ensure_weekly_routine_run`.
+### Scripts
 
----
-
-## 4. Environment Blocker & Honest Verification Status
-
-- **Installed on this Windows machine**: `git 2.56.0`, `python 3.13`, `winget`.
-- **NOT yet installed**: `node.exe`, `npm`, `docker`, `psql`, `supabase` CLI (none found in `PATH`, Program Files, AppData, Downloads, or Desktop).
-- **Honest Verification Status**: All 6 SQL files in `supabase/` passed thorough **static QA audit**, but **live PostgreSQL execution** of migrations + `seed.sql` + `supabase/tests/*.test.sql` has **NOT run yet** (pending Node.js / Supabase CLI or linking the user's free Supabase project).
-
----
-
-## 5. Immediate Next Steps for Claude
-
-1. **Unblock Node.js v22 LTS** (ask user to confirm one of two options in Thai):
-   - **Fastest (zero admin rights)**: Download & extract official Node.js v22 LTS Windows portable `.zip` into `D:\dev\tools\node` and prepend to `PATH`.
-   - **Or System Install**: User installs Node.js v22 LTS from `https://nodejs.org/` or runs `winget install OpenJS.NodeJS.LTS`.
-2. **Read the Implementation Plan** (`D:\dev\cadence\docs\superpowers\plans\2026-12-21-cadence-implementation-plan.md`) and execute strictly inside **`D:\dev\cadence`**:
-   - **Wave 0 — Task 1**: Scaffold Next.js 15 App Router + TypeScript + Tailwind v4, `next.config.ts`, `src/app/robots.ts`, `src/lib/security/headers.ts`, `src/middleware.ts`, `src/lib/supabase/{client,server,admin}.ts`, `src/types/database.ts`, `.env.example`, Vitest (`jsdom`) + Playwright configs, and `tests/unit/security-headers.test.ts` (`T-16`). *(Note: Tasks 2 & 3 SQL migrations already exist as `supabase/migrations/20261221000001..0003.sql` — do NOT recreate `0001..0003` duplicates!)*
-   - **Wave 1A — Task 4 (remainder) & Task 5**: Write `scripts/bootstrap-admin.ts` + `tests/unit/seed-integrity.test.ts` (keeping existing `supabase/seed.sql`), then implement all pure domain logic (`iso-week.ts`, `carry-over.ts`, `weekly-diff.ts`, `snapshot-projection.ts`, `alias-mask.ts`, `cycle-summary.ts`, `glossary.ts`, `schemas.ts`) + unit tests.
-   - **Wave 1B — Tasks 6 & 7**: Editorial Design System (`globals.css`, `IBM Plex Sans Thai`, primitives, `AppShell`, `MeetingModeProvider`) + Option A Auth (`/login`, `/auth/accept-invite`, `AcceptInviteCard`, `signAuthorizedDeliverablePaths`, `/api/admin/*`, `/api/deliverables/signed-urls`, Server Actions).
-   - **Waves 2 → 3 → 4 → 5 — Tasks 8–16**: Leaf modules (Deliverables/Quick Redact Canvas, Procurement Routine + Partnership 7-stage Cycle Matrix, Blockers + internal-safe Comments, Admin Settings + `/account` TOTP 2FA + `docs/deployment-runbook.md`) → Composite pages (Weekly Review + Workstreams Detail) → Meeting Mode Draft privacy veil + A4 Landscape Print PDF → Full `T-01`..`T-17` + `RF-1`..`RF-5` E2E, Anti-AI static audit, live Postgres test run once linked to Supabase, and `typecheck`/`lint`/`build` sign-off.
-3. **Push milestones cleanly to `origin/main`** so GitHub stays up to date.
+`dev`, `build`, `start`, `lint`, `typecheck`, `test` (vitest), `test:e2e` (playwright), `db:start`, `db:reset`, `test:db`, `db:types` (regenerates `src/types/supabase.generated.ts`).
 
 ---
 
-## 6. Ready-to-Paste Starter Prompt for New Claude Session
+## 3. Repository layout (what exists now)
+
+```
+supabase/
+  config.toml                 # local stack; auth locked: [auth] enable_signup=false, min password 12,
+                              #   email confirmations on, TOTP MFA on. NOTE: [auth.email] enable_signup MUST stay true
+  migrations/0001..0003       # original audited schema, RLS+storage, RPCs (written before the build)
+  migrations/0004_function_privileges.sql      # revoke anon/PUBLIC EXECUTE on every public function
+  migrations/0005_fix_storage_insert_policy.sql# storage upload policy fix (objects.name)
+  migrations/0006_live_weekly_preview.sql      # Live Weekly Review RPC
+  seed.sql                    # idempotent demo seed (4 workstreams, DIST-01..10, W-1 published snapshot)
+  tests/*.test.sql            # 5 pgTAP suites
+scripts/bootstrap-admin.ts    # first admin (env-driven); run BEFORE seed on production
+src/
+  middleware.ts               # nonce CSP + headers, session refresh, /login redirect, aal2 step-up, /settings admin guard
+  app/layout.tsx              # fonts; awaits headers() so every page is dynamic and gets the CSP nonce
+  app/(app)/layout.tsx        # profile/workstreams/settings, Supabase-pause notice, MeetingModeProvider, AppShell
+  app/(app)/{weekly,weekly/[weekKey],workstreams,workstreams/[slug],deliverables,blockers,settings,account}/page.tsx
+  app/(print)/weekly/[weekKey]/print/page.tsx  # A4 brief; weekKey = YYYY-Www | live
+  app/login, app/auth/accept-invite, app/auth/sign-out, app/robots.ts, app/page.tsx (-> /weekly)
+  app/api/admin/users/invite | users/[id] (PATCH) | users/[id]/reset-link | export-backup
+  app/api/deliverables/signed-urls
+  components/ui/*             # StatusPill, CarryOverBadge, BlockerAgePill, EditorialCard, EmptyState, Button, Modal, Field...
+  components/layout/*         # AppShell, MeetingModeProvider, MeetingHotkeys + MeetingModeServerSync, PageHeader
+  components/{auth,deliverables,routines,cycles,blockers,comments,settings,workstreams,weekly}/*
+  lib/actions/*               # 'use server' actions (snapshots, workstreams, routines, cycles, comments-actions,
+                              #   deliverables, settings) + result.ts (Thai error mapping) + session.ts
+  lib/domain/*                # iso-week, carry-over, weekly-diff, weekly-view, snapshot-projection, alias-mask,
+                              #   cycle-summary, glossary (all pinned Thai/EN copy), datetime
+  lib/supabase/*              # client/server/admin clients, env, signed-urls, roster, availability (pause detection)
+  lib/weekly/load.ts          # server loaders for Live / snapshot views
+  lib/meeting-cookie.ts, lib/meeting-mode-server.ts, lib/http.ts, lib/auth/guards.ts, lib/security/headers.ts
+  types/database.ts           # enum unions, narrowed rows, SnapshotPayloadV1; supabase.generated.ts (generated)
+tests/unit/*, tests/integration/*, tests/e2e/* (spec, global-setup, helpers, fixtures-sample.png)
+docs/deployment-runbook.md    # Thai+EN: local dev, Supabase/Vercel setup, invites, weekly cycle, 7-day pause, backup, purge
+```
+
+---
+
+## 4. Locked decisions & business logic (do not reopen)
+
+1. **No money, anywhere.** No baht, PO values or rebate figures in the schema, payloads, UI or PDF. The Partnership module tracks 7 stages, `not_checked | matched | mismatch` and a qualitative note only. This is enforced by a static audit test and seed tests.
+2. **Auth is Option A only.**
+   - Invite-only: email + password (at least 12 characters), with optional TOTP 2FA.
+   - No SMTP, no magic link and no email OTP. The static audit fails on `signInWithOtp`, `inviteUserByEmail` or `signUp(`.
+   - Admin creates links with `generateLink` and copies the app-hosted `/auth/accept-invite?token_hash=…&type=invite|recovery` into Teams or LINE.
+   - A `GET` of that page verifies nothing. Only the human click calls `verifyOtp`.
+3. **Viewer landing is Option A.**
+   - Viewers land on the latest **published** snapshot. `?mode=live` shows Live with leadership-visible data only.
+   - With no published snapshot yet, viewers fall back to Live.
+   - Admin and editor always land on Live.
+   - Head of Procurement defaults to Executive View. Manager defaults to Operational View.
+4. **Visibility.**
+   - `team_internal` rows and `snapshot_internal_notes` never reach viewers (RLS).
+   - In Meeting Mode and in print they reach **nobody**: the server drops them, so they are not in the DOM or the RSC payload.
+5. **Weeks and carry-over.**
+   - ISO Monday–Sunday weeks in Asia/Bangkok.
+   - A draft can be prepared for the current week, or for the previous week if it is not published.
+   - Delta capture uses `captured_in_snapshot_id` with a cutoff (the past week caps at Sunday 23:59:59.999+07).
+   - Carry-over adds +1 only to `todo | in_progress | blocked` tasks and `open | in_progress` issues in `active | maintenance` workstreams, once per week (`last_carried_week_key`).
+   - Backlog tasks never carry over.
+6. **Published snapshots are immutable.** Only `headline`, `featured_deliverable_ids` (the source of truth for featured visuals) and the internal notes can change. Triggers enforce this.
+7. **Alias mask.**
+   - It is on by default (`workspace_settings.default_mask_aliases`).
+   - On screen, a masked real name is never rendered: not in text, not in a `title` tooltip.
+   - In print, `maskPayloadNames()` strips names server-side, so they are not in the HTML or the PDF text layer.
+   - The mask is a screen-share aid, not an access boundary, so Live and snapshot pages still carry names in the RSC payload. This is what lets `A` unmask instantly.
+8. **Images.**
+   - They are redacted on a canvas in the browser: an 18 px pixel block, or a solid mask.
+   - They are encoded as WebP (at most 1920 px wide) **before** upload to the private bucket, at `{workstream_id}/{uuid}.webp`.
+   - URLs are signed for 15 minutes, after an RLS check, and refresh once when they expire.
+
+---
+
+## 5. Completed tasks (commit → what and why)
+
+| Commit | Task | Key details |
+|---|---|---|
+| `d1032a7` | DB live verification | First real run of migrations 0001–0003 and the seed. pgTAP wrapping added. **Migration 0004:** Supabase default privileges let `anon` EXECUTE every public function, so they were revoked |
+| `7559027` | 1 Scaffold | Headers and CSP (`buildSecurityHeaders`), middleware, Supabase clients, types |
+| `11107d4` | 4 Seed / bootstrap | `scripts/bootstrap-admin.ts`. Config fix: `[auth.email] enable_signup=false` disabled password login altogether |
+| `f2a6e57` | 5 Domain | Bangkok ISO weeks (W53-safe), diff, alias mask, glossary, Zod. `z.guid()` is used because seed UUIDs are not RFC-versioned |
+| `77b0b99` | 6 Design system | Tokens copied verbatim from the spec. AppShell (rail is unmounted in Meeting Mode). Pause notice |
+| `b8ef6be` | 7 Auth / APIs / actions | Login + TOTP, anti-prefetch accept-invite, admin APIs (ban on deactivate), signed URLs, 20 server actions |
+| `cf6e7d4` | 8 Deliverables | Quick Redact canvas, Before/After slider, gallery. **Migration 0005:** the upload policy resolved `name` to `workstreams.name`, so nobody could upload |
+| `3142a28` | 9 Routine / Cycle | 12-week strip, routine tab, template drawer, 7-stage matrix, clone next quarter. Closed cycles are read-only |
+| `22d8ed8` | 10 Blockers / comments | Follow-up flag disabled on internal comments; action item ↔ comment resolve loop |
+| `8c291f4` | 11 Settings / account | Team panel, one-time copy modal, TOTP enroll/verify/disable, runbook. Sign-out is now client-side (a CSP `form-action` issue on http) |
+| `bd98cc0` | **Fix** | Partial updates injected Zod defaults: a reorder wiped workstream fields, and a task/issue status change **reset visibility to leadership_visible** (an internal-data leak). Create and update schemas are now separate |
+| `4bf32fe` | 13 Workstreams | Portfolio, tabs from `enabled_modules`, Backlog split, issues with a resolve note, settings modal |
+| `33e076a` | 12 Weekly Review | **Migration 0006** `live_weekly_preview()`, landing logic, week selector, health grid, diff, draft/publish controls |
+| `5e15e50` | 14 Meeting Mode | Server veil through a cookie, bar and dock, M/A/V/Esc/arrow keys, projector zoom 1.18 |
+| `c9e2c8b` | 15 Print PDF | `(print)` route group, A4 landscape CSS, server-side name masking |
+| `c2c1710` | 16 E2E + audit | Playwright suite (7 tests), static audit. Fix: an `<img>` that errored before hydration never refreshed, so it now renders after mount |
+
+### Deliberate deviations from the plan text
+
+| Plan said | Implemented | Why |
+|---|---|---|
+| Migration files named `0001_schema_and_triggers.sql` etc. | Kept the existing `20261221000001..3` files and added `0004..0006` | Never rewrite migrations that already exist; changes go in new files |
+| Hand-written row types in `src/types/database.ts` | Rows are derived from `supabase.generated.ts` and narrowed to the enums | Types cannot drift from the DB |
+| Drag-handle reordering on `/workstreams` | Up/down buttons | Keyboard accessible and reliable. Ask the user if drag is wanted |
+| Print route at `src/app/(app)/weekly/[weekKey]/print` | `src/app/(print)/weekly/[weekKey]/print` (same URL) | No app shell around the printed brief |
+| Projector type scale given as per-element sizes | One `zoom: 1.18` on `main` in Meeting Mode | Proportional and simple. Works in Chrome/Edge, and in Firefox 126+ |
+| Component props in the plan's test snippets (e.g. `WeeklyReviewView mode="snapshot" internalNotes=…`) | Tests adapted to the real props (`mode: 'live'\|'draft'\|'published'`, merged `payload`, `snapshot.internal_notes`) | Same assertions, real interfaces |
+
+---
+
+## 6. Testing — results and how to run
+
+**Last full gate run (all green):**
+- **SQL:** 5 files pass (`rls_and_triggers`, `rpcs`, `function_privileges`, `storage_upload`, `live_preview`).
+- **Vitest:** 17 files, 100 tests, including `static-audit.test.ts`.
+- **Others:** `tsc` 0 errors, `eslint --max-warnings 0`, `next build` OK.
+- **Playwright:** 7/7 in about 1.1 minutes.
+
+Commands, from the repo root, with Docker running:
+
+```bash
+npx supabase start -x studio,imgproxy,mailpit,edge-runtime,logflare,vector,realtime,postgres-meta,supavisor
+```
+
+```bash
+npx supabase test db && npm test && npm run typecheck && npx eslint . --max-warnings 0 && npm run build
+```
+
+```bash
+npx playwright test --trace off
+```
+
+Notes on the E2E run:
+- `globalSetup` runs `supabase db reset` and bootstraps `owner@cadence.local` / `local-dev-password-1` (local only).
+- Set `E2E_SKIP_RESET=1` to reuse the current DB. Tests that publish will then fail once the week is already published.
+- `.env.local` must point at the local stack. Get the values from `npx supabase status -o json`. `NEXT_PUBLIC_APP_URL=http://localhost:3000`.
+
+---
+
+## 7. Known issues & limitations
+
+1. **Docker in the cloud session can die** when the container restarts. Restart it with `dockerd &`, then `npx supabase start …`. Local data survives.
+2. **Entering Meeting Mode does one full page reload, on purpose.** A soft refresh would leave the first page's RSC `<script>` data, including internal rows, in the DOM. Leaving Meeting Mode only refreshes.
+3. **Real distributor names are in the RSC payload on screen pages** while masked (see §4.7). Print strips them. If the user wants names gone from screen pages too, the mask toggle must become server-driven (a reload or refetch on `A`).
+4. **Image refresh is wired on Deliverables and Weekly only.** RF-5 refresh-on-expiry works anywhere `SignedDeliverableImage` is used. The 15-minute TTL is not configurable.
+5. **Generated types file is unformatted.** `supabase gen types` warns about this. It is excluded from lint.
+6. **No CI workflow yet.** Every check was run manually in the cloud container.
+7. **Unverified in a real cloud project:** Supabase cloud `generateLink` and MFA behaviour, the Vercel nonce CSP over HTTPS, and `upgrade-insecure-requests` behaviour. All were tested locally over http only.
+8. **Comments are not on every target yet.** They exist on workstreams (Overview tab) and snapshots (Weekly Review). Comments on single tasks, issues and deliverables are supported by the DB and `CommentsThread`, but no UI mounts them.
+9. **Not built (spec mentions, no plan task):**
+   - A "show Internal" toggle in Executive View for admin/editor.
+   - A star toggle for featured items in Operational View. Featured picks are edited in the draft/published notes modal instead.
+   - A meeting-day reminder pill on or after `weekly_meeting_day`.
+
+---
+
+## 8. Gotchas for whoever continues (learned the hard way)
+
+- **Constants and `'use client'`:** never import a *value* from a `'use client'` module into server code. It arrives as a client reference, not the value. The Meeting cookie name lives in `src/lib/meeting-cookie.ts` for this reason.
+- **Update schemas:** any new update schema must be `.partial()` of a field set **without** `.default()` (see `schemas.ts` `taskFields`, `issueFields`, …). Otherwise defaults overwrite columns the caller never sent.
+- **Storage RLS:** inside a subquery, qualify `objects.name`. Bare `name` binds to the subquery table. Directly deleting rows in `storage.objects` needs `storage.allow_delete_query=true` (the Storage API sets it).
+- **New public SQL functions:** `REVOKE ... FROM PUBLIC, anon`, then `GRANT ... TO authenticated`. Update `supabase/tests/function_privileges.test.sql`, which lists the allowed API functions exactly.
+- **CSP:** pages must stay dynamic (the root layout awaits `headers()`). Avoid native `<form action>` POSTs; use client handlers or server actions.
+- **Hydration:** render `<img>` that relies on `onError` only after mount (see `SignedDeliverableImage`).
+- **AppShell:** keep `MeetingHotkeys` and `MeetingModeServerSync` mounted at one stable position. Remounting breaks the sync.
+
+---
+
+## 9. Remaining work (suggested order)
+
+1. **Review and merge.** Open a PR from `claude/great-planck-t8qu5v` to `main` (17 commits) once the user agrees.
+2. **Production setup.** Follow `docs/deployment-runbook.md` (the user does the account steps):
+   - Create the Supabase project (Singapore).
+   - Set Auth to Option A.
+   - Run `supabase link`, then `supabase db push` (migrations 0001–0006).
+   - Run `bootstrap-admin.ts`, **then** run `seed.sql` in the SQL editor.
+   - Import the project into Vercel and set the 4 env vars (service key never `NEXT_PUBLIC_`).
+3. **Smoke test production:**
+   - Headers on `/login`.
+   - Invite via Teams, including the Safe Links prefetch.
+   - TOTP for the admin.
+   - Prepare and publish one week.
+   - Print a PDF.
+4. **Optional CI:** a GitHub Actions workflow running `supabase start`, `supabase test db` and `npm test`/`typecheck`/`lint`/`build`, plus Playwright.
+5. **Optional features from §7.8–9,** only if the user asks.
+
+---
+
+## 10. Starter prompt for the next session
 
 ```text
-ช่วยอ่านไฟล์ D:\dev\cadence\HANDOFF.md และ D:\dev\cadence\docs\superpowers\plans\2026-12-21-cadence-implementation-plan.md ก่อนเลยครับ (สื่อสารเป็นภาษาไทย)
-
-ตอนนี้ Design Spec ทั้ง 4 ฉบับ, Implementation Plan (16 TDD Tasks), SQL Migrations (20261221000001..0003), seed.sql และ SQL Tests ผ่าน QA Audit และ push ขึ้น GitHub origin/main เรียบร้อยแล้วที่ D:\dev\cadence (ห้ามติดตั้ง node_modules ในโฟลเดอร์ OneDrive)
-
-ขั้นตอนถัดไป:
-1. ช่วยเช็ก Node.js v22 บนเครื่อง (ถ้ายังไม่มี ให้เสนอทางติดตั้งแบบ portable zip ลง D:\dev\tools\node หรือให้ผมติดตั้งเอง)
-2. เมื่อ Node.js พร้อมแล้ว เริ่มทำ Phase 2 Build ใน D:\dev\cadence ตั้งแต่ Wave 0 Task 1 (Next.js 15 scaffold, security headers, Supabase SSR, types, Vitest/Playwright) แล้วไล่ต่อตาม Plan ทีละ Wave (Wave 1A Task 4 remainder & Task 5 -> Wave 1B -> Wave 2 -> Wave 3 -> Wave 4 -> Wave 5) โดยยึด Global Constraints และ Review Focus RF-1..RF-5 ทุกข้อครับ
+อ่าน HANDOFF.md ใน repo lovedeveloperart/Weekly_Report_Update_dashboard (branch claude/great-planck-t8qu5v) ก่อนเลย
+แล้วสื่อสารกับฉันเป็นภาษาไทย. Build ครบ Task 1–16 และ gate ผ่านหมดแล้ว.
+งานถัดไป: [เลือก: เปิด PR เข้า main / ช่วยตั้ง Supabase + Vercel production ตาม docs/deployment-runbook.md / เพิ่ม CI / ฟีเจอร์ใน §7].
+ยึด Locked decisions ใน §4 และ Gotchas ใน §8 ทุกข้อ ห้ามแก้ migration เดิม ให้เพิ่มไฟล์ใหม่แทน.
 ```
