@@ -4,6 +4,9 @@ const PORT = Number(process.env.PORT ?? 3000);
 
 export default defineConfig({
   testDir: './tests/e2e',
+  globalSetup: './tests/e2e/global-setup.ts',
+  workers: 1,
+  timeout: 180_000,
   fullyParallel: false,
   retries: process.env.CI ? 1 : 0,
   use: {

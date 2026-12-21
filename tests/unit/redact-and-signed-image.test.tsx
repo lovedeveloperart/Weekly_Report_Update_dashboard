@@ -82,6 +82,15 @@ describe('Redaction engine', () => {
   });
 });
 
+describe('SignedDeliverableImage hydration safety', () => {
+  it('renders the <img> only after mount so onError is always attached before loading starts', async () => {
+    const { container } = render(<SignedDeliverableImage source="deliverable" sourceId="d1" path="ws/x.webp" initialSignedUrl="https://p.supabase.co/u" alt="Late" />);
+    // After the mount effect (flushed by render) the real image is present.
+    expect(await screen.findByAltText('Late')).toBeTruthy();
+    expect(container.querySelector('.skeleton')).toBeNull();
+  });
+});
+
 describe('SignedDeliverableImage placeholder', () => {
   it('renders the deleted-image notice when no URL can be signed', () => {
     render(<SignedDeliverableImage source="snapshot" sourceId="s1" path="ws/x.webp" initialSignedUrl={null} alt="Old" />);

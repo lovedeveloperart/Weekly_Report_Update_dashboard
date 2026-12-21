@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { MICROCOPY } from '@/lib/domain/glossary';
 import { cx } from '@/components/ui/tone';
@@ -29,6 +29,10 @@ export function SignedDeliverableImage({
 }) {
   const [src, setSrc] = useState<string | null>(initialSignedUrl);
   const [refreshed, setRefreshed] = useState(false);
+  // Render the <img> only after mount: an image that fails before hydration would otherwise error
+  // before React attaches onError, and the expired URL would never be refreshed (RF-5).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   async function handleError() {
     if (refreshed) return setSrc(null);
@@ -55,6 +59,7 @@ export function SignedDeliverableImage({
       </div>
     );
   }
+  if (!mounted) return <div aria-hidden="true" className={cx('skeleton', className)} />;
   // Signed URLs are short-lived and per-user; next/image caching would defeat that.
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt={alt} onError={handleError} className={className} referrerPolicy="no-referrer" />;
