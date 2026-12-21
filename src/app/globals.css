@@ -198,3 +198,52 @@
 .meeting-mode main .no-zoom {
   zoom: calc(1 / 1.18);
 }
+
+/* === Print-to-PDF Weekly Brief (editorial-design-system.md §5.5B) === */
+@page {
+  size: A4 landscape;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #171717 !important;
+    font-size: 9.5pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr,
+  .print-card {
+    break-inside: avoid;
+  }
+  .print-card {
+    border: 0.75pt solid #cfcac0;
+    background: #ffffff;
+    border-radius: 4pt;
+  }
+  .print-brief-root {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+}

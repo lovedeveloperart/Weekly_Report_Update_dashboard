@@ -121,7 +121,7 @@ export function WeeklyReviewView(props: WeeklyReviewProps) {
             </Button>
             {mode !== 'draft' || canEdit ? (
               <Link
-                href={`/weekly/${weekKey}/print?view=${viewMode}&maskAliases=${maskAliases}`}
+                href={`/weekly/${mode === 'live' ? 'live' : weekKey}/print?view=${viewMode}&maskAliases=${maskAliases}`}
                 className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-border-default px-2.5 text-[13px] font-medium text-ink-primary hover:bg-row-hover"
                 title={MICROCOPY.exportPdfHelp}
               >

@@ -9,3 +9,17 @@ export function formatCycleEntityLabel(
   if (maskAliases) return { primary: entity.alias_code, secondary: null };
   return { primary: entity.display_name, secondary: entity.alias_code };
 }
+
+/**
+ * Deep copy of a snapshot payload with every distributor real name replaced by its alias, for
+ * server-side use before HTML/RSC serialization (print with maskAliases=true never ships the name).
+ */
+export function maskPayloadNames<P extends { workstreams: { cycles: { entities: { display_name: string; alias_code: string }[] }[] }[] }>(payload: P): P {
+  return {
+    ...payload,
+    workstreams: payload.workstreams.map((w) => ({
+      ...w,
+      cycles: w.cycles.map((c) => ({ ...c, entities: c.entities.map((e) => ({ ...e, display_name: e.alias_code })) })),
+    })),
+  };
+}
