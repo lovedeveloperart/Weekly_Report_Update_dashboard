@@ -1,0 +1,14 @@
+# Dependencies & Next.js build output
+node_modules/
+.next/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling / OS / OneDrive metadata
+.superpowers/
+.DS_Store
+Thumbs.db
+desktop.ini
