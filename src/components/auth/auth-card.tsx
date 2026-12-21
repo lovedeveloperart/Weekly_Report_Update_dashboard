@@ -13,6 +13,7 @@ export function AuthCard({ children }: { children: ReactNode }) {
   );
 }
 
+/** @deprecated use inputClass from '@/components/ui/field' */
 export const inputClass =
   'h-9 w-full rounded-[6px] border border-border-default bg-surface px-3 text-[14px] leading-[1.45] text-ink-primary placeholder:text-ink-muted hover:border-border-strong focus:border-accent focus:outline-none';
 export const primaryButtonClass =

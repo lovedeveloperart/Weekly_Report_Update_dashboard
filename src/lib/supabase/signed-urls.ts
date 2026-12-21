@@ -75,3 +75,17 @@ export async function signAuthorizedDeliverablePaths(req: SignRequest): Promise<
       : { path, signedUrl: null, expiresAt: null };
   });
 }
+
+/**
+ * Batch signing for Server Components. ONLY pass paths taken from rows the caller just read with the
+ * user-scoped (RLS) client: that read is the authorization check.
+ */
+export async function signPathsFromRlsRows(paths: (string | null | undefined)[]): Promise<Record<string, string | null>> {
+  const unique = [...new Set(paths.filter((p): p is string => Boolean(p)))];
+  if (unique.length === 0) return {};
+  const admin = createAdminSupabaseClient();
+  const { data } = await admin.storage.from('deliverables').createSignedUrls(unique, SIGNED_URL_TTL_SECONDS);
+  const out: Record<string, string | null> = Object.fromEntries(unique.map((p) => [p, null]));
+  for (const item of data ?? []) if (item.path && !item.error && item.signedUrl) out[item.path] = item.signedUrl;
+  return out;
+}
