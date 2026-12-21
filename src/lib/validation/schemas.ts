@@ -17,28 +17,43 @@ export const issueStatusSchema = z.enum(['open', 'in_progress', 'resolved']);
 
 export const passwordSchema = z.string().min(12, 'รหัสผ่านต้องมีอย่างน้อย 12 ตัวอักษร').max(128);
 
-export const createTaskSchema = z.object({
+// Field sets WITHOUT defaults. Create schemas add defaults; update schemas use .partial() of these
+// so an update never injects a default into a column the caller did not send.
+const taskFields = z.object({
   workstream_id: uuid,
   milestone_id: uuid.nullish(),
   title: z.string().trim().min(1).max(200),
   description: z.string().max(4000).optional(),
-  status: taskStatusSchema.default('todo'),
+  status: taskStatusSchema,
   owner_id: uuid.nullish(),
   due_date: isoDate.nullish(),
+  visibility: visibilitySchema,
+});
+export const createTaskSchema = taskFields.extend({
+  status: taskStatusSchema.default('todo'),
   visibility: visibilitySchema.default('leadership_visible'),
 });
+export const updateTaskSchema = taskFields.partial().extend({ id: uuid, workstream_id: uuid });
 
-export const createIssueSchema = z.object({
+const issueSeveritySchema = z.enum(['low', 'medium', 'high', 'critical']);
+const issueFields = z.object({
   workstream_id: uuid,
   title: z.string().trim().min(1).max(200),
   description: z.string().max(4000).optional(),
   category: z.enum(['bug', 'data_quality', 'dependency', 'scope_change']),
-  severity: z.enum(['low', 'medium', 'high', 'critical']).default('medium'),
+  severity: issueSeveritySchema,
   waiting_on: z.string().trim().max(80).nullish(),
-  status: issueStatusSchema.default('open'),
+  status: issueStatusSchema,
   owner_id: uuid.nullish(),
+  visibility: visibilitySchema,
+  resolution_note: z.string().max(2000).nullish(),
+});
+export const createIssueSchema = issueFields.extend({
+  severity: issueSeveritySchema.default('medium'),
+  status: issueStatusSchema.default('open'),
   visibility: visibilitySchema.default('leadership_visible'),
 });
+export const updateIssueSchema = issueFields.partial().extend({ id: uuid, workstream_id: uuid });
 
 export const createCommentSchema = z
   .object({
@@ -110,38 +125,47 @@ const enabledModulesSchema = z.object({
   cycle_matrix: z.boolean(),
 });
 
-export const workstreamSchema = z.object({
+const workstreamFields = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
   name: z.string().trim().min(1).max(120),
+  description: z.string().max(2000),
+  status: z.enum(['active', 'maintenance']),
+  health: z.enum(['on_track', 'at_risk', 'blocked']),
+  current_phase: z.string().max(160),
+  progress_percent: z.number().int().min(0).max(100),
+  owner_id: uuid.nullish(),
+  enabled_modules: enabledModulesSchema,
+  primary_link: httpUrl.nullish(),
+  sort_order: z.number().int(),
+});
+export const workstreamSchema = workstreamFields.partial({ enabled_modules: true, sort_order: true }).extend({
   description: z.string().max(2000).default(''),
   status: z.enum(['active', 'maintenance']).default('active'),
   health: z.enum(['on_track', 'at_risk', 'blocked']).default('on_track'),
   current_phase: z.string().max(160).default(''),
   progress_percent: z.number().int().min(0).max(100).default(0),
-  owner_id: uuid.nullish(),
-  enabled_modules: enabledModulesSchema.optional(),
-  primary_link: httpUrl.nullish(),
-  sort_order: z.number().int().optional(),
 });
-export const updateWorkstreamSchema = workstreamSchema.partial().extend({ id: uuid });
+export const updateWorkstreamSchema = workstreamFields.partial().extend({ id: uuid });
 
-export const milestoneSchema = z.object({
-  id: uuid.optional(),
+const milestoneStatusSchema = z.enum(['planned', 'in_progress', 'completed']);
+const milestoneFields = z.object({
   workstream_id: uuid,
   title: z.string().trim().min(1).max(200),
   description: z.string().max(4000).nullish(),
   target_date: isoDate.nullish(),
-  status: z.enum(['planned', 'in_progress', 'completed']).default('planned'),
+  status: milestoneStatusSchema,
+  manual_progress: z.boolean(),
+  progress_percent: z.number().int().min(0).max(100),
+  sort_order: z.number().int(),
+  visibility: visibilitySchema,
+});
+export const milestoneSchema = milestoneFields.partial({ progress_percent: true, sort_order: true }).extend({
+  status: milestoneStatusSchema.default('planned'),
   manual_progress: z.boolean().default(false),
-  progress_percent: z.number().int().min(0).max(100).optional(),
-  sort_order: z.number().int().optional(),
   visibility: visibilitySchema.default('leadership_visible'),
 });
+export const updateMilestoneSchema = milestoneFields.partial().extend({ id: uuid, workstream_id: uuid });
 
-export const upsertTaskSchema = createTaskSchema.partial().extend({ id: uuid.optional(), workstream_id: uuid });
-export const upsertIssueSchema = createIssueSchema
-  .partial()
-  .extend({ id: uuid.optional(), workstream_id: uuid, resolution_note: z.string().max(2000).nullish() });
 
 export const routineStepToggleSchema = z.object({ id: uuid, step_id: z.string().min(1), checked: z.boolean() });
 
