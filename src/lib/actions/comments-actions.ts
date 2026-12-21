@@ -58,3 +58,34 @@ export async function resolveActionItemAction(input: { id: string }): Promise<Ac
   revalidatePath('/', 'layout');
   return ok(null);
 }
+
+/** Edit the body of one's own comment (DB trigger blocks every other column change for viewers). */
+export async function updateOwnCommentAction(input: { id: string; body: string }): Promise<ActionResult> {
+  const parsed = z.object({ id: z.guid(), body: z.string().trim().min(1).max(4000) }).safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const s = await actionSession();
+  if (!s) return SIGNED_OUT;
+  const { data, error } = await s.supabase
+    .from('comments')
+    .update({ body: parsed.data.body })
+    .eq('id', parsed.data.id)
+    .eq('author_id', s.userId)
+    .select('id');
+  if (error) return dbError(error);
+  if (!data?.length) return notAllowed;
+  revalidatePath('/', 'layout');
+  return ok(null);
+}
+
+/** Delete one's own comment (admins may delete any; RLS decides). */
+export async function deleteCommentAction(input: { id: string }): Promise<ActionResult> {
+  const parsed = z.object({ id: z.guid() }).safeParse(input);
+  if (!parsed.success) return invalid(parsed.error);
+  const s = await actionSession();
+  if (!s) return SIGNED_OUT;
+  const { data, error } = await s.supabase.from('comments').delete().eq('id', parsed.data.id).select('id');
+  if (error) return dbError(error);
+  if (!data?.length) return notAllowed;
+  revalidatePath('/', 'layout');
+  return ok(null);
+}
