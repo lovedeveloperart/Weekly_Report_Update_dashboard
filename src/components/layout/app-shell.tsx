@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
+import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 import { AlertTriangle, CalendarRange, Images, Layers, LogOut, Menu, Settings, X, type LucideIcon } from 'lucide-react';
 import { NAV_LABELS, STATUS_LABELS, STATUS_TONES } from '@/lib/domain/glossary';
 import type { UserRole, ViewMode, ViewerTier, WorkstreamHealth } from '@/types/database';
@@ -52,6 +54,29 @@ function NavItem({ href, label, icon: Icon, active, badge }: { href: string; lab
         <span className="rounded-[4px] bg-crit-bg px-1.5 font-mono text-[11px] font-medium tabular-nums text-crit-ink">{badge}</span>
       ) : null}
     </Link>
+  );
+}
+
+/** Client-side sign-out (a native form POST would be subject to CSP form-action rules). */
+function SignOutButton() {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  return (
+    <button
+      type="button"
+      title="ออกจากระบบ"
+      disabled={busy}
+      onClick={async () => {
+        setBusy(true);
+        await createBrowserSupabaseClient().auth.signOut();
+        router.replace('/login?reason=signed_out');
+        router.refresh();
+      }}
+      className="grid size-8 place-items-center rounded-[6px] text-ink-secondary hover:bg-row-hover hover:text-ink-primary"
+    >
+      <LogOut size={16} strokeWidth={1.5} aria-hidden="true" />
+      <span className="sr-only">ออกจากระบบ</span>
+    </button>
   );
 }
 
@@ -147,16 +172,7 @@ function Rail({
             </span>
           </span>
         </Link>
-        <form action="/auth/sign-out" method="post">
-          <button
-            type="submit"
-            title="ออกจากระบบ"
-            className="grid size-8 place-items-center rounded-[6px] text-ink-secondary hover:bg-row-hover hover:text-ink-primary"
-          >
-            <LogOut size={16} strokeWidth={1.5} aria-hidden="true" />
-            <span className="sr-only">ออกจากระบบ</span>
-          </button>
-        </form>
+        <SignOutButton />
       </div>
     </nav>
   );

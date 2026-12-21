@@ -9,7 +9,7 @@ import { SupabasePauseNotice } from '@/components/ui/supabase-pause-notice';
 import { MeetingModeProvider, useMeetingMode } from '@/components/layout/meeting-mode-context';
 import { AppShell, type ShellProfile, type ShellWorkstream } from '@/components/layout/app-shell';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/weekly' }));
+vi.mock('next/navigation', () => ({ usePathname: () => '/weekly', useRouter: () => ({ replace: vi.fn(), refresh: vi.fn() }) }));
 
 describe('Editorial UI Primitives (RF-2, RF-5)', () => {
   it('renders Thai status pills with diacritic-safe line-height >= 1.45 and zero emojis (RF-2)', () => {

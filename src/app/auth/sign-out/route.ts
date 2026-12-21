@@ -12,6 +12,6 @@ async function signOut(request: NextRequest) {
   return NextResponse.redirect(url, 303);
 }
 
-/** POST from the shell's sign-out button; GET only used by the layout for deactivated accounts. */
+/** Server-side sign-out: used by the layout to end sessions of deactivated accounts (GET), POST kept for API use. */
 export const POST = signOut;
 export const GET = signOut;
