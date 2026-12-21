@@ -459,6 +459,9 @@ isOneToOne: false
 "is_deliverable_object_captured":
 { Args: { "p_object_path": string }; Returns: boolean
                            },
+"live_weekly_preview":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "prepare_weekly_draft":
 { Args: { "p_week_key"?: string }; Returns: Json
                            },

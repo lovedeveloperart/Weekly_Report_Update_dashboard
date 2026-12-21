@@ -18,7 +18,7 @@ SELECT is(
     WHERE n.nspname = 'public' AND has_function_privilege('authenticated', p.oid, 'EXECUTE')
       AND p.prorettype <> 'trigger'::regtype),
   ARRAY['can_viewer_access_target','clone_cycle','current_user_role','ensure_weekly_routine_run',
-        'get_team_roster','is_deliverable_object_captured','prepare_weekly_draft','publish_weekly_snapshot'],
+        'get_team_roster','is_deliverable_object_captured','live_weekly_preview','prepare_weekly_draft','publish_weekly_snapshot'],
   'authenticated may execute only the documented API functions (recompute_milestone_progress is internal)'
 );
 
