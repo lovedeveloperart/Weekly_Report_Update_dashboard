@@ -143,7 +143,7 @@ function Rail({
           <span className="min-w-0">
             <span className="block truncate py-[2px] text-[13px] font-medium leading-[1.45] text-ink-primary">{profile.full_name}</span>
             <span className="block truncate text-[12px] leading-[1.45] text-ink-tertiary">
-              {roleLabel} · {STATUS_LABELS.view[profile.default_view].replace(' View', '')}
+              {roleLabel}
             </span>
           </span>
         </Link>

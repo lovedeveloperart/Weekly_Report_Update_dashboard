@@ -128,7 +128,8 @@
   --color-internal-border: var(--internal-border);
 
   --font-sans: var(--font-ibm-plex-sans), var(--font-ibm-plex-sans-thai), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  /* Plex Mono has no Thai glyphs: fall back to Plex Sans Thai for mixed strings like "ค้าง 2W". */
+  --font-mono: var(--font-ibm-plex-mono), var(--font-ibm-plex-sans-thai), ui-monospace, SFMono-Regular, monospace;
 }
 
 /* === Base (editorial-design-system.md §2.2 Thai typography rules) === */

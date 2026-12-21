@@ -101,3 +101,114 @@ export const editPublishedNotesSchema = z.object({
 
 export const prepareDraftSchema = z.object({ week_key: weekKey.optional() });
 export const externalLinkSchema = httpUrl;
+
+// ---- Server-action inputs (Task 7) ----
+const enabledModulesSchema = z.object({
+  milestones: z.boolean(),
+  issues: z.boolean(),
+  weekly_routine: z.boolean(),
+  cycle_matrix: z.boolean(),
+});
+
+export const workstreamSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
+  name: z.string().trim().min(1).max(120),
+  description: z.string().max(2000).default(''),
+  status: z.enum(['active', 'maintenance']).default('active'),
+  health: z.enum(['on_track', 'at_risk', 'blocked']).default('on_track'),
+  current_phase: z.string().max(160).default(''),
+  progress_percent: z.number().int().min(0).max(100).default(0),
+  owner_id: uuid.nullish(),
+  enabled_modules: enabledModulesSchema.optional(),
+  primary_link: httpUrl.nullish(),
+  sort_order: z.number().int().optional(),
+});
+export const updateWorkstreamSchema = workstreamSchema.partial().extend({ id: uuid });
+
+export const milestoneSchema = z.object({
+  id: uuid.optional(),
+  workstream_id: uuid,
+  title: z.string().trim().min(1).max(200),
+  description: z.string().max(4000).nullish(),
+  target_date: isoDate.nullish(),
+  status: z.enum(['planned', 'in_progress', 'completed']).default('planned'),
+  manual_progress: z.boolean().default(false),
+  progress_percent: z.number().int().min(0).max(100).optional(),
+  sort_order: z.number().int().optional(),
+  visibility: visibilitySchema.default('leadership_visible'),
+});
+
+export const upsertTaskSchema = createTaskSchema.partial().extend({ id: uuid.optional(), workstream_id: uuid });
+export const upsertIssueSchema = createIssueSchema
+  .partial()
+  .extend({ id: uuid.optional(), workstream_id: uuid, resolution_note: z.string().max(2000).nullish() });
+
+export const routineStepToggleSchema = z.object({ id: uuid, step_id: z.string().min(1), checked: z.boolean() });
+
+export const routineTemplateSchema = z.object({
+  id: uuid,
+  name: z.string().trim().min(1).max(160).optional(),
+  is_active: z.boolean().optional(),
+  steps: z
+    .array(
+      z.object({
+        id: z.string().regex(/^[a-z0-9_]+$/).max(40),
+        order: z.number().int().min(1),
+        title: z.string().trim().min(1).max(200),
+        is_required: z.boolean().default(true),
+      }),
+    )
+    .min(1)
+    .max(30)
+    .optional(),
+});
+
+export const cloneCycleSchema = z.object({
+  source_cycle_id: uuid,
+  new_name: z.string().trim().min(1).max(80),
+  deactivate_source: z.boolean().default(true),
+});
+
+export const followupSchema = z.object({
+  title: z.string().trim().min(3).max(280),
+  raised_by_label: z.string().trim().min(1).max(80),
+  owner_id: uuid.nullish(),
+  due_week: weekKey.nullish(),
+  snapshot_id: uuid.nullish(),
+  workstream_id: uuid.nullish(),
+});
+
+export const createDeliverableSchema = z
+  .object({
+    workstream_id: uuid,
+    title: z.string().trim().min(1).max(160),
+    caption: z.string().max(600).default(''),
+    deliverable_type: z.enum(['screenshot', 'before_after', 'link']),
+    image_path: z.string().regex(/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(webp|png)$/).nullish(),
+    before_image_path: z.string().regex(/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(webp|png)$/).nullish(),
+    external_url: httpUrl.nullish(),
+    week_key: weekKey,
+    is_featured: z.boolean().default(false),
+    visibility: visibilitySchema.default('leadership_visible'),
+  })
+  .refine(
+    (d) =>
+      (d.deliverable_type === 'link' && !!d.external_url) ||
+      (d.deliverable_type === 'screenshot' && !!d.image_path) ||
+      (d.deliverable_type === 'before_after' && !!d.image_path && !!d.before_image_path),
+    { message: 'ข้อมูลภาพหรือลิงก์ไม่ครบตามประเภทชิ้นงาน' },
+  )
+  .refine((d) => !d.image_path || d.image_path.startsWith(`${d.workstream_id}/`), {
+    message: 'ไฟล์ภาพต้องอยู่ในโฟลเดอร์ของ Workstream เดียวกัน',
+  });
+
+export const workspaceSettingsSchema = z.object({
+  workspace_name: z.string().trim().min(1).max(80).optional(),
+  weekly_meeting_day: z.number().int().min(0).max(6).optional(),
+  default_mask_aliases: z.boolean().optional(),
+});
+
+export const ownProfileSchema = z.object({
+  full_name: z.string().trim().min(1).max(120).optional(),
+  default_view: z.enum(['operational', 'executive']).optional(),
+});
