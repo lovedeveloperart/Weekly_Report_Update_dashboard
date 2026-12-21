@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  /* === Surfaces (Warm Alabaster Paper Architecture) === */
+  --bg-canvas: #F8F7F4;          /* Page background */
+  --bg-surface: #FFFFFF;         /* Cards, tables, modals, primary panels */
+  --bg-subtle: #F2F0EB;          /* Table headers, inset cards, skeleton fill, nav rail bg */
+  --bg-inset: #EAE6DE;           /* Segmented control well, keycaps, progress track */
+  --bg-row-hover: #FAF9F6;       /* Subtle warm table/list hover */
+
+  /* === Structural 1px Borders === */
+  --border-subtle: #EDEAE4;      /* Internal row dividers, card hairlines */
+  --border-default: #E6E3DC;     /* Primary card, table, input, and shell boundaries */
+  --border-strong: #CFCAC0;      /* Hover border, secondary controls, dashed dropzones */
+  --border-focus: #1E3A5F;       /* Focus-visible outline */
+
+  /* === Ink Hierarchy (Contrast-Verified on #FFFFFF and #F8F7F4) === */
+  --ink-primary: #171717;        /* ~15.8:1 on canvas — headings, primary data, titles */
+  --ink-secondary: #57534E;      /* ~7.0:1 on canvas (AAA) — body metadata, table headers */
+  --ink-tertiary: #6B655E;       /* ~5.3:1 on canvas (AA) — timestamps, secondary captions */
+  --ink-muted: #8A847C;          /* Non-text cues, inactive icons, placeholders ONLY */
+  --ink-inverse: #FFFFFF;        /* Ink on --accent-primary surfaces */
+
+  /* === Primary Accent (Deep Forest Slate) === */
+  --accent-primary: #1E3A5F;     /* Primary buttons, active nav/tabs, links, selected week */
+  --accent-primary-hover: #162C49;
+  --accent-primary-active: #102138;
+  --accent-tint: #EEF2F6;        /* Active rail item, selected chip, action-item header */
+  --accent-border: #C5D1DF;      /* Accent hairline border */
+
+  /* === Semantic Status Tokens (Strictly Functional) === */
+  /* Positive / Botanical: on_track, done, matched, completed, published */
+  --status-ok-ink: #15803D;      /* ~5.1:1 on ok-bg */
+  --status-ok-bg: #ECFDF3;
+  --status-ok-border: #BBF7D0;
+  --status-ok-dot: #16A34A;
+
+  /* Warning / Ochre: at_risk, in_progress, carry_over (2W), completed_with_issues, draft, high */
+  --status-warn-ink: #B45309;    /* ~5.0:1 on warn-bg */
+  --status-warn-bg: #FEF9EE;
+  --status-warn-border: #FDE68A;
+  --status-warn-dot: #D97706;
+
+  /* Critical / Brick: blocked, critical, mismatch, carry_over (3W+), blocker_age (7d+) */
+  --status-crit-ink: #B91C1C;    /* ~5.9:1 on crit-bg */
+  --status-crit-bg: #FEF2F2;
+  --status-crit-border: #FECACA;
+  --status-crit-dot: #DC2626;
+
+  /* Neutral / Stone: backlog, todo, planned, not_checked, pending, skipped, maintenance, archived */
+  --status-neutral-ink: #57534E;
+  --status-neutral-bg: #F2F0EB;
+  --status-neutral-border: #E6E3DC;
+  --status-neutral-dot: #8A847C;
+
+  /* Visibility — Team Internal (Admin/Editor ONLY, unmounted in Meeting Mode) */
+  --internal-ink: #475569;       /* Cool Slate — distinct from warm stone, zero purple */
+  --internal-bg: #F1F5F9;
+  --internal-border: #CBD5E1;
+  --internal-stripe: #64748B;
+
+  /* === Elevation (Restrained Warm Neutral Shadows) === */
+  --shadow-none: none;
+  --shadow-popover: 0 4px 12px -2px rgba(23, 23, 23, 0.08), 0 0 0 1px rgba(23, 23, 23, 0.04);
+  --shadow-modal: 0 16px 40px -8px rgba(23, 23, 23, 0.16), 0 0 0 1px rgba(23, 23, 23, 0.06);
+  --shadow-dock: 0 8px 24px -4px rgba(23, 23, 23, 0.14), 0 0 0 1px rgba(23, 23, 23, 0.08);
+
+  /* === Radius Scale (Architectural Precision) === */
+  --radius-xs: 4px;              /* Badges, status pills, 12-week cells, keycaps */
+  --radius-sm: 6px;              /* Buttons, inputs, dropdown triggers, segmented pills */
+  --radius-md: 8px;              /* Cards, data tables, alert banners */
+  --radius-lg: 10px;             /* Modals, redact studio, image lightbox */
+  --radius-full: 9999px;         /* Status dots (6px–8px) and user avatars ONLY */
+
+  /* === Layout & Motion === */
+  --rail-width: 236px;
+  --rail-collapsed: 64px;
+  --topbar-height: 56px;
+  --content-max: 1280px;
+  --content-max-meeting: 1440px;
+  --ease-editorial: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+}
+
+/* Meeting Mode Projector Overrides (applied on <html> or shell root) */
+.meeting-mode {
+  --ink-secondary: #44403C;      /* Deeper stone for washed-out conference projectors */
+  --ink-tertiary: #57534E;
+  --border-default: #D6D1C7;     /* Crisper hairline contrast on 1080p TVs */
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-inset: var(--bg-inset);
+  --color-row-hover: var(--bg-row-hover);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-tertiary: var(--ink-tertiary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-primary-hover);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-border: var(--accent-border);
+
+  --color-ok-ink: var(--status-ok-ink);
+  --color-ok-bg: var(--status-ok-bg);
+  --color-ok-border: var(--status-ok-border);
+  --color-warn-ink: var(--status-warn-ink);
+  --color-warn-bg: var(--status-warn-bg);
+  --color-warn-border: var(--status-warn-border);
+  --color-crit-ink: var(--status-crit-ink);
+  --color-crit-bg: var(--status-crit-bg);
+  --color-crit-border: var(--status-crit-border);
+  --color-neutral-ink: var(--status-neutral-ink);
+  --color-neutral-bg: var(--status-neutral-bg);
+  --color-neutral-border: var(--status-neutral-border);
+  --color-internal-ink: var(--internal-ink);
+  --color-internal-bg: var(--internal-bg);
+  --color-internal-border: var(--internal-border);
+
+  --font-sans: var(--font-ibm-plex-sans), var(--font-ibm-plex-sans-thai), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* === Base (editorial-design-system.md §2.2 Thai typography rules) === */
+@layer base {
+  html {
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    line-height: 1.35;
+  }
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 1px;
+  }
+  ::selection {
+    background: var(--accent-tint);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* English-only uppercase eyebrows; never apply to Thai text. */
+  .eyebrow-en {
+    font-size: 11px;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+  }
+  .meeting-mode .eyebrow-en {
+    font-size: 12px;
+  }
+  /* Calm skeleton breathing (no shimmer sweep). */
+  .skeleton {
+    background: var(--bg-subtle);
+    border-radius: var(--radius-sm);
+    animation: skeleton-breathe 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes skeleton-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
