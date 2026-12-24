@@ -1,5 +1,6 @@
 // T-16, T-17 and RF-1..RF-5 against a production build and a FRESHLY SEEDED local stack:
 //   npx supabase db reset && npm run bootstrap-admin && npm run build && npm run test:e2e
+import { createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createClient } from '@supabase/supabase-js';
 import { expect, test, type Browser, type Page } from '@playwright/test';
@@ -211,4 +212,56 @@ test('RF-5: a redacted screenshot uploads and loads through a signed URL', async
     await snap(page, name);
   }
   await page.context().close();
+});
+
+/** RFC 6238 code (SHA-1, 30 s, 6 digits) from a base32 secret. */
+function totp(secret: string): string {
+  const bits = [...secret.replace(/=+$/, '')].map((c) => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c).toString(2).padStart(5, '0')).join('');
+  const key = Buffer.from((bits.match(/.{8}/g) ?? []).map((b) => parseInt(b, 2)));
+  const counter = Buffer.alloc(8);
+  counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30_000)));
+  const mac = createHmac('sha1', key).update(counter).digest();
+  const offset = mac[mac.length - 1] & 15;
+  return String((mac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000).padStart(6, '0');
+}
+
+test('2FA: a password alone reaches no data once TOTP is verified', async ({ browser }) => {
+  const email = `mfa-${run}@example.local`;
+  const created = await service.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
+  expect(created.error).toBeNull();
+  const profile = await service.from('profiles').upsert({ id: created.data.user!.id, email, full_name: 'E2E MFA', role: 'editor', is_active: true });
+  expect(profile.error).toBeNull();
+
+  const client = () => createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+  const enrolled = client();
+  expect((await enrolled.auth.signInWithPassword({ email, password: PASSWORD })).error).toBeNull();
+  const factor = await enrolled.auth.mfa.enroll({ factorType: 'totp' });
+  expect(factor.error).toBeNull();
+  const secret = factor.data!.totp.secret;
+  expect((await enrolled.auth.mfa.challengeAndVerify({ factorId: factor.data!.id, code: totp(secret) })).error).toBeNull();
+  expect((await enrolled.from('workstreams').select('id')).data!.length).toBeGreaterThan(0);
+
+  // Same password, no code: talk to the API directly, bypassing the web app.
+  const thief = client();
+  expect((await thief.auth.signInWithPassword({ email, password: PASSWORD })).error).toBeNull();
+  for (const table of ['workstreams', 'tasks', 'profiles', 'cycle_entities', 'weekly_snapshots'] as const) {
+    expect((await thief.from(table).select('id')).data, table).toEqual([]);
+  }
+  expect((await thief.rpc('get_team_roster')).data).toEqual([]);
+  expect((await thief.rpc('prepare_weekly_draft', {})).error?.code).toBe('42501');
+  expect((await thief.auth.updateUser({ password: 'taken-over-passphrase-456' })).error).not.toBeNull();
+  expect((await thief.auth.mfa.unenroll({ factorId: factor.data!.id })).error).not.toBeNull();
+
+  // The real owner still gets in through the web app with the code.
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto('/login');
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await page.getByRole('button', { name: 'เข้าสู่ระบบ' }).click();
+  await page.locator('#totp').fill(totp(secret));
+  await page.getByRole('button', { name: 'ยืนยันรหัส 6 หลัก' }).click();
+  await page.waitForURL(/\/weekly/);
+  await expect(page.getByRole('navigation', { name: 'เมนูหลัก' })).toContainText('Procurement Dashboard');
+  await context.close();
 });

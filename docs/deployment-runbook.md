@@ -95,6 +95,9 @@ npm run dev
 
 ## 9. ข้อจำกัดที่ทราบ
 
-- 2FA บังคับที่ระดับแอป (middleware) แต่ฐานข้อมูลยังไม่ตรวจ `aal2`
+- 2FA เป็นทางเลือกต่อบัญชี แนะนำให้ Admin/Editor เปิดใช้ เมื่อเปิดแล้ว ทั้งแอปและฐานข้อมูลบังคับ `aal2`
+- ถ้าทำมือถือ/แอป Authenticator หาย: Owner เข้า Supabase **SQL Editor** ดูรายการก่อนด้วย
+  `select f.id, u.email, f.status from auth.mfa_factors f join auth.users u on u.id = f.user_id where u.email = '<email>';`
+  แล้วลบเฉพาะแถวนั้นด้วย `delete from auth.mfa_factors where id = '<id>';` จากนั้นให้ผู้ใช้ login และเปิด 2FA ใหม่
 - Alias Mask ใน Print PDF แทนชื่อจริงในข้อความอิสระให้ด้วย แต่บนหน้าจอ (รวม Meeting Mode) ซ่อนเฉพาะช่องชื่อ Distributor ไม่ควรพิมพ์ชื่อจริงลงในหมายเหตุ
 - ข้อมูลการเงินต้องไม่ถูกบันทึกในระบบ ช่องข้อความอิสระ (หมายเหตุ, คอมเมนต์) ไม่มีตัวกรองอัตโนมัติ

@@ -5,7 +5,6 @@ Task 1–16 ใน `plans/2026-12-21-cadence-implementation-plan.md` ทำค�
 
 ## ค้างไว้ (ยังไม่ทำ)
 
-- Database ยังไม่บังคับ `aal2` (2FA บังคับเฉพาะที่ middleware)
 - เปลี่ยนรหัสผ่านในหน้าบัญชีไม่ถามรหัสเดิม
 - คอมเมนต์ + action item บันทึกไม่เป็น transaction เดียว
 - ไม่มี icon rail 64px ช่วง 1024–1279px
