@@ -170,3 +170,15 @@
 
 [data-meeting-section] { scroll-margin-top: 16px; }
 .meeting-mode [data-active-section] { box-shadow: -12px 0 0 -10px var(--accent-primary); }
+
+/* Print-to-PDF weekly brief */
+@page { size: A4 landscape; margin: 12mm 14mm; }
+@media print {
+  html, body { background: #ffffff !important; color: #171717 !important; font-size: 9.5pt; line-height: 1.48; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  .print-page-break { break-before: page; }
+  .print-avoid-break, .print-card, tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .print-brief-root { max-width: none; padding: 0; }
+  .print-brief-root .card { border: 0.75pt solid #cfcac0; border-radius: 4pt; }
+}

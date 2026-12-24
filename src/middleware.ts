@@ -37,6 +37,8 @@ export async function middleware(request: NextRequest) {
 
   const finish = (res: NextResponse) => {
     Object.entries(headers).forEach(([key, value]) => res.headers.set(key, value));
+    // A printed brief must never be served from a shared or back-button cache.
+    if (pathname.endsWith('/print')) res.headers.set('Cache-Control', 'private, no-store');
     return res;
   };
   const deny = (status: number, redirectTo: string) => {
