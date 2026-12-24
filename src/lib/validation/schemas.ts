@@ -39,7 +39,7 @@ export const createIssueSchema = z.object({
 
 export const createCommentSchema = z
   .object({
-    target_type: z.enum(['weekly_snapshot', 'workstream', 'milestone', 'task', 'issue', 'deliverable', 'routine_run', 'cycle_entity']),
+    target_type: z.enum(['snapshot', 'workstream', 'task', 'issue', 'deliverable']),
     target_id: uuid,
     body: z.string().trim().min(1).max(4000),
     visibility: visibility.default('leadership_visible'),

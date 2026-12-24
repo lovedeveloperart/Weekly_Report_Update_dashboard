@@ -50,9 +50,14 @@ export async function middleware(request: NextRequest) {
   // getUser() revalidates the token with Supabase Auth (getSession() would trust the cookie).
   const {
     data: { user },
+    error: authError,
   } = await supabase.auth.getUser();
 
   if (isPublicRoute(pathname)) return finish(response);
+  // Database unreachable (e.g. Free Tier paused): show the resume notice, not a login loop.
+  if (authError?.name === 'AuthRetryableFetchError') {
+    return finish(NextResponse.rewrite(new URL('/paused', request.url), { status: 503 }));
+  }
   if (!user) return deny(401, '/login');
 
   // A user with a verified TOTP factor must finish the second step before reaching the app.

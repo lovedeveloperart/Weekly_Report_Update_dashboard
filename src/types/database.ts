@@ -15,15 +15,7 @@ export type RoutineRunStatus = 'pending' | 'completed' | 'completed_with_issues'
 export type ReconciliationStatus = 'not_checked' | 'matched' | 'mismatch';
 export type SnapshotStatus = 'draft' | 'published';
 export type ActionItemStatus = 'open' | 'done';
-export type CommentTargetType =
-  | 'weekly_snapshot'
-  | 'workstream'
-  | 'milestone'
-  | 'task'
-  | 'issue'
-  | 'deliverable'
-  | 'routine_run'
-  | 'cycle_entity';
+export type CommentTargetType = 'snapshot' | 'workstream' | 'task' | 'issue' | 'deliverable';
 export type Visibility = 'team_internal' | 'leadership_visible';
 export type UserRole = 'admin' | 'editor' | 'viewer';
 export type ViewerTier = 'manager' | 'head_of_procurement';
