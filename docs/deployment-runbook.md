@@ -89,9 +89,12 @@ npx supabase start
 npm run dev
 ```
 
+`test:e2e` ต้องรันกับ database local ที่เพิ่ง reset และสร้าง Admin แล้ว (`npx supabase db reset`, `npm run bootstrap-admin`, `npm run build`) ถ้าแก้ `supabase/config.jsonc` ต้อง `npx supabase stop` แล้ว `start` ใหม่ ค่าจึงมีผล
+
 ตรวจก่อน push: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run test:db`, `npm run test:e2e`
 
 ## 9. ข้อจำกัดที่ทราบ
 
 - 2FA บังคับที่ระดับแอป (middleware) แต่ฐานข้อมูลยังไม่ตรวจ `aal2`
+- Alias Mask ใน Print PDF แทนชื่อจริงในข้อความอิสระให้ด้วย แต่บนหน้าจอ (รวม Meeting Mode) ซ่อนเฉพาะช่องชื่อ Distributor ไม่ควรพิมพ์ชื่อจริงลงในหมายเหตุ
 - ข้อมูลการเงินต้องไม่ถูกบันทึกในระบบ ช่องข้อความอิสระ (หมายเหตุ, คอมเมนต์) ไม่มีตัวกรองอัตโนมัติ
