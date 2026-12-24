@@ -6,6 +6,9 @@
 
 BEGIN;
 
+CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
+SELECT plan(1);
+
 DO $$
 DECLARE
   v_admin_id          uuid := '11111111-1111-4111-8111-111111111111';
@@ -269,5 +272,8 @@ BEGIN
   RAISE NOTICE 'ALL RPC ASSERTIONS PASSED (T-07, T-09, T-11, T-12, T-14, RF-3)';
 END;
 $$;
+
+SELECT pass('all assertions in this suite passed');
+SELECT * FROM finish();
 
 ROLLBACK;

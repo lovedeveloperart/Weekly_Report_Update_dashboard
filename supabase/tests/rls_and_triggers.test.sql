@@ -6,6 +6,13 @@
 
 BEGIN;
 
+CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
+SELECT plan(1);
+
+-- Newer Supabase Storage blocks direct SQL DELETE unless this flag is set (the Storage API
+-- sets it for its own requests). RLS on storage.objects is still enforced.
+SET LOCAL storage.allow_delete_query = 'true';
+
 -- Test fixture UUIDs
 DO $$
 DECLARE
@@ -341,5 +348,8 @@ BEGIN
   RAISE NOTICE 'ALL RLS, TRIGGER & STORAGE ASSERTIONS PASSED (T-01..T-10, T-13, T-15, RF-4)';
 END;
 $$;
+
+SELECT pass('all assertions in this suite passed');
+SELECT * FROM finish();
 
 ROLLBACK;
