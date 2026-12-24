@@ -251,6 +251,9 @@ test('2FA: a password alone reaches no data once TOTP is verified', async ({ bro
   expect((await thief.rpc('prepare_weekly_draft', {})).error?.code).toBe('42501');
   expect((await thief.auth.updateUser({ password: 'taken-over-passphrase-456' })).error).not.toBeNull();
   expect((await thief.auth.mfa.unenroll({ factorId: factor.data!.id })).error).not.toBeNull();
+  // Nor may they register their own authenticator and climb to aal2 with it.
+  const rogue = await thief.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'rogue' });
+  expect(rogue.error).not.toBeNull();
 
   // The real owner still gets in through the web app with the code.
   const context = await browser.newContext();
