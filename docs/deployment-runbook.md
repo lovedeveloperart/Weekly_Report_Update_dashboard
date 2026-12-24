@@ -60,6 +60,17 @@ BOOTSTRAP_EMAIL='you@example.com' BOOTSTRAP_PASSWORD='<อย่างน้อ�
 
 3. Deploy แล้วลอง login ด้วย Admin
 
+### 4B. ทางเลือก: Deploy บน Netlify (ใช้แทนข้อ 4)
+
+1. https://app.netlify.com → **Add new project → Import an existing project → GitHub** แล้วเลือก repo
+2. **Branch to deploy** เลือก branch ที่มีโค้ดแอป (ถ้ายังไม่ merge เข้า `main`)
+3. ค่า build อ่านจาก `netlify.toml` ไม่ต้องกรอกเอง
+4. ใส่ Environment Variables 4 ตัวตามตารางข้อ 4 โดยตั้ง "Contains secret values" เฉพาะ `SUPABASE_SERVICE_ROLE_KEY`
+5. Deploy ครั้งแรก คัดลอก URL ที่ได้ไปใส่ `NEXT_PUBLIC_APP_URL` แล้ว **Trigger deploy** ใหม่อีกครั้ง
+6. ทดสอบ: login, เปิด `/weekly`, สร้างลิงก์เชิญ, อัปโหลดภาพ, ส่งออก PDF
+
+> ทดสอบแล้วแค่ขั้น build ด้วย Netlify CLI ในเครื่อง ยังไม่เคยรันจริงบน Netlify ให้ตรวจเงื่อนไขและโควตาแพ็กเกจฟรีก่อนใช้งาน
+
 ## 5. เชิญสมาชิก / รีเซ็ตรหัสผ่าน
 
 `ตั้งค่า & ทีมงาน` → กรอกข้อมูล → `สร้างลิงก์เชิญสมาชิกใหม่` → คัดลอกลิงก์ส่งทาง Teams/LINE

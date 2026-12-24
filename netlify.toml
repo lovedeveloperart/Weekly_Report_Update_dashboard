@@ -1,0 +1,8 @@
+# Netlify auto-detects Next.js and adds its runtime. Environment variables are set in the
+# Netlify UI, never in this file.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
