@@ -11,10 +11,13 @@ export function ActionItemList({
   items,
   workstreams,
   canEdit,
+  weekKeys = {},
 }: {
   items: ActionItemRow[];
   workstreams: Array<{ id: string; name: string }>;
   canEdit: boolean;
+  /** snapshot id -> week key, to show where a follow-up was raised. */
+  weekKeys?: Record<string, string>;
 }) {
   const { meetingMode } = useMeetingMode();
   const { run, error, pending } = useAction();
@@ -30,6 +33,8 @@ export function ActionItemList({
               {a.title}
             </span>
             <span className="caption">{workstreams.find((w) => w.id === a.workstream_id)?.name}</span>
+            {a.snapshot_id && weekKeys[a.snapshot_id] ? <span className="caption font-mono">จาก {weekKeys[a.snapshot_id].slice(5)}</span> : null}
+            {a.due_week ? <span className="caption font-mono">กำหนด {a.due_week.slice(5)}</span> : null}
             {canEdit && !meetingMode ? (
               <button type="button" className="btn btn-sm" disabled={pending} onClick={() => run(() => resolveActionItemAction(a.id, true))}>ปิดรายการ</button>
             ) : null}

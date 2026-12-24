@@ -25,7 +25,7 @@ export interface RoutineAnomaly {
 }
 
 export interface WeeklyDiffResult {
-  completed: DiffTask[];
+  completed: Array<Pick<DiffTask, 'id' | 'title' | 'workstream_name'>>;
   activeTasks: DiffTask[];
   blockers: DiffBlocker[];
   routineAnomalies: RoutineAnomaly[];
@@ -36,6 +36,7 @@ export function buildWeeklyDiff(payload: SnapshotPayloadV1): WeeklyDiffResult {
   for (const w of payload.workstreams) {
     const workstream_name = w.name;
     result.completed.push(...w.completed_tasks.map((t) => ({ ...t, workstream_name })));
+    result.completed.push(...w.resolved_issues.map((i) => ({ ...i, workstream_name })));
     for (const t of w.active_tasks) {
       if (t.status === 'blocked') {
         result.blockers.push({ id: t.id, kind: 'task', title: t.title, workstream_name, carry_over_count: t.carry_over_count });
