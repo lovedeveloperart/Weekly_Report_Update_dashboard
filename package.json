@@ -13,13 +13,12 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:db": "supabase test db",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "bootstrap-admin": "tsx --env-file-if-exists=.env.local --conditions=react-server scripts/bootstrap-admin.ts"
   },
   "dependencies": {
-    "@date-fns/tz": "^1.5.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
-    "date-fns": "^4.4.0",
     "lucide-react": "^1.96.0",
     "next": "^15.5.31",
     "react": "^19.3.1",
