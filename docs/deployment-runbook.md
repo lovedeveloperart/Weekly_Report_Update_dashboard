@@ -1,0 +1,97 @@
+# Cadence — Deployment & Operations Runbook
+
+คู่มือสำหรับ Owner ใช้บริการฟรี 2 บัญชีเท่านั้น: **Supabase Free** + **Vercel Hobby** (ไม่ต้องผูกบัตรเครดิต)
+
+> ตรวจเงื่อนไข Free tier ล่าสุดของทั้งสองบริการก่อนใช้งานจริง โดยเฉพาะข้อกำหนดของ Vercel Hobby ที่จำกัดการใช้งานเชิงพาณิชย์
+
+## 1. สร้าง Supabase project
+
+1. สร้าง project ใหม่ที่ https://supabase.com/dashboard (เลือก region Singapore)
+2. **Authentication → Sign In / Providers**
+   - `Allow new users to sign up` = **OFF**
+   - Email provider = **ON**, `Confirm email` = **ON**
+   - `Minimum password length` = **12**
+   - Custom SMTP = **ไม่ตั้งค่า** (ระบบไม่ส่งอีเมลใดๆ)
+3. **Authentication → Multi-Factor** เปิด TOTP (enroll + verify)
+
+## 2. สร้างตาราง
+
+```bash
+npm ci
+```
+
+```bash
+npx supabase login
+```
+
+```bash
+npx supabase link --project-ref <project-ref>
+```
+
+```bash
+npx supabase db push
+```
+
+ใส่ข้อมูลเริ่มต้น (ไม่บังคับ): เปิด `supabase/seed.sql` แล้วรันใน **SQL Editor** ของ Supabase
+
+## 3. ตั้งค่า env และสร้าง Admin คนแรก
+
+สร้างไฟล์ `.env.local` จาก `.env.example` (ห้าม commit) ค่า key อยู่ที่ **Project Settings → API**
+
+สร้าง Admin คนแรก (รันครั้งเดียว):
+
+```bash
+BOOTSTRAP_EMAIL='you@example.com' BOOTSTRAP_PASSWORD='<อย่างน้อย 12 ตัว>' BOOTSTRAP_NAME='ชื่อของคุณ' npm run bootstrap-admin
+```
+
+บน Windows PowerShell ให้ตั้งค่า `$env:BOOTSTRAP_EMAIL` ฯลฯ ก่อน แล้วรัน `npm run bootstrap-admin`
+
+## 4. Deploy บน Vercel
+
+1. Import GitHub repo ที่ https://vercel.com/new (Framework: Next.js)
+2. ใส่ Environment Variables:
+
+| ชื่อ | ค่า |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon / publishable key |
+| `SUPABASE_SERVICE_ROLE_KEY` | service_role / secret key (**ห้าม**ขึ้นต้นด้วย `NEXT_PUBLIC_`) |
+| `NEXT_PUBLIC_APP_URL` | URL จริงของแอป เช่น `https://cadence-xxx.vercel.app` |
+
+3. Deploy แล้วลอง login ด้วย Admin
+
+## 5. เชิญสมาชิก / รีเซ็ตรหัสผ่าน
+
+`ตั้งค่า & ทีมงาน` → กรอกข้อมูล → `สร้างลิงก์เชิญสมาชิกใหม่` → คัดลอกลิงก์ส่งทาง Teams/LINE
+ลิงก์ใช้ได้ครั้งเดียวและมีอายุจำกัด ถ้าหมดอายุให้กด `สร้างลิงก์รีเซ็ตรหัสผ่าน`
+
+## 6. Supabase พักโปรเจกต์ (ไม่มีการใช้งาน ~7 วัน)
+
+อาการ: หน้าเว็บแจ้งว่าฐานข้อมูลพักการใช้งาน
+แก้: เข้า Supabase Dashboard → เลือก project → **Restore / Resume** รอสักครู่แล้ว refresh
+ก่อนหยุดยาว (สงกรานต์ / ปีใหม่) ให้ดาวน์โหลด JSON backup ไว้
+
+## 7. Backup
+
+`ตั้งค่า & ทีมงาน` → `ดาวน์โหลด JSON backup` เก็บข้อมูลทุกตาราง (ไม่รวมไฟล์ภาพ)
+ไฟล์นี้มีโน้ตภายในทีมและชื่อจริง Distributor ให้เก็บในที่ปลอดภัย
+
+## 8. พัฒนาในเครื่อง (Windows)
+
+- Clone ไว้ **นอก OneDrive** เช่น `D:\dev\cadence` (OneDrive lock ไฟล์ใน `node_modules/` และ `.next/`)
+- ต้องมี Node.js 22 และ Docker Desktop
+
+```bash
+npx supabase start
+```
+
+```bash
+npm run dev
+```
+
+ตรวจก่อน push: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run test:db`, `npm run test:e2e`
+
+## 9. ข้อจำกัดที่ทราบ
+
+- 2FA บังคับที่ระดับแอป (middleware) แต่ฐานข้อมูลยังไม่ตรวจ `aal2`
+- ข้อมูลการเงินต้องไม่ถูกบันทึกในระบบ ช่องข้อความอิสระ (หมายเหตุ, คอมเมนต์) ไม่มีตัวกรองอัตโนมัติ
