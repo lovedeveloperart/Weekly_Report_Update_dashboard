@@ -12,3 +12,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# TypeScript / test output
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
