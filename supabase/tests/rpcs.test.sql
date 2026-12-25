@@ -9,6 +9,18 @@ BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 SELECT plan(1);
 
+-- Isolate from seed data: drop existing snapshot rows inside this rolled-back transaction so fixed week keys never collide.
+ALTER TABLE public.weekly_snapshots DISABLE TRIGGER USER;
+ALTER TABLE public.snapshot_internal_notes DISABLE TRIGGER USER;
+DELETE FROM public.action_items WHERE snapshot_id IS NOT NULL;
+DELETE FROM public.snapshot_internal_notes;
+UPDATE public.tasks SET captured_in_snapshot_id = NULL WHERE captured_in_snapshot_id IS NOT NULL;
+UPDATE public.issues SET captured_in_snapshot_id = NULL WHERE captured_in_snapshot_id IS NOT NULL;
+UPDATE public.deliverables SET captured_in_snapshot_id = NULL WHERE captured_in_snapshot_id IS NOT NULL;
+DELETE FROM public.weekly_snapshots;
+ALTER TABLE public.snapshot_internal_notes ENABLE TRIGGER USER;
+ALTER TABLE public.weekly_snapshots ENABLE TRIGGER USER;
+
 DO $$
 DECLARE
   v_admin_id          uuid := '11111111-1111-4111-8111-111111111111';

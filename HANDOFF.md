@@ -1,5 +1,11 @@
 # Cadence — Agent Handoff Brief (Ready for Claude)
 
+> **อัปเดต 2026-12-25 — อ่านก่อน**
+> - Build ครบ Task 1–16 แล้ว สถานะล่าสุดและงานค้างอยู่ที่ `docs/STATUS.md` วิธี deploy อยู่ที่ `docs/deployment-runbook.md`
+> - ส่วนที่ล้าสมัยในไฟล์นี้: ข้อ 4, 5, 6 (เขียนก่อนเริ่ม build) ส่วน **Locked User Decisions ในข้อ 2 ยังใช้อยู่**
+> - branch `claude/great-planck-t8qu5v` เป็นแอปอีกชุดที่ build แยกกัน ห้าม merge รวมกับชุดนี้
+> - ห้ามแก้ migration เดิม ให้เพิ่มไฟล์ใหม่แทน
+
 - **Date**: 2026-12-21
 - **Project**: **Cadence** — Internal Team Work-Tracking & Weekly Executive Review Dashboard
 - **User Language**: **Communicate with the user in Thai** (natural Thai + English technical terms). App UI is **Thai + English hybrid** (zero emojis).
