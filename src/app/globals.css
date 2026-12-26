@@ -1,98 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  /* === Surfaces (Warm Alabaster Paper Architecture) === */
-  --bg-canvas: #F8F7F4;          /* Page background */
-  --bg-surface: #FFFFFF;         /* Cards, tables, modals, primary panels */
-  --bg-subtle: #F2F0EB;          /* Table headers, inset cards, skeleton fill, nav rail bg */
-  --bg-inset: #EAE6DE;           /* Segmented control well, keycaps, progress track */
-  --bg-row-hover: #FAF9F6;       /* Subtle warm table/list hover */
+  /* === Surfaces (Calm Warm Linen & Crisp Paper Architecture) === */
+  --bg-canvas: #F6F5F1;          /* Soft daylight linen page background */
+  --bg-surface: #FFFFFF;         /* Crisp paper white cards, tables, modals */
+  --bg-rail: #ECEAE3;            /* Tactile pebble sidebar for quiet separation */
+  --bg-subtle: #F2F0EA;          /* Table headers, inset cards, muted chips */
+  --bg-inset: #E7E4DB;           /* Segmented control well, progress tracks */
+  --bg-row-hover: #F9F8F5;       /* Subtle warm table/list hover */
 
   /* === Structural 1px Borders === */
-  --border-subtle: #EDEAE4;      /* Internal row dividers, card hairlines */
-  --border-default: #E6E3DC;     /* Primary card, table, input, and shell boundaries */
-  --border-strong: #CFCAC0;      /* Hover border, secondary controls, dashed dropzones */
-  --border-focus: #1E3A5F;       /* Focus-visible outline */
+  --border-subtle: #ECE9E2;      /* Internal row dividers, card hairlines */
+  --border-default: #E1DED6;     /* Primary card, table, input, and shell boundaries */
+  --border-strong: #C9C4B8;      /* Hover border, secondary controls, dashed dropzones */
+  --border-focus: #1D4454;       /* Deep Harbor Slate focus-visible outline */
 
-  /* === Ink Hierarchy (Contrast-Verified on #FFFFFF and #F8F7F4) === */
-  --ink-primary: #171717;        /* ~15.8:1 on canvas — headings, primary data, titles */
-  --ink-secondary: #57534E;      /* ~7.0:1 on canvas (AAA) — body metadata, table headers */
-  --ink-tertiary: #6B655E;       /* ~5.3:1 on canvas (AA) — timestamps, secondary captions */
-  --ink-muted: #8A847C;          /* Non-text cues, inactive icons, placeholders ONLY */
+  /* === Ink Hierarchy (WCAG Contrast-Verified on #FFFFFF and #F6F5F1) === */
+  --ink-primary: #181816;        /* ~16.5:1 on canvas — headings, primary data, titles */
+  --ink-secondary: #4F4B45;      /* ~7.9:1 on canvas (AAA) — body metadata, table headers */
+  --ink-tertiary: #67625A;       /* ~5.6:1 on canvas (AA) — timestamps, captions */
+  --ink-muted: #857F76;          /* Non-text cues, inactive icons, placeholders ONLY */
   --ink-inverse: #FFFFFF;        /* Ink on --accent-primary surfaces */
 
-  /* === Primary Accent (Deep Forest Slate) === */
-  --accent-primary: #1E3A5F;     /* Primary buttons, active nav/tabs, links, selected week */
-  --accent-primary-hover: #162C49;
-  --accent-primary-active: #102138;
-  --accent-tint: #EEF2F6;        /* Active rail item, selected chip, action-item header */
-  --accent-border: #C5D1DF;      /* Accent hairline border */
+  /* === Primary Accent (Deep Harbor Slate — Calm, Non-AI, Distinct from Status Green) === */
+  --accent-primary: #1D4454;     /* Primary CTAs, active nav, links, selected week */
+  --accent-primary-hover: #153340;
+  --accent-primary-active: #0F2630;
+  --accent-tint: #EBF1F4;        /* Active rail item, subtle callout fill */
+  --accent-border: #C1D2DA;      /* Hairline accent border */
 
-  /* === Semantic Status Tokens (Strictly Functional) === */
+  /* === Semantic Status Tokens (Restrained, High-Contrast, Daytime & Projector Safe) === */
   /* Positive / Botanical: on_track, done, matched, completed, published */
-  --status-ok-ink: #15803D;      /* ~5.1:1 on ok-bg */
-  --status-ok-bg: #ECFDF3;
-  --status-ok-border: #BBF7D0;
-  --status-ok-dot: #16A34A;
+  --status-ok-ink: #146C43;      /* ~6.1:1 on ok-bg */
+  --status-ok-bg: #ECF7F1;
+  --status-ok-border: #BBE0CC;
+  --status-ok-dot: #198754;
 
   /* Warning / Ochre: at_risk, in_progress, carry_over (2W), completed_with_issues, draft, high */
-  --status-warn-ink: #B45309;    /* ~5.0:1 on warn-bg */
-  --status-warn-bg: #FEF9EE;
-  --status-warn-border: #FDE68A;
-  --status-warn-dot: #D97706;
+  --status-warn-ink: #9A4D09;    /* ~5.4:1 on warn-bg */
+  --status-warn-bg: #FDF5E7;
+  --status-warn-border: #EFD5A3;
+  --status-warn-dot: #C76A10;
 
-  /* Critical / Brick: blocked, critical, mismatch, carry_over (3W+), blocker_age (7d+) */
-  --status-crit-ink: #B91C1C;    /* ~5.9:1 on crit-bg */
-  --status-crit-bg: #FEF2F2;
-  --status-crit-border: #FECACA;
-  --status-crit-dot: #DC2626;
+  /* Critical / Terracotta Brick: blocked, critical, mismatch, carry_over (3W+), blocker_age (7d+) */
+  --status-crit-ink: #A62626;    /* ~6.0:1 on crit-bg */
+  --status-crit-bg: #FCEEEE;
+  --status-crit-border: #ECC2C2;
+  --status-crit-dot: #C93535;
 
-  /* Neutral / Stone: backlog, todo, planned, not_checked, pending, skipped, maintenance, archived */
-  --status-neutral-ink: #57534E;
-  --status-neutral-bg: #F2F0EB;
-  --status-neutral-border: #E6E3DC;
-  --status-neutral-dot: #8A847C;
+  /* Neutral / Warm Stone: backlog, todo, planned, not_checked, pending, skipped, maintenance, archived */
+  --status-neutral-ink: #4F4B45;
+  --status-neutral-bg: #F2F0EA;
+  --status-neutral-border: #DDD9D0;
+  --status-neutral-dot: #857F76;
 
-  /* Visibility — Team Internal (Admin/Editor ONLY, unmounted in Meeting Mode) */
-  --internal-ink: #475569;       /* Cool Slate — distinct from warm stone, zero purple */
-  --internal-bg: #F1F5F9;
-  --internal-border: #CBD5E1;
-  --internal-stripe: #64748B;
+  /* Visibility — Team Internal (Admin/Editor ONLY, hard-unmounted in Meeting Mode) */
+  --internal-ink: #3F4C5A;       /* Cool Slate — distinct from warm stone, zero purple */
+  --internal-bg: #EEF2F6;
+  --internal-border: #C8D2DC;
+  --internal-stripe: #5A6B7D;
 
-  /* === Elevation (Restrained Warm Neutral Shadows) === */
+  /* === Elevation (Restrained Offset Shadows — Floating Overlays Only) === */
   --shadow-none: none;
-  --shadow-popover: 0 4px 12px -2px rgba(23, 23, 23, 0.08), 0 0 0 1px rgba(23, 23, 23, 0.04);
-  --shadow-modal: 0 16px 40px -8px rgba(23, 23, 23, 0.16), 0 0 0 1px rgba(23, 23, 23, 0.06);
-  --shadow-dock: 0 8px 24px -4px rgba(23, 23, 23, 0.14), 0 0 0 1px rgba(23, 23, 23, 0.08);
+  --shadow-control: 0 1px 2px rgba(24, 24, 22, 0.06);
+  --shadow-popover: 0 4px 12px -2px rgba(24, 24, 22, 0.08), 0 0 0 1px rgba(24, 24, 22, 0.05);
+  --shadow-modal: 0 20px 48px -12px rgba(24, 24, 22, 0.18), 0 0 0 1px rgba(24, 24, 22, 0.06);
+  --shadow-dock: 0 10px 28px -6px rgba(24, 24, 22, 0.16), 0 0 0 1px rgba(24, 24, 22, 0.08);
 
-  /* === Radius Scale (Architectural Precision) === */
-  --radius-xs: 4px;              /* Badges, status pills, 12-week cells, keycaps */
-  --radius-sm: 6px;              /* Buttons, inputs, dropdown triggers, segmented pills */
-  --radius-md: 8px;              /* Cards, data tables, alert banners */
-  --radius-lg: 10px;             /* Modals, redact studio, image lightbox */
-  --radius-full: 9999px;         /* Status dots (6px–8px) and user avatars ONLY */
+  /* === Radius Scale (Consistent Architectural Precision) === */
+  --radius-xs: 5px;              /* Badges, status pills, 12-week cells, keycaps */
+  --radius-sm: 7px;              /* Buttons, inputs, dropdown triggers, nav links */
+  --radius-md: 10px;             /* Cards, data tables, alert banners */
+  --radius-lg: 12px;             /* Modals, redact studio, image lightbox */
+  --radius-full: 9999px;         /* Status dots and user avatars ONLY */
 
   /* === Layout & Motion === */
-  --rail-width: 236px;
+  --rail-width: 244px;
   --rail-collapsed: 64px;
   --topbar-height: 56px;
-  --content-max: 1280px;
+  --content-max: 1320px;
   --content-max-meeting: 1440px;
   --ease-editorial: cubic-bezier(0.2, 0, 0, 1);
-  --dur-fast: 120ms;
-  --dur-base: 180ms;
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
 }
 
-/* Meeting Mode Projector Overrides (applied on <html> or shell root) */
+/* Meeting Mode Projector Overrides (applied on <html>) */
 .meeting-mode {
-  --ink-secondary: #44403C;      /* Deeper stone for washed-out conference projectors */
-  --ink-tertiary: #57534E;
-  --border-default: #D6D1C7;     /* Crisper hairline contrast on 1080p TVs */
+  --ink-secondary: #3D3A34;      /* Deeper ink for washed-out conference projectors */
+  --ink-tertiary: #4F4B45;
+  --border-default: #CFCAC0;     /* Crisper hairline contrast on 1080p TVs */
 }
 
 @theme inline {
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
+  --color-rail: var(--bg-rail);
   --color-subtle: var(--bg-subtle);
   --color-inset: var(--bg-inset);
   --color-row-hover: var(--bg-row-hover);
@@ -108,21 +111,26 @@
 
   --color-accent: var(--accent-primary);
   --color-accent-hover: var(--accent-primary-hover);
+  --color-accent-active: var(--accent-primary-active);
   --color-accent-tint: var(--accent-tint);
   --color-accent-border: var(--accent-border);
 
   --color-ok-ink: var(--status-ok-ink);
   --color-ok-bg: var(--status-ok-bg);
   --color-ok-border: var(--status-ok-border);
+  --color-ok-dot: var(--status-ok-dot);
   --color-warn-ink: var(--status-warn-ink);
   --color-warn-bg: var(--status-warn-bg);
   --color-warn-border: var(--status-warn-border);
+  --color-warn-dot: var(--status-warn-dot);
   --color-crit-ink: var(--status-crit-ink);
   --color-crit-bg: var(--status-crit-bg);
   --color-crit-border: var(--status-crit-border);
+  --color-crit-dot: var(--status-crit-dot);
   --color-neutral-ink: var(--status-neutral-ink);
   --color-neutral-bg: var(--status-neutral-bg);
   --color-neutral-border: var(--status-neutral-border);
+  --color-neutral-dot: var(--status-neutral-dot);
   --color-internal-ink: var(--internal-ink);
   --color-internal-bg: var(--internal-bg);
   --color-internal-border: var(--internal-border);
@@ -132,53 +140,248 @@
 }
 
 @layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-canvas text-ink-primary font-sans antialiased;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.62;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { line-height: 1.4; }
-  :focus-visible { outline: 2px solid var(--border-focus); outline-offset: 1px; }
-  .meeting-mode body { font-size: 16.5px; line-height: 1.55; }
+
+  ::selection {
+    background-color: var(--accent-tint);
+    color: var(--ink-primary);
+  }
+
+  h1, h2, h3, h4 {
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  input, textarea, select {
+    caret-color: var(--accent-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+
+  /* Calm, palette-matched scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .meeting-mode body {
+    font-size: 16.5px;
+    line-height: 1.56;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer components {
-  .card { @apply rounded-[8px] border border-border-default bg-surface; }
-  .card-head { @apply flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle px-5 py-3; }
-  .card-body { @apply px-5 py-4; }
-  .section-title { @apply text-[15px] font-semibold leading-[1.4]; }
-  .page-title { @apply text-[22px] font-semibold leading-[1.35]; }
-  .eyebrow { @apply font-mono text-[11px] font-semibold uppercase leading-[1.35] tracking-[0.06em] text-ink-tertiary; }
-  .caption { @apply text-[12px] leading-[1.45] text-ink-tertiary; }
-  .btn { @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border border-border-strong bg-surface px-3 py-1 text-[13px] font-medium leading-[1.45] text-ink-primary transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply border-accent bg-accent text-white hover:bg-accent-hover; }
-  .btn-danger { @apply border-crit-border text-crit-ink hover:bg-crit-bg; }
-  .btn-sm { @apply min-h-8 px-2.5 text-[12px]; }
-  .input { @apply min-h-9 w-full rounded-[6px] border border-border-strong bg-surface px-2.5 py-1 text-[13px] leading-[1.45] text-ink-primary placeholder:text-ink-muted; }
-  .label { @apply mb-1 block text-[12px] font-medium leading-[1.45] text-ink-secondary; }
-  .link { @apply text-accent underline-offset-2 hover:underline; }
-  .table { @apply w-full border-collapse text-left text-[13px] leading-[1.48]; }
-  .table th { @apply border-b border-border-default bg-subtle px-3.5 py-2 text-[11px] font-semibold leading-[1.45] text-ink-secondary; }
-  .table td { @apply border-b border-border-subtle px-3.5 py-2.5 align-top; }
-  .table tbody tr:hover { @apply bg-row-hover; }
-  .internal-row { @apply border-l-2 border-dashed border-l-[#64748b] bg-internal-bg; }
-  .meeting-mode .card-body { @apply px-6 py-5; }
-  .meeting-mode .page-title { font-size: 28px; }
-  .meeting-mode .section-title { font-size: 18px; }
-  .meeting-mode .table { font-size: 15px; }
+  /* === Cards & Surfaces (Flat 1px border grammar, zero shadows at rest) === */
+  .card {
+    @apply rounded-[10px] border border-border-default bg-surface;
+  }
+  .card-head {
+    @apply flex flex-wrap items-center justify-between gap-2.5 border-b border-border-subtle px-5 py-3.5;
+  }
+  .card-body {
+    @apply px-5 py-4;
+  }
+
+  /* === Typography Helpers (Thai-safe line heights, zero positive letter-spacing on Thai) === */
+  .page-title {
+    @apply text-[24px] font-semibold leading-[1.35] text-ink-primary;
+  }
+  .section-title {
+    @apply text-[15px] font-semibold leading-[1.4] text-ink-primary;
+  }
+  /* Kept for compatibility with auth/settings pages in Claude's lane */
+  .eyebrow {
+    @apply font-mono text-[11px] font-semibold uppercase leading-[1.35] tracking-[0.06em] text-ink-tertiary;
+  }
+  .caption {
+    @apply text-[12px] leading-[1.5] text-ink-tertiary;
+  }
+
+  /* === Buttons (Uniform radius, height, hover, active, disabled transitions) === */
+  .btn {
+    @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[7px] border border-border-default bg-surface px-3.5 py-1.5 text-[13px] font-medium leading-[1.45] text-ink-primary transition-colors duration-[140ms] hover:border-border-strong hover:bg-row-hover active:bg-subtle disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover active:bg-accent-active;
+  }
+  .btn-subtle {
+    @apply border-transparent bg-subtle text-ink-primary hover:bg-inset active:bg-border-default;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent text-ink-secondary hover:bg-subtle hover:text-ink-primary;
+  }
+  .btn-danger {
+    @apply border-crit-border bg-surface text-crit-ink hover:border-crit-ink/40 hover:bg-crit-bg;
+  }
+  .btn-warn {
+    @apply border-warn-border bg-warn-bg text-warn-ink hover:border-warn-ink/40;
+  }
+  .btn-sm {
+    @apply min-h-8 gap-1.5 rounded-[6px] px-2.5 py-1 text-[12px] leading-[1.45];
+  }
+  .btn-icon {
+    @apply min-h-8 w-8 shrink-0 p-0;
+  }
+
+  /* === Segmented Control Well === */
+  .segmented {
+    @apply inline-flex items-center gap-0.5 rounded-[8px] border border-border-default bg-inset p-0.5;
+  }
+  .segmented-item {
+    @apply inline-flex min-h-7 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] px-3 py-1 text-[12px] font-medium leading-[1.45] text-ink-secondary transition-colors duration-[140ms] hover:text-ink-primary;
+  }
+  .segmented-item[aria-pressed="true"],
+  .segmented-item[data-active="true"] {
+    @apply bg-surface font-semibold text-ink-primary;
+    box-shadow: var(--shadow-control);
+  }
+
+  /* === Form Controls === */
+  .input {
+    @apply min-h-9 w-full rounded-[7px] border border-border-default bg-surface px-3 py-1.5 text-[13px] leading-[1.5] text-ink-primary transition-colors duration-[140ms] placeholder:text-ink-muted hover:border-border-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-60;
+  }
+  .label {
+    @apply mb-1.5 block text-[12px] font-medium leading-[1.45] text-ink-secondary;
+  }
+  .link {
+    @apply text-accent underline-offset-[3px] transition-colors duration-[140ms] hover:text-accent-hover hover:underline;
+  }
+
+  /* === Data Tables === */
+  .table {
+    @apply w-full border-collapse text-left text-[13px] leading-[1.5];
+  }
+  .table th {
+    @apply border-b border-border-default bg-subtle px-4 py-2.5 text-[12px] font-semibold leading-[1.45] text-ink-secondary;
+  }
+  .table td {
+    @apply border-b border-border-subtle px-4 py-3 align-top;
+  }
+  .table tbody tr:last-child td,
+  .table tbody tr:last-child th {
+    @apply border-b-0;
+  }
+  .table tbody tr {
+    @apply transition-colors duration-[120ms];
+  }
+  .table tbody tr:hover {
+    @apply bg-row-hover;
+  }
+
+  /* === Keycap Hint === */
+  .kbd {
+    @apply inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[4px] border border-border-default bg-surface px-1 font-mono text-[10px] font-medium leading-none text-ink-tertiary;
+  }
+
+  /* === Team Internal Boundary (Full tint & border — no one-sided bar stripe) === */
+  .internal-row {
+    @apply bg-internal-bg/75;
+  }
+  .internal-card {
+    @apply rounded-[10px] border border-internal-border bg-internal-bg;
+  }
+
+  /* === Meeting Mode Scale Adjustments === */
+  .meeting-mode .card-body {
+    @apply px-6 py-5;
+  }
+  .meeting-mode .card-head {
+    @apply px-6 py-4;
+  }
+  .meeting-mode .page-title {
+    font-size: 30px;
+  }
+  .meeting-mode .section-title {
+    font-size: 18px;
+  }
+  .meeting-mode .table {
+    font-size: 15px;
+  }
+
+  /* === Native Disclosure (<details>) Reset === */
+  details.card > summary {
+    list-style: none;
+  }
+  details.card > summary::-webkit-details-marker {
+    display: none;
+  }
+  details.card:not([open]) > summary {
+    @apply border-b-0;
+  }
+  details.card > summary .disclosure-chevron {
+    transition: transform var(--dur-base) var(--ease-editorial);
+  }
+  details.card[open] > summary .disclosure-chevron {
+    transform: rotate(180deg);
+  }
 }
 
-[data-meeting-section] { scroll-margin-top: 16px; }
-.meeting-mode [data-active-section] { box-shadow: -12px 0 0 -10px var(--accent-primary); }
+/* Meeting Mode Section Navigation */
+[data-meeting-section] {
+  scroll-margin-top: 20px;
+}
+.meeting-mode [data-active-section] {
+  border-radius: 12px;
+  outline: 2px solid var(--accent-border);
+  outline-offset: 8px;
+}
 
-/* Print-to-PDF weekly brief */
-@page { size: A4 landscape; margin: 12mm 14mm; }
+/* Print-to-PDF A4 Landscape Weekly Brief */
+@page {
+  size: A4 landscape;
+  margin: 12mm 14mm;
+}
 @media print {
-  html, body { background: #ffffff !important; color: #171717 !important; font-size: 9.5pt; line-height: 1.48; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .no-print { display: none !important; }
-  .print-page-break { break-before: page; }
-  .print-avoid-break, .print-card, tr { break-inside: avoid; }
-  thead { display: table-header-group; }
-  .print-brief-root { max-width: none; padding: 0; }
-  .print-brief-root .card { border: 0.75pt solid #cfcac0; border-radius: 4pt; }
+  html, body {
+    background: #ffffff !important;
+    color: #181816 !important;
+    font-size: 9.5pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page-break {
+    break-before: page;
+  }
+  .print-avoid-break,
+  .print-card,
+  tr {
+    break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  .print-brief-root {
+    max-width: none;
+    padding: 0;
+  }
+  .print-brief-root .card {
+    border: 0.75pt solid #c9c4b8;
+    border-radius: 5pt;
+  }
 }

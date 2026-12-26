@@ -64,23 +64,48 @@ export function MeetingModeDock() {
   const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
-    <div className="no-print fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-[8px] border border-border-default bg-surface p-2 shadow-[var(--shadow-dock)]">
+    <div className="no-print fixed bottom-5 right-5 z-40 flex items-center gap-1.5 rounded-[10px] border border-border-default bg-surface p-1.5 shadow-[var(--shadow-dock)]">
       {count > 0 ? (
-        <>
-          <button type="button" className="btn" onClick={() => step(-1)} aria-label="ส่วนก่อนหน้า"><ChevronLeft size={16} strokeWidth={1.5} aria-hidden /></button>
-          <span className="font-mono text-[12px] tabular-nums">{pad(index + 1)} / {pad(count)}</span>
-          <button type="button" className="btn" onClick={() => step(1)} aria-label="ส่วนถัดไป"><ChevronRight size={16} strokeWidth={1.5} aria-hidden /></button>
-        </>
+        <div className="flex items-center gap-1 pr-1">
+          <button
+            type="button"
+            className="btn btn-ghost btn-icon"
+            onClick={() => step(-1)}
+            disabled={index === 0}
+            aria-label="ส่วนก่อนหน้า"
+          >
+            <ChevronLeft size={16} strokeWidth={1.7} aria-hidden />
+          </button>
+          <span className="min-w-[52px] text-center font-mono text-[12px] font-medium tabular-nums text-ink-secondary">
+            {pad(index + 1)} / {pad(count)}
+          </span>
+          <button
+            type="button"
+            className="btn btn-ghost btn-icon"
+            onClick={() => step(1)}
+            disabled={index >= count - 1}
+            aria-label="ส่วนถัดไป"
+          >
+            <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
+          </button>
+        </div>
       ) : (
-        <Presentation size={16} strokeWidth={1.5} aria-hidden className="text-accent" />
+        <Presentation size={16} strokeWidth={1.6} aria-hidden className="mx-1.5 text-accent" />
       )}
-      <button type="button" className={`btn ${maskAliases ? 'btn-primary' : ''}`} onClick={toggleMaskAliases} aria-pressed={maskAliases}>
-        {maskAliases ? <EyeOff size={15} strokeWidth={1.5} aria-hidden /> : <Eye size={15} strokeWidth={1.5} aria-hidden />}
-        Mask: {maskAliases ? 'ON' : 'OFF'}
+      <span aria-hidden className="h-5 w-px bg-border-subtle" />
+      <button
+        type="button"
+        className={`btn btn-sm ${maskAliases ? 'btn-primary' : ''}`}
+        onClick={toggleMaskAliases}
+        aria-pressed={maskAliases}
+        title="คีย์ลัด A"
+      >
+        {maskAliases ? <EyeOff size={14} strokeWidth={1.6} aria-hidden /> : <Eye size={14} strokeWidth={1.6} aria-hidden />}
+        <span>Mask: {maskAliases ? 'ON' : 'OFF'}</span>
       </button>
-      <button type="button" className="btn" onClick={() => setMeetingMode(false)}>
-        <X size={15} strokeWidth={1.5} aria-hidden />
-        {MICROCOPY.exitMeetingMode}
+      <button type="button" className="btn btn-sm btn-subtle" onClick={() => setMeetingMode(false)} title="คีย์ลัด Esc">
+        <X size={14} strokeWidth={1.7} aria-hidden />
+        <span>{MICROCOPY.exitMeetingMode}</span>
       </button>
     </div>
   );

@@ -1,7 +1,8 @@
 'use client';
 
-import { Grid2x2, Square, Upload } from 'lucide-react';
+import { Grid2x2, Square, Undo2, Upload } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActionError } from '@/components/ui/action-error';
 import { Modal } from '@/components/ui/modal';
 import { createDeliverableAction } from '@/lib/actions/deliverables';
 import { MICROCOPY } from '@/lib/domain/glossary';
@@ -14,7 +15,17 @@ const RASTER = ['image/png', 'image/jpeg', 'image/webp', 'image/bmp'];
 type Slot = { image: ImageBitmap; rects: RedactRect[]; originalBytes: number };
 type SlotKey = 'before' | 'after';
 
-function RedactCanvas({ slot, tool, compare, onRects }: { slot: Slot; tool: RedactRect['mode']; compare: boolean; onRects: (r: RedactRect[]) => void }) {
+function RedactCanvas({
+  slot,
+  tool,
+  compare,
+  onRects,
+}: {
+  slot: Slot;
+  tool: RedactRect['mode'];
+  compare: boolean;
+  onRects: (r: RedactRect[]) => void;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const [draft, setDraft] = useState<RedactRect | null>(null);
@@ -40,7 +51,7 @@ function RedactCanvas({ slot, tool, compare, onRects }: { slot: Slot; tool: Reda
     <canvas
       ref={ref}
       aria-label="พื้นที่เซ็นเซอร์ภาพ ลากเมาส์เพื่อวาดกรอบ"
-      className="w-full cursor-crosshair touch-none rounded-[6px] border border-border-default"
+      className="w-full cursor-crosshair touch-none rounded-[7px] border border-border-default bg-surface"
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
         start.current = point(e);
@@ -180,71 +191,133 @@ export function QuickRedactModal({
   return (
     <>
       <button type="button" className="btn btn-primary btn-sm" onClick={() => setOpen(true)}>
-        <Upload size={14} strokeWidth={1.5} aria-hidden />
+        <Upload size={14} strokeWidth={1.6} aria-hidden />
         อัปโหลดภาพชิ้นงาน
       </button>
       {saved ? <span role="status" className="caption">{saved}</span> : null}
       {open ? (
         <Modal title="อัปโหลดภาพชิ้นงาน" onClose={reset} wide>
-          <p className="caption mb-3">{MICROCOPY.redactNotice}</p>
+          <p className="mb-4 rounded-[7px] border border-accent-border bg-accent-tint px-3 py-2 text-[12.5px] leading-[1.55] text-accent">
+            {MICROCOPY.redactNotice}
+          </p>
+
           <div className="grid gap-3 sm:grid-cols-2">
-            <label><span className="label">ประเภท</span>
+            <label className="block">
+              <span className="label">ประเภท</span>
               <select className="input" value={type} onChange={(e) => { setType(e.target.value as DeliverableType); setActive('after'); }}>
                 <option value="screenshot">ภาพหน้าจอ</option>
                 <option value="before_after">Before / After</option>
                 <option value="link">ลิงก์ภายนอก</option>
               </select>
             </label>
-            <label><span className="label">Workstream</span>
+            <label className="block">
+              <span className="label">Workstream</span>
               <select className="input" value={workstreamId} onChange={(e) => setWorkstreamId(e.target.value)}>
                 {workstreams.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
               </select>
             </label>
-            <label><span className="label">ชื่อชิ้นงาน</span><input className="input" value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} /></label>
-            <label><span className="label">การมองเห็น</span>
+            <label className="block">
+              <span className="label">ชื่อชิ้นงาน</span>
+              <input className="input" value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} />
+            </label>
+            <label className="block">
+              <span className="label">การมองเห็น</span>
               <select className="input" value={visibility} onChange={(e) => setVisibility(e.target.value as Visibility)}>
                 <option value="leadership_visible">{MICROCOPY.leadership}</option>
                 <option value="team_internal">{MICROCOPY.internal}</option>
               </select>
             </label>
-            <label className="sm:col-span-2"><span className="label">คำอธิบาย</span><input className="input" value={caption} maxLength={1000} onChange={(e) => setCaption(e.target.value)} /></label>
-            <label className="sm:col-span-2"><span className="label">{type === 'link' ? 'ลิงก์ (https://)' : 'ลิงก์ประกอบ (ไม่บังคับ)'}</span><input className="input" type="url" value={link} onChange={(e) => setLink(e.target.value)} /></label>
+            <label className="block sm:col-span-2">
+              <span className="label">คำอธิบาย</span>
+              <input className="input" value={caption} maxLength={1000} onChange={(e) => setCaption(e.target.value)} />
+            </label>
+            <label className="block sm:col-span-2">
+              <span className="label">{type === 'link' ? 'ลิงก์ (https://)' : 'ลิงก์ประกอบ (ไม่บังคับ)'}</span>
+              <input className="input" type="url" value={link} onChange={(e) => setLink(e.target.value)} />
+            </label>
           </div>
 
           {type !== 'link' ? (
             <div
-              className="mt-3 rounded-[8px] border border-dashed border-border-strong p-3"
+              className="mt-4 space-y-3 rounded-[9px] border border-dashed border-border-strong bg-row-hover/60 p-4"
               onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => { e.preventDefault(); void load(e.dataTransfer.files[0]); }}
+              onDrop={(e) => {
+                e.preventDefault();
+                void load(e.dataTransfer.files[0]);
+              }}
             >
-              <div className="mb-2 flex flex-wrap items-center gap-2">
-                {type === 'before_after' ? (['before', 'after'] as const).map((k) => (
-                  <button key={k} type="button" className={`btn btn-sm ${active === k ? 'btn-primary' : ''}`} onClick={() => setActive(k)} aria-pressed={active === k}>
-                    {k === 'before' ? 'Before' : 'After'}{slots[k] ? ' (มีภาพ)' : ''}
-                  </button>
-                )) : null}
-                <input type="file" accept={RASTER.join(',')} aria-label="เลือกไฟล์ภาพ" className="text-[12px]" onChange={(e) => { void load(e.target.files?.[0]); e.target.value = ''; }} />
-                <span className="caption">หรือลากไฟล์มาวาง / วางภาพ (Ctrl+V)</span>
+              <div className="flex flex-wrap items-center gap-2">
+                {type === 'before_after' ? (
+                  <div className="segmented">
+                    {(['before', 'after'] as const).map((k) => (
+                      <button
+                        key={k}
+                        type="button"
+                        className="segmented-item"
+                        onClick={() => setActive(k)}
+                        aria-pressed={active === k}
+                      >
+                        {k === 'before' ? 'Before' : 'After'}
+                        {slots[k] ? ' (มีภาพ)' : ''}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+                <input
+                  type="file"
+                  accept={RASTER.join(',')}
+                  aria-label="เลือกไฟล์ภาพ"
+                  className="text-[12px] text-ink-secondary file:mr-2 file:cursor-pointer file:rounded-[6px] file:border file:border-border-default file:bg-surface file:px-2.5 file:py-1 file:text-[12px] file:font-medium file:text-ink-primary hover:file:bg-subtle"
+                  onChange={(e) => {
+                    void load(e.target.files?.[0]);
+                    e.target.value = '';
+                  }}
+                />
+                <span className="caption">หรือลากไฟล์มาวาง / กด Ctrl+V</span>
               </div>
+
               {slot ? (
-                <>
-                  <div className="mb-2 flex flex-wrap gap-2">
-                    <button type="button" className={`btn btn-sm ${tool === 'blur' ? 'btn-primary' : ''}`} aria-pressed={tool === 'blur'} onClick={() => setTool('blur')}><Grid2x2 size={15} strokeWidth={1.5} aria-hidden />เบลอบางส่วน</button>
-                    <button type="button" className={`btn btn-sm ${tool === 'solid' ? 'btn-primary' : ''}`} aria-pressed={tool === 'solid'} onClick={() => setTool('solid')}><Square size={15} strokeWidth={1.5} aria-hidden />ปิดทึบ</button>
-                    <button type="button" className="btn btn-sm" onClick={undo} disabled={!slot.rects.length}>ย้อนกลับ</button>
-                    <button type="button" className="btn btn-sm" onClick={() => setRects(active, [])} disabled={!slot.rects.length}>ล้างกรอบ</button>
-                    <button type="button" className="btn btn-sm" onPointerDown={() => setCompare(true)} onPointerUp={() => setCompare(false)} onPointerLeave={() => setCompare(false)}>เทียบก่อนเบลอ (กดค้าง)</button>
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="segmented">
+                      <button type="button" className="segmented-item" aria-pressed={tool === 'blur'} onClick={() => setTool('blur')}>
+                        <Grid2x2 size={14} strokeWidth={1.6} aria-hidden />
+                        เบลอบางส่วน
+                      </button>
+                      <button type="button" className="segmented-item" aria-pressed={tool === 'solid'} onClick={() => setTool('solid')}>
+                        <Square size={14} strokeWidth={1.6} aria-hidden />
+                        ปิดทึบ
+                      </button>
+                    </div>
+                    <button type="button" className="btn btn-sm" onClick={undo} disabled={!slot.rects.length}>
+                      <Undo2 size={13} strokeWidth={1.6} aria-hidden />
+                      ย้อนกลับ
+                    </button>
+                    <button type="button" className="btn btn-sm" onClick={() => setRects(active, [])} disabled={!slot.rects.length}>
+                      ล้างกรอบ
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm ml-auto"
+                      onPointerDown={() => setCompare(true)}
+                      onPointerUp={() => setCompare(false)}
+                      onPointerLeave={() => setCompare(false)}
+                    >
+                      เทียบก่อนเบลอ (กดค้าง)
+                    </button>
                   </div>
                   <RedactCanvas key={active} slot={slot} tool={tool} compare={compare} onRects={(r) => setRects(active, r)} />
-                </>
+                </div>
               ) : null}
             </div>
           ) : null}
 
-          {error ? <p role="alert" className="mt-2 text-[12px] text-crit-ink">{error}</p> : null}
+          <div className="mt-3"><ActionError message={error} /></div>
           <div className="mt-4 flex justify-end gap-2">
             <button type="button" className="btn" onClick={reset}>ยกเลิก</button>
-            <button type="button" className="btn btn-primary" onClick={save} disabled={busy}>{type === 'link' ? 'บันทึกลิงก์' : 'บันทึกภาพที่เซ็นเซอร์แล้ว'}</button>
+            <button type="button" className="btn btn-primary" onClick={save} disabled={busy}>
+              {type === 'link' ? 'บันทึกลิงก์' : 'บันทึกภาพที่เซ็นเซอร์แล้ว'}
+            </button>
           </div>
         </Modal>
       ) : null}
