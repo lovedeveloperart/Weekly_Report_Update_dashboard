@@ -46,7 +46,7 @@ export function BeforeAfterSlider({
         onKeyDown={onKey}
         onPointerDown={onPointer}
         onPointerMove={onPointer}
-        className="relative cursor-ew-resize touch-none select-none overflow-hidden rounded-[8px] border border-border-default bg-subtle"
+        className="group relative cursor-ew-resize touch-none select-none overflow-hidden rounded-[8px] border border-border-default bg-subtle"
       >
         <img src={afterUrl} alt={`After: ${title}`} draggable={false} className="block w-full" />
         <img
@@ -59,7 +59,7 @@ export function BeforeAfterSlider({
         <span className="pointer-events-none absolute inset-y-0 w-0.5 bg-accent" style={{ left: `${value}%` }}>
           <span
             aria-hidden
-            className="absolute left-1/2 top-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-surface text-accent shadow-[var(--shadow-popover)]"
+            className="absolute left-1/2 top-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-surface text-accent shadow-[var(--shadow-popover)] transition-transform duration-[150ms] ease-[var(--ease-settle)] group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none"
           >
             <MoveHorizontal size={15} strokeWidth={1.7} />
           </span>

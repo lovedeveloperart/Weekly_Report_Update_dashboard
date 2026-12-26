@@ -250,7 +250,7 @@ export function WeeklyReviewView({
       </section>
 
       {/* Portfolio Health Overview */}
-      <section data-meeting-section className="space-y-3">
+      <section key={`health-${viewMode}`} data-meeting-section className="motion-panel space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="section-title text-[16px]">ภาพรวมทุกโปรเจกต์</h2>
           <p className="caption flex flex-wrap items-center gap-3 tabular-nums">
@@ -276,7 +276,7 @@ export function WeeklyReviewView({
       </section>
 
       {/* Weekly Diff Columns */}
-      <section data-meeting-section className="space-y-3">
+      <section key={`diff-${viewMode}`} data-meeting-section className="motion-panel space-y-3">
         <h2 className="section-title text-[16px]">ความเคลื่อนไหวประจำสัปดาห์</h2>
         <WeeklyDiffColumns {...diff} viewMode={viewMode} />
       </section>

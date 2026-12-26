@@ -30,25 +30,21 @@
   --accent-border: #C1D2DA;      /* Hairline accent border */
 
   /* === Semantic Status Tokens (Restrained, High-Contrast, Daytime & Projector Safe) === */
-  /* Positive / Botanical: on_track, done, matched, completed, published */
   --status-ok-ink: #146C43;      /* ~6.1:1 on ok-bg */
   --status-ok-bg: #ECF7F1;
   --status-ok-border: #BBE0CC;
   --status-ok-dot: #198754;
 
-  /* Warning / Ochre: at_risk, in_progress, carry_over (2W), completed_with_issues, draft, high */
   --status-warn-ink: #9A4D09;    /* ~5.4:1 on warn-bg */
   --status-warn-bg: #FDF5E7;
   --status-warn-border: #EFD5A3;
   --status-warn-dot: #C76A10;
 
-  /* Critical / Terracotta Brick: blocked, critical, mismatch, carry_over (3W+), blocker_age (7d+) */
   --status-crit-ink: #A62626;    /* ~6.0:1 on crit-bg */
   --status-crit-bg: #FCEEEE;
   --status-crit-border: #ECC2C2;
   --status-crit-dot: #C93535;
 
-  /* Neutral / Warm Stone: backlog, todo, planned, not_checked, pending, skipped, maintenance, archived */
   --status-neutral-ink: #4F4B45;
   --status-neutral-bg: #F2F0EA;
   --status-neutral-border: #DDD9D0;
@@ -62,34 +58,41 @@
 
   /* === Elevation (Restrained Offset Shadows — Floating Overlays Only) === */
   --shadow-none: none;
-  --shadow-control: 0 1px 2px rgba(24, 24, 22, 0.06);
+  --shadow-control: 0 1px 2px rgba(24, 24, 22, 0.06), 0 0 0 0.5px rgba(24, 24, 22, 0.04);
   --shadow-popover: 0 4px 12px -2px rgba(24, 24, 22, 0.08), 0 0 0 1px rgba(24, 24, 22, 0.05);
-  --shadow-modal: 0 20px 48px -12px rgba(24, 24, 22, 0.18), 0 0 0 1px rgba(24, 24, 22, 0.06);
-  --shadow-dock: 0 10px 28px -6px rgba(24, 24, 22, 0.16), 0 0 0 1px rgba(24, 24, 22, 0.08);
+  --shadow-modal: 0 22px 52px -12px rgba(24, 24, 22, 0.2), 0 0 0 1px rgba(24, 24, 22, 0.06);
+  --shadow-dock: 0 12px 32px -6px rgba(24, 24, 22, 0.16), 0 0 0 1px rgba(24, 24, 22, 0.08);
 
   /* === Radius Scale (Consistent Architectural Precision) === */
-  --radius-xs: 5px;              /* Badges, status pills, 12-week cells, keycaps */
-  --radius-sm: 7px;              /* Buttons, inputs, dropdown triggers, nav links */
-  --radius-md: 10px;             /* Cards, data tables, alert banners */
-  --radius-lg: 12px;             /* Modals, redact studio, image lightbox */
-  --radius-full: 9999px;         /* Status dots and user avatars ONLY */
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
 
-  /* === Layout & Motion === */
+  /* === Layout === */
   --rail-width: 244px;
   --rail-collapsed: 64px;
   --topbar-height: 56px;
   --content-max: 1320px;
   --content-max-meeting: 1440px;
-  --ease-editorial: cubic-bezier(0.2, 0, 0, 1);
-  --dur-fast: 140ms;
-  --dur-base: 200ms;
+
+  /* === Apple-Grade Fluid Motion Tokens === */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1); /* Confident exponential deceleration */
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);      /* Crisp arrival for sheets, panels, bars */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);          /* Faster decisive dismissal */
+  --ease-settle: cubic-bezier(0.2, 0.9, 0.3, 1);    /* Critically damped tactile settle (no bounce) */
+  --dur-press: 80ms;                                /* Immediate press feedback */
+  --dur-fast: 160ms;                                /* Hover, border, color, small snaps */
+  --dur-base: 240ms;                                /* Panels, modals, dock, disclosures */
+  --dur-slow: 460ms;                                /* Progress bar glide */
 }
 
 /* Meeting Mode Projector Overrides (applied on <html>) */
 .meeting-mode {
-  --ink-secondary: #3D3A34;      /* Deeper ink for washed-out conference projectors */
+  --ink-secondary: #3D3A34;
   --ink-tertiary: #4F4B45;
-  --border-default: #CFCAC0;     /* Crisper hairline contrast on 1080p TVs */
+  --border-default: #CFCAC0;
 }
 
 @theme inline {
@@ -139,6 +142,66 @@
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* === Fluid Motion Keyframes (GPU Transform & Opacity Only) === */
+@keyframes cadence-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cadence-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.968);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cadence-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cadence-dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cadence-bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes cadence-check-pop {
+  from { transform: scale(0.88); }
+  to { transform: scale(1); }
+}
+
+@keyframes cadence-error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer base {
   html {
     color-scheme: light;
@@ -181,27 +244,43 @@
     font-size: 16.5px;
     line-height: 1.56;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
 }
 
 @layer components {
   /* === Cards & Surfaces (Flat 1px border grammar, zero shadows at rest) === */
   .card {
     @apply rounded-[10px] border border-border-default bg-surface;
+    transition: border-color var(--dur-fast) var(--ease-editorial), background-color var(--dur-fast) var(--ease-editorial);
   }
   .card-head {
     @apply flex flex-wrap items-center justify-between gap-2.5 border-b border-border-subtle px-5 py-3.5;
   }
   .card-body {
     @apply px-5 py-4;
+  }
+
+  /* === Motion Utility Classes === */
+  .motion-scrim {
+    animation: cadence-scrim-in 180ms var(--ease-fluid) both;
+  }
+  .motion-modal {
+    animation: cadence-modal-in 260ms var(--ease-fluid) both;
+  }
+  .motion-panel {
+    animation: cadence-panel-in 240ms var(--ease-fluid) both;
+  }
+  .motion-dock {
+    animation: cadence-dock-in 280ms var(--ease-fluid) both;
+  }
+  .motion-error {
+    animation: cadence-error-in 180ms var(--ease-fluid) both;
+  }
+  .progress-fill {
+    transform-origin: left center;
+    animation: cadence-bar-grow var(--dur-slow) var(--ease-fluid) both;
+  }
+  .routine-check:checked {
+    animation: cadence-check-pop 200ms var(--ease-settle);
   }
 
   /* === Typography Helpers (Thai-safe line heights, zero positive letter-spacing on Thai) === */
@@ -219,9 +298,17 @@
     @apply text-[12px] leading-[1.5] text-ink-tertiary;
   }
 
-  /* === Buttons (Uniform radius, height, hover, active, disabled transitions) === */
+  /* === Buttons (Tactile Apple-like press response & crisp release) === */
   .btn {
-    @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[7px] border border-border-default bg-surface px-3.5 py-1.5 text-[13px] font-medium leading-[1.45] text-ink-primary transition-colors duration-[140ms] hover:border-border-strong hover:bg-row-hover active:bg-subtle disabled:cursor-not-allowed disabled:opacity-45;
+    @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[7px] border border-border-default bg-surface px-3.5 py-1.5 text-[13px] font-medium leading-[1.45] text-ink-primary hover:border-border-strong hover:bg-row-hover active:bg-subtle disabled:cursor-not-allowed disabled:opacity-45;
+    transition:
+      background-color var(--dur-fast) var(--ease-editorial),
+      border-color var(--dur-fast) var(--ease-editorial),
+      color var(--dur-fast) var(--ease-editorial),
+      transform var(--dur-press) var(--ease-editorial);
+  }
+  .btn:not(:disabled):active {
+    transform: scale(0.972);
   }
   .btn-primary {
     @apply border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover active:bg-accent-active;
@@ -250,7 +337,15 @@
     @apply inline-flex items-center gap-0.5 rounded-[8px] border border-border-default bg-inset p-0.5;
   }
   .segmented-item {
-    @apply inline-flex min-h-7 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] px-3 py-1 text-[12px] font-medium leading-[1.45] text-ink-secondary transition-colors duration-[140ms] hover:text-ink-primary;
+    @apply inline-flex min-h-7 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] px-3 py-1 text-[12px] font-medium leading-[1.45] text-ink-secondary hover:text-ink-primary;
+    transition:
+      background-color var(--dur-fast) var(--ease-fluid),
+      color var(--dur-fast) var(--ease-fluid),
+      box-shadow var(--dur-fast) var(--ease-fluid),
+      transform var(--dur-press) var(--ease-editorial);
+  }
+  .segmented-item:active {
+    transform: scale(0.965);
   }
   .segmented-item[aria-pressed="true"],
   .segmented-item[data-active="true"] {
@@ -260,7 +355,11 @@
 
   /* === Form Controls === */
   .input {
-    @apply min-h-9 w-full rounded-[7px] border border-border-default bg-surface px-3 py-1.5 text-[13px] leading-[1.5] text-ink-primary transition-colors duration-[140ms] placeholder:text-ink-muted hover:border-border-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-60;
+    @apply min-h-9 w-full rounded-[7px] border border-border-default bg-surface px-3 py-1.5 text-[13px] leading-[1.5] text-ink-primary placeholder:text-ink-muted hover:border-border-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-60;
+    transition:
+      border-color var(--dur-fast) var(--ease-editorial),
+      box-shadow var(--dur-fast) var(--ease-editorial),
+      background-color var(--dur-fast) var(--ease-editorial);
   }
   .label {
     @apply mb-1.5 block text-[12px] font-medium leading-[1.45] text-ink-secondary;
@@ -284,7 +383,7 @@
     @apply border-b-0;
   }
   .table tbody tr {
-    @apply transition-colors duration-[120ms];
+    transition: background-color 140ms var(--ease-editorial);
   }
   .table tbody tr:hover {
     @apply bg-row-hover;
@@ -320,9 +419,10 @@
     font-size: 15px;
   }
 
-  /* === Native Disclosure (<details>) Reset === */
+  /* === Native Disclosure (<details>) Smooth Unfold === */
   details.card > summary {
     list-style: none;
+    transition: background-color var(--dur-fast) var(--ease-editorial);
   }
   details.card > summary::-webkit-details-marker {
     display: none;
@@ -331,10 +431,41 @@
     @apply border-b-0;
   }
   details.card > summary .disclosure-chevron {
-    transition: transform var(--dur-base) var(--ease-editorial);
+    transition: transform var(--dur-base) var(--ease-fluid);
   }
   details.card[open] > summary .disclosure-chevron {
     transform: rotate(180deg);
+  }
+  details.card[open] > :not(summary) {
+    animation: cadence-panel-in 220ms var(--ease-fluid) both;
+  }
+}
+
+/* Reduced Motion: remove spatial movement, preserve legible opacity/color feedback */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn:not(:disabled):active,
+  .segmented-item:active {
+    transform: none;
+  }
+  .motion-modal,
+  .motion-panel,
+  .motion-dock,
+  .motion-error,
+  details.card[open] > :not(summary) {
+    animation-name: cadence-scrim-in;
+    animation-duration: 160ms;
+  }
+  .progress-fill {
+    animation: none;
+  }
+  .routine-check:checked {
+    animation: none;
+  }
+  details.card > summary .disclosure-chevron {
+    transition-duration: 1ms;
   }
 }
 
@@ -346,6 +477,7 @@
   border-radius: 12px;
   outline: 2px solid var(--accent-border);
   outline-offset: 8px;
+  transition: outline-color var(--dur-fast) var(--ease-editorial);
 }
 
 /* Print-to-PDF A4 Landscape Weekly Brief */
@@ -383,5 +515,11 @@
   .print-brief-root .card {
     border: 0.75pt solid #c9c4b8;
     border-radius: 5pt;
+  }
+  .motion-panel,
+  .motion-modal,
+  .motion-dock,
+  .progress-fill {
+    animation: none !important;
   }
 }

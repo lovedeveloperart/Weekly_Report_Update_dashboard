@@ -60,7 +60,7 @@ export function WorkstreamHealthGrid({
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-inset" aria-hidden>
               <span
-                className={`block h-full rounded-full transition-all duration-[200ms] ${BAR_COLOR[w.health]}`}
+                className={`progress-fill block h-full rounded-full ${BAR_COLOR[w.health]}`}
                 style={{ width: `${Math.max(0, Math.min(100, w.progress_percent))}%` }}
               />
             </div>

@@ -211,6 +211,7 @@ export function WorkstreamTabs(props: WorkstreamTabsProps) {
         ))}
       </div>
 
+      <div key={active} className="motion-panel">
       {active === 'overview' ? (
         <div className="space-y-5">
           {w.description ? (
@@ -267,6 +268,7 @@ export function WorkstreamTabs(props: WorkstreamTabsProps) {
       {active === 'cycle_matrix' ? (
         <CycleMatrixTab workstreamId={w.id} cycles={props.cycles} entities={props.entities} canEdit={canEdit} />
       ) : null}
+      </div>
     </div>
   );
 }

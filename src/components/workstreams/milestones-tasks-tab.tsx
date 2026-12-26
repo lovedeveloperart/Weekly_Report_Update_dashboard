@@ -102,7 +102,7 @@ export function MilestonesTasksTab({
                 <div className="flex max-w-[260px] items-center gap-2">
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-inset" aria-hidden>
                     <span
-                      className={`block h-full rounded-full ${m.progress_percent >= 100 ? 'bg-ok-dot' : 'bg-accent'}`}
+                      className={`progress-fill block h-full rounded-full ${m.progress_percent >= 100 ? 'bg-ok-dot' : 'bg-accent'}`}
                       style={{ width: `${Math.max(0, Math.min(100, m.progress_percent))}%` }}
                     />
                   </div>

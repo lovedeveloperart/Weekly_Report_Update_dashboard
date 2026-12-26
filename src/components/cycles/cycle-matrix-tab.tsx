@@ -237,7 +237,7 @@ export function CycleMatrixTab({
             รอตรวจ <strong className="font-mono text-ink-primary">{summary.not_checked}</strong>
           </span>
         </div>
-        <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-inset" aria-hidden>
+        <div className="progress-fill flex h-2 gap-0.5 overflow-hidden rounded-full bg-inset" aria-hidden>
           {summary.stage_counts.map((s, i) =>
             s.count ? (
               <span

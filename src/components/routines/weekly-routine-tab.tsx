@@ -116,7 +116,7 @@ export function WeeklyRoutineTab({
                 >
                   <input
                     type="checkbox"
-                    className="mt-1 size-4 shrink-0 accent-[var(--accent-primary)]"
+                    className="routine-check mt-1 size-4 shrink-0 accent-[var(--accent-primary)]"
                     checked={s.checked}
                     disabled={!editable || !run || pending}
                     onChange={(e) =>

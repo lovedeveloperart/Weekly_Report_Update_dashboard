@@ -171,8 +171,8 @@ export function WorkstreamList({ workstreams, canEdit }: { workstreams: Workstre
                   setDragIndex(null);
                   setOverIndex(null);
                 }}
-                className={`card flex flex-col gap-3 p-5 transition-colors duration-[140ms] ${
-                  isDragging ? 'opacity-50' : ''
+                className={`card flex flex-col gap-3 p-5 transition-[border-color,background-color,opacity,transform,box-shadow] duration-[180ms] ease-[var(--ease-editorial)] ${
+                  isDragging ? 'scale-[0.985] opacity-55 shadow-[var(--shadow-popover)]' : ''
                 } ${isOver ? 'border-accent ring-2 ring-accent/20' : 'hover:border-border-strong'}`}
               >
                 <div className="flex items-start gap-2">
@@ -229,7 +229,7 @@ export function WorkstreamList({ workstreams, canEdit }: { workstreams: Workstre
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-inset" aria-hidden>
                     <span
-                      className={`block h-full rounded-full ${BAR_COLOR[w.health]}`}
+                      className={`progress-fill block h-full rounded-full ${BAR_COLOR[w.health]}`}
                       style={{ width: `${Math.max(0, Math.min(100, w.progress_percent))}%` }}
                     />
                   </div>

@@ -62,11 +62,11 @@ export function DeliverableCards({
               {d.image_path ? (
                 <button
                   type="button"
-                  className="block w-full cursor-zoom-in border-b border-border-subtle bg-subtle"
+                  className="group block w-full cursor-zoom-in overflow-hidden border-b border-border-subtle bg-subtle"
                   onClick={() => setOpen(d)}
                   aria-label={`เปิดดู ${d.title}`}
                 >
-                  {image(d, d.image_path, 'aspect-[16/10] w-full object-cover')}
+                  {image(d, d.image_path, 'aspect-[16/10] w-full object-cover transition-transform duration-[260ms] ease-[var(--ease-fluid)] group-hover:scale-[1.025] motion-reduce:group-hover:scale-100')}
                 </button>
               ) : d.external_url ? (
                 <a

@@ -82,7 +82,7 @@ export function AppShell({
         title={nav.label}
         aria-label={nav.label}
         aria-current={active ? 'page' : undefined}
-        className={`relative flex items-center gap-2.5 rounded-[7px] border px-2.5 py-2 text-[13px] leading-[1.45] transition-colors duration-[140ms] lg:justify-center lg:px-0 xl:justify-start xl:px-2.5 ${
+        className={`relative flex items-center gap-2.5 rounded-[7px] border px-2.5 py-2 text-[13px] leading-[1.45] transition-[background-color,border-color,color,transform] duration-[150ms] ease-[var(--ease-editorial)] active:scale-[0.975] motion-reduce:active:scale-100 lg:justify-center lg:px-0 xl:justify-start xl:px-2.5 ${
           active
             ? 'border-border-default bg-surface font-semibold text-ink-primary shadow-[var(--shadow-control)]'
             : 'border-transparent text-ink-secondary hover:bg-surface/65 hover:text-ink-primary'
@@ -92,7 +92,7 @@ export function AppShell({
           size={17}
           strokeWidth={1.6}
           aria-hidden
-          className={`shrink-0 ${active ? 'text-accent' : 'text-ink-tertiary'}`}
+          className={`shrink-0 transition-colors duration-[150ms] ${active ? 'text-accent' : 'text-ink-tertiary'}`}
         />
         <span className="min-w-0 flex-1 truncate py-[1px] lg:hidden xl:inline">{nav.label}</span>
         {badge > 0 ? (
@@ -147,15 +147,15 @@ export function AppShell({
           <nav
             id="cadence-sidebar"
             aria-label="เมนูหลัก"
-            className={`no-print w-full shrink-0 flex-col border-b border-border-default bg-rail px-3 py-3 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[var(--rail-collapsed)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-2 lg:py-4 xl:w-[var(--rail-width)] xl:px-3.5 ${
-              open ? 'flex' : 'hidden'
+            className={`no-print w-full shrink-0 flex-col border-b border-border-default bg-rail px-3 py-3 transition-[width] duration-[220ms] ease-[var(--ease-fluid)] motion-reduce:transition-none lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[var(--rail-collapsed)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-2 lg:py-4 xl:w-[var(--rail-width)] xl:px-3.5 ${
+              open ? 'motion-panel flex' : 'hidden'
             }`}
           >
             {/* Brand Header */}
             <Link
               href="/weekly"
               title={workspaceName}
-              className="mb-5 flex items-center gap-2.5 rounded-[7px] px-1 py-0.5 lg:justify-center xl:justify-start xl:px-1.5"
+              className="mb-5 flex items-center gap-2.5 rounded-[7px] px-1 py-0.5 transition-transform duration-[100ms] active:scale-[0.98] motion-reduce:active:scale-100 lg:justify-center xl:justify-start xl:px-1.5"
             >
               <BrandMark />
               <span className="min-w-0 flex-1 truncate text-[16px] font-semibold leading-[1.35] text-ink-primary lg:hidden xl:block">
@@ -178,7 +178,7 @@ export function AppShell({
                         <Link
                           href={`/workstreams/${w.slug}`}
                           aria-current={wsActive ? 'page' : undefined}
-                          className={`flex items-center gap-2 rounded-[6px] px-2 py-1.5 text-[12.5px] leading-[1.45] transition-colors duration-[140ms] ${
+                          className={`flex items-center gap-2 rounded-[6px] px-2 py-1.5 text-[12.5px] leading-[1.45] transition-[background-color,color,transform] duration-[140ms] ease-[var(--ease-editorial)] active:scale-[0.98] motion-reduce:active:scale-100 ${
                             wsActive
                               ? 'bg-surface/90 font-semibold text-accent'
                               : 'text-ink-secondary hover:bg-surface/55 hover:text-ink-primary'
@@ -205,7 +205,7 @@ export function AppShell({
             <div className="mt-auto space-y-1.5 border-t border-border-default pt-3">
               <button
                 type="button"
-                className="flex w-full cursor-pointer items-center gap-2.5 rounded-[7px] border border-border-default bg-surface px-2.5 py-2 text-[13px] font-medium leading-[1.45] text-ink-primary transition-colors duration-[140ms] hover:border-border-strong hover:bg-row-hover lg:justify-center lg:px-0 xl:justify-start xl:px-2.5"
+                className="flex w-full cursor-pointer items-center gap-2.5 rounded-[7px] border border-border-default bg-surface px-2.5 py-2 text-[13px] font-medium leading-[1.45] text-ink-primary transition-[background-color,border-color,transform] duration-[140ms] ease-[var(--ease-editorial)] hover:border-border-strong hover:bg-row-hover active:scale-[0.975] motion-reduce:active:scale-100 lg:justify-center lg:px-0 xl:justify-start xl:px-2.5"
                 onClick={() => setMeetingMode(true)}
                 title={`${MICROCOPY.meetingMode} (M)`}
                 aria-label={MICROCOPY.meetingMode}
@@ -221,7 +221,7 @@ export function AppShell({
                 href="/account"
                 title={`${profile.full_name} · ${roleLabel}`}
                 aria-label={`${profile.full_name} · ${roleLabel}`}
-                className={`mt-1 flex items-center gap-2.5 rounded-[7px] border px-2 py-2 transition-colors duration-[140ms] lg:justify-center lg:px-0 xl:justify-start xl:px-2 ${
+                className={`mt-1 flex items-center gap-2.5 rounded-[7px] border px-2 py-2 transition-[background-color,border-color,transform] duration-[140ms] ease-[var(--ease-editorial)] active:scale-[0.98] motion-reduce:active:scale-100 lg:justify-center lg:px-0 xl:justify-start xl:px-2 ${
                   pathname === '/account'
                     ? 'border-border-default bg-surface shadow-[var(--shadow-control)]'
                     : 'border-transparent hover:bg-surface/65'
