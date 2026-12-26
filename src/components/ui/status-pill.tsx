@@ -10,6 +10,15 @@ const TONES: Record<Tone, string> = {
   muted: 'border-border-default bg-canvas text-ink-tertiary',
 };
 
+const DOT_COLORS: Record<Tone, string> = {
+  accent: 'bg-accent',
+  ok: 'bg-ok-dot',
+  warn: 'bg-warn-dot',
+  crit: 'bg-crit-dot',
+  neutral: 'bg-neutral-dot',
+  muted: 'bg-ink-muted',
+};
+
 const ICONS: Record<string, LucideIcon> = {
   'workstream.archived': Archive,
   'milestone.completed': Check,
@@ -24,7 +33,7 @@ const ICONS: Record<string, LucideIcon> = {
   'action_item.done': Check,
 };
 
-const PILL = 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border px-2 py-[3px] text-[12px] font-medium leading-[1.45]';
+const PILL = 'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-[3px] text-[12px] font-medium leading-[1.45]';
 
 export function StatusPill({ domain, value }: { domain: StatusDomain; value: string }) {
   const entry = (STATUS_LABELS[domain] as Record<string, { label: string; tone: Tone }>)[value];
@@ -32,7 +41,11 @@ export function StatusPill({ domain, value }: { domain: StatusDomain; value: str
   const Icon = ICONS[`${domain}.${value}`];
   return (
     <span className={`${PILL} ${TONES[entry.tone]}`}>
-      {Icon ? <Icon size={12} strokeWidth={1.5} aria-hidden /> : <span aria-hidden className="size-1.5 rounded-full bg-current" />}
+      {Icon ? (
+        <Icon size={12} strokeWidth={1.75} aria-hidden className="shrink-0" />
+      ) : (
+        <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${DOT_COLORS[entry.tone]}`} />
+      )}
       {entry.label}
     </span>
   );
@@ -41,7 +54,7 @@ export function StatusPill({ domain, value }: { domain: StatusDomain; value: str
 export function InternalBadge() {
   return (
     <span className={`${PILL} border-internal-border bg-internal-bg text-internal-ink`}>
-      <Lock size={12} strokeWidth={1.5} aria-hidden />
+      <Lock size={11} strokeWidth={1.75} aria-hidden className="shrink-0" />
       Internal
     </span>
   );

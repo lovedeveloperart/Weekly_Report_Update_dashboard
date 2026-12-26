@@ -1,98 +1,104 @@
 @import "tailwindcss";
 
 :root {
-  /* === Surfaces (Warm Alabaster Paper Architecture) === */
-  --bg-canvas: #F8F7F4;          /* Page background */
-  --bg-surface: #FFFFFF;         /* Cards, tables, modals, primary panels */
-  --bg-subtle: #F2F0EB;          /* Table headers, inset cards, skeleton fill, nav rail bg */
-  --bg-inset: #EAE6DE;           /* Segmented control well, keycaps, progress track */
-  --bg-row-hover: #FAF9F6;       /* Subtle warm table/list hover */
+  /* === Surfaces (Airy Warm Cloud & Crisp Paper Architecture) === */
+  --bg-canvas: #F4F3EF;          /* Soft warm cloud canvas so white cards breathe naturally */
+  --bg-surface: #FFFFFF;         /* Crisp pure white cards, tables, modals */
+  --bg-rail: #EFECE5;            /* Gentle warm pebble sidebar */
+  --bg-subtle: #F5F3EE;          /* Table headers, soft inset wells, muted chips */
+  --bg-inset: #E8E5DC;           /* Pill segmented control well, progress tracks */
+  --bg-row-hover: #FAF9F6;       /* Soft warm list/table hover */
 
-  /* === Structural 1px Borders === */
-  --border-subtle: #EDEAE4;      /* Internal row dividers, card hairlines */
-  --border-default: #E6E3DC;     /* Primary card, table, input, and shell boundaries */
-  --border-strong: #CFCAC0;      /* Hover border, secondary controls, dashed dropzones */
-  --border-focus: #1E3A5F;       /* Focus-visible outline */
+  /* === Soft Structural 1px Borders === */
+  --border-subtle: #EFEDE7;      /* Delicate row dividers and card hairlines */
+  --border-default: #E5E2DA;     /* Primary card, table, input, and shell boundaries */
+  --border-strong: #CFCBC0;      /* Hover border, secondary controls, dashed dropzones */
+  --border-focus: #1B4965;       /* Deep Coastal Slate focus-visible outline */
 
-  /* === Ink Hierarchy (Contrast-Verified on #FFFFFF and #F8F7F4) === */
-  --ink-primary: #171717;        /* ~15.8:1 on canvas — headings, primary data, titles */
-  --ink-secondary: #57534E;      /* ~7.0:1 on canvas (AAA) — body metadata, table headers */
-  --ink-tertiary: #6B655E;       /* ~5.3:1 on canvas (AA) — timestamps, secondary captions */
-  --ink-muted: #8A847C;          /* Non-text cues, inactive icons, placeholders ONLY */
+  /* === Ink Hierarchy (WCAG Contrast-Verified on #FFFFFF and #F4F3EF) === */
+  --ink-primary: #171715;        /* ~16.8:1 on canvas — headings, primary data, titles */
+  --ink-secondary: #4E4B45;      /* ~8.0:1 on canvas (AAA) — body metadata, table headers */
+  --ink-tertiary: #68635B;       /* ~5.5:1 on canvas (AA) — timestamps, captions */
+  --ink-muted: #888279;          /* Non-text cues, inactive icons, placeholders ONLY */
   --ink-inverse: #FFFFFF;        /* Ink on --accent-primary surfaces */
 
-  /* === Primary Accent (Deep Forest Slate) === */
-  --accent-primary: #1E3A5F;     /* Primary buttons, active nav/tabs, links, selected week */
-  --accent-primary-hover: #162C49;
-  --accent-primary-active: #102138;
-  --accent-tint: #EEF2F6;        /* Active rail item, selected chip, action-item header */
-  --accent-border: #C5D1DF;      /* Accent hairline border */
+  /* === Primary Accent (Deep Coastal Slate — Calm, Approachable, Non-AI) === */
+  --accent-primary: #1B4965;     /* Primary CTAs, active nav, links, selected week */
+  --accent-primary-hover: #143950;
+  --accent-primary-active: #0E2A3C;
+  --accent-tint: #EAF3F8;        /* Active chip, callout fill, subtle accent surface */
+  --accent-border: #BED6E3;      /* Hairline accent border */
 
-  /* === Semantic Status Tokens (Strictly Functional) === */
-  /* Positive / Botanical: on_track, done, matched, completed, published */
-  --status-ok-ink: #15803D;      /* ~5.1:1 on ok-bg */
-  --status-ok-bg: #ECFDF3;
-  --status-ok-border: #BBF7D0;
-  --status-ok-dot: #16A34A;
+  /* === Semantic Status Tokens (Soft Pastel Fills + High-Contrast Inks) === */
+  --status-ok-ink: #137347;      /* ~5.9:1 on ok-bg */
+  --status-ok-bg: #EAF8F0;
+  --status-ok-border: #BEE7D0;
+  --status-ok-dot: #1EA362;
 
-  /* Warning / Ochre: at_risk, in_progress, carry_over (2W), completed_with_issues, draft, high */
-  --status-warn-ink: #B45309;    /* ~5.0:1 on warn-bg */
-  --status-warn-bg: #FEF9EE;
-  --status-warn-border: #FDE68A;
+  --status-warn-ink: #A6530A;    /* ~5.1:1 on warn-bg */
+  --status-warn-bg: #FEF6E6;
+  --status-warn-border: #F4D9A2;
   --status-warn-dot: #D97706;
 
-  /* Critical / Brick: blocked, critical, mismatch, carry_over (3W+), blocker_age (7d+) */
-  --status-crit-ink: #B91C1C;    /* ~5.9:1 on crit-bg */
-  --status-crit-bg: #FEF2F2;
-  --status-crit-border: #FECACA;
-  --status-crit-dot: #DC2626;
+  --status-crit-ink: #B4232C;    /* ~5.7:1 on crit-bg */
+  --status-crit-bg: #FDF0F0;
+  --status-crit-border: #F3C4C7;
+  --status-crit-dot: #DC3545;
 
-  /* Neutral / Stone: backlog, todo, planned, not_checked, pending, skipped, maintenance, archived */
-  --status-neutral-ink: #57534E;
-  --status-neutral-bg: #F2F0EB;
-  --status-neutral-border: #E6E3DC;
-  --status-neutral-dot: #8A847C;
+  --status-neutral-ink: #4E4B45;
+  --status-neutral-bg: #F3F1EC;
+  --status-neutral-border: #E0DDD4;
+  --status-neutral-dot: #888279;
 
-  /* Visibility — Team Internal (Admin/Editor ONLY, unmounted in Meeting Mode) */
-  --internal-ink: #475569;       /* Cool Slate — distinct from warm stone, zero purple */
-  --internal-bg: #F1F5F9;
-  --internal-border: #CBD5E1;
-  --internal-stripe: #64748B;
+  /* Visibility — Team Internal (Admin/Editor ONLY, hard-unmounted in Meeting Mode) */
+  --internal-ink: #3D4B5C;       /* Cool Slate — distinct from warm stone, zero purple */
+  --internal-bg: #EEF3F8;
+  --internal-border: #C7D4E2;
+  --internal-stripe: #5A6B7D;
 
-  /* === Elevation (Restrained Warm Neutral Shadows) === */
+  /* === Elevation (Restrained Offset Shadows — Floating Controls & Overlays Only) === */
   --shadow-none: none;
-  --shadow-popover: 0 4px 12px -2px rgba(23, 23, 23, 0.08), 0 0 0 1px rgba(23, 23, 23, 0.04);
-  --shadow-modal: 0 16px 40px -8px rgba(23, 23, 23, 0.16), 0 0 0 1px rgba(23, 23, 23, 0.06);
-  --shadow-dock: 0 8px 24px -4px rgba(23, 23, 23, 0.14), 0 0 0 1px rgba(23, 23, 23, 0.08);
+  --shadow-control: 0 1px 3px rgba(23, 23, 21, 0.08), 0 0 0 0.5px rgba(23, 23, 21, 0.04);
+  --shadow-popover: 0 6px 18px -4px rgba(23, 23, 21, 0.1), 0 0 0 1px rgba(23, 23, 21, 0.05);
+  --shadow-modal: 0 24px 56px -12px rgba(23, 23, 21, 0.22), 0 0 0 1px rgba(23, 23, 21, 0.06);
+  --shadow-dock: 0 14px 36px -8px rgba(23, 23, 21, 0.18), 0 0 0 1px rgba(23, 23, 21, 0.08);
 
-  /* === Radius Scale (Architectural Precision) === */
-  --radius-xs: 4px;              /* Badges, status pills, 12-week cells, keycaps */
-  --radius-sm: 6px;              /* Buttons, inputs, dropdown triggers, segmented pills */
-  --radius-md: 8px;              /* Cards, data tables, alert banners */
-  --radius-lg: 10px;             /* Modals, redact studio, image lightbox */
-  --radius-full: 9999px;         /* Status dots (6px–8px) and user avatars ONLY */
+  /* === Soft Concentric Radius Scale (Friendly Rounded Apple-Inspired Geometry) === */
+  --radius-xs: 8px;              /* Squircle 12-week cells, compact chips, keycaps */
+  --radius-sm: 12px;             /* Buttons, inputs, selects, nav items */
+  --radius-md: 18px;             /* Cards, data tables, alert banners */
+  --radius-lg: 22px;             /* Modals, redact studio, image lightbox */
+  --radius-full: 9999px;         /* Status pills, segmented controls, dock, dots, avatars */
 
-  /* === Layout & Motion === */
-  --rail-width: 236px;
+  /* === Layout === */
+  --rail-width: 252px;
   --rail-collapsed: 64px;
-  --topbar-height: 56px;
-  --content-max: 1280px;
+  --topbar-height: 58px;
+  --content-max: 1320px;
   --content-max-meeting: 1440px;
-  --ease-editorial: cubic-bezier(0.2, 0, 0, 1);
-  --dur-fast: 120ms;
-  --dur-base: 180ms;
+
+  /* === Apple-Grade Fluid Motion Tokens (Zero Bounce / Zero Overshoot) === */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1); /* Confident exponential deceleration */
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);      /* Crisp arrival for sheets, panels, bars */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);          /* Faster decisive dismissal */
+  --ease-settle: cubic-bezier(0.2, 0.9, 0.3, 1);    /* Critically damped tactile settle */
+  --dur-press: 80ms;                                /* Immediate press feedback */
+  --dur-fast: 160ms;                                /* Hover, border, color, segmented */
+  --dur-base: 240ms;                                /* Panels, modals, dock, disclosures */
+  --dur-slow: 460ms;                                /* Progress bar glide */
 }
 
-/* Meeting Mode Projector Overrides (applied on <html> or shell root) */
+/* Meeting Mode Projector Overrides (applied on <html>) */
 .meeting-mode {
-  --ink-secondary: #44403C;      /* Deeper stone for washed-out conference projectors */
-  --ink-tertiary: #57534E;
-  --border-default: #D6D1C7;     /* Crisper hairline contrast on 1080p TVs */
+  --ink-secondary: #3C3933;
+  --ink-tertiary: #4E4B45;
+  --border-default: #CFCBC0;
 }
 
 @theme inline {
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
+  --color-rail: var(--bg-rail);
   --color-subtle: var(--bg-subtle);
   --color-inset: var(--bg-inset);
   --color-row-hover: var(--bg-row-hover);
@@ -108,21 +114,26 @@
 
   --color-accent: var(--accent-primary);
   --color-accent-hover: var(--accent-primary-hover);
+  --color-accent-active: var(--accent-primary-active);
   --color-accent-tint: var(--accent-tint);
   --color-accent-border: var(--accent-border);
 
   --color-ok-ink: var(--status-ok-ink);
   --color-ok-bg: var(--status-ok-bg);
   --color-ok-border: var(--status-ok-border);
+  --color-ok-dot: var(--status-ok-dot);
   --color-warn-ink: var(--status-warn-ink);
   --color-warn-bg: var(--status-warn-bg);
   --color-warn-border: var(--status-warn-border);
+  --color-warn-dot: var(--status-warn-dot);
   --color-crit-ink: var(--status-crit-ink);
   --color-crit-bg: var(--status-crit-bg);
   --color-crit-border: var(--status-crit-border);
+  --color-crit-dot: var(--status-crit-dot);
   --color-neutral-ink: var(--status-neutral-ink);
   --color-neutral-bg: var(--status-neutral-bg);
   --color-neutral-border: var(--status-neutral-border);
+  --color-neutral-dot: var(--status-neutral-dot);
   --color-internal-ink: var(--internal-ink);
   --color-internal-bg: var(--internal-bg);
   --color-internal-border: var(--internal-border);
@@ -131,54 +142,387 @@
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* === Fluid Motion Keyframes (GPU Transform & Opacity Only) === */
+@keyframes cadence-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cadence-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.968);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cadence-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cadence-dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cadence-bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes cadence-check-pop {
+  from { transform: scale(0.88); }
+  to { transform: scale(1); }
+}
+
+@keyframes cadence-error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-canvas text-ink-primary font-sans antialiased;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.62;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { line-height: 1.4; }
-  :focus-visible { outline: 2px solid var(--border-focus); outline-offset: 1px; }
-  .meeting-mode body { font-size: 16.5px; line-height: 1.55; }
+
+  ::selection {
+    background-color: var(--accent-tint);
+    color: var(--ink-primary);
+  }
+
+  h1, h2, h3, h4 {
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  input, textarea, select {
+    caret-color: var(--accent-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+
+  /* Calm, palette-matched scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .meeting-mode body {
+    font-size: 16.5px;
+    line-height: 1.56;
+  }
 }
 
 @layer components {
-  .card { @apply rounded-[8px] border border-border-default bg-surface; }
-  .card-head { @apply flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle px-5 py-3; }
-  .card-body { @apply px-5 py-4; }
-  .section-title { @apply text-[15px] font-semibold leading-[1.4]; }
-  .page-title { @apply text-[22px] font-semibold leading-[1.35]; }
-  .eyebrow { @apply font-mono text-[11px] font-semibold uppercase leading-[1.35] tracking-[0.06em] text-ink-tertiary; }
-  .caption { @apply text-[12px] leading-[1.45] text-ink-tertiary; }
-  .btn { @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border border-border-strong bg-surface px-3 py-1 text-[13px] font-medium leading-[1.45] text-ink-primary transition-colors hover:bg-row-hover disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply border-accent bg-accent text-white hover:bg-accent-hover; }
-  .btn-danger { @apply border-crit-border text-crit-ink hover:bg-crit-bg; }
-  .btn-sm { @apply min-h-8 px-2.5 text-[12px]; }
-  .input { @apply min-h-9 w-full rounded-[6px] border border-border-strong bg-surface px-2.5 py-1 text-[13px] leading-[1.45] text-ink-primary placeholder:text-ink-muted; }
-  .label { @apply mb-1 block text-[12px] font-medium leading-[1.45] text-ink-secondary; }
-  .link { @apply text-accent underline-offset-2 hover:underline; }
-  .table { @apply w-full border-collapse text-left text-[13px] leading-[1.48]; }
-  .table th { @apply border-b border-border-default bg-subtle px-3.5 py-2 text-[11px] font-semibold leading-[1.45] text-ink-secondary; }
-  .table td { @apply border-b border-border-subtle px-3.5 py-2.5 align-top; }
-  .table tbody tr:hover { @apply bg-row-hover; }
-  .internal-row { @apply border-l-2 border-dashed border-l-[#64748b] bg-internal-bg; }
-  .meeting-mode .card-body { @apply px-6 py-5; }
-  .meeting-mode .page-title { font-size: 28px; }
-  .meeting-mode .section-title { font-size: 18px; }
-  .meeting-mode .table { font-size: 15px; }
+  /* === Soft Rounded Cards & Surfaces (Flat 1px border grammar, zero shadows at rest) === */
+  .card {
+    @apply rounded-[18px] border border-border-default bg-surface;
+    transition: border-color var(--dur-fast) var(--ease-editorial), background-color var(--dur-fast) var(--ease-editorial);
+  }
+  .card-head {
+    @apply flex flex-wrap items-center justify-between gap-2.5 border-b border-border-subtle px-6 py-4;
+  }
+  .card-body {
+    @apply px-6 py-5;
+  }
+
+  /* === Motion Utility Classes === */
+  .motion-scrim {
+    animation: cadence-scrim-in 180ms var(--ease-fluid) both;
+  }
+  .motion-modal {
+    animation: cadence-modal-in 260ms var(--ease-fluid) both;
+  }
+  .motion-panel {
+    animation: cadence-panel-in 240ms var(--ease-fluid) both;
+  }
+  .motion-dock {
+    animation: cadence-dock-in 280ms var(--ease-fluid) both;
+  }
+  .motion-error {
+    animation: cadence-error-in 180ms var(--ease-fluid) both;
+  }
+  .progress-fill {
+    transform-origin: left center;
+    animation: cadence-bar-grow var(--dur-slow) var(--ease-fluid) both;
+  }
+  .routine-check:checked {
+    animation: cadence-check-pop 200ms var(--ease-settle);
+  }
+
+  /* === Typography Helpers (Thai-safe line heights, zero positive letter-spacing on Thai) === */
+  .page-title {
+    @apply text-[26px] font-semibold leading-[1.35] text-ink-primary;
+  }
+  .section-title {
+    @apply text-[15.5px] font-semibold leading-[1.4] text-ink-primary;
+  }
+  /* Kept for compatibility with auth/settings pages in Claude's lane */
+  .eyebrow {
+    @apply font-mono text-[11px] font-semibold uppercase leading-[1.35] tracking-[0.06em] text-ink-tertiary;
+  }
+  .caption {
+    @apply text-[12.5px] leading-[1.5] text-ink-tertiary;
+  }
+
+  /* === Soft Rounded Buttons (Comfortable targets + Apple tactile press response) === */
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-border-default bg-surface px-4 py-2 text-[13px] font-medium leading-[1.45] text-ink-primary hover:border-border-strong hover:bg-row-hover active:bg-subtle disabled:cursor-not-allowed disabled:opacity-45;
+    transition:
+      background-color var(--dur-fast) var(--ease-editorial),
+      border-color var(--dur-fast) var(--ease-editorial),
+      color var(--dur-fast) var(--ease-editorial),
+      transform var(--dur-press) var(--ease-editorial);
+  }
+  .btn:not(:disabled):active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover active:bg-accent-active;
+  }
+  .btn-subtle {
+    @apply border-transparent bg-subtle text-ink-primary hover:bg-inset active:bg-border-default;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent text-ink-secondary hover:bg-subtle hover:text-ink-primary;
+  }
+  .btn-danger {
+    @apply border-crit-border bg-surface text-crit-ink hover:border-crit-ink/40 hover:bg-crit-bg;
+  }
+  .btn-warn {
+    @apply border-warn-border bg-warn-bg text-warn-ink hover:border-warn-ink/40;
+  }
+  .btn-sm {
+    @apply min-h-[34px] gap-1.5 rounded-[10px] px-3 py-1.5 text-[12.5px] leading-[1.45];
+  }
+  .btn-pill {
+    @apply rounded-full;
+  }
+  .btn-icon {
+    @apply min-h-8 w-8 shrink-0 rounded-full p-0;
+  }
+
+  /* === Pill Segmented Control Well (iOS / macOS feel) === */
+  .segmented {
+    @apply inline-flex items-center gap-0.5 rounded-full border border-border-default bg-inset p-1;
+  }
+  .segmented-item {
+    @apply inline-flex min-h-7 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1 text-[12.5px] font-medium leading-[1.45] text-ink-secondary hover:text-ink-primary;
+    transition:
+      background-color var(--dur-fast) var(--ease-fluid),
+      color var(--dur-fast) var(--ease-fluid),
+      box-shadow var(--dur-fast) var(--ease-fluid),
+      transform var(--dur-press) var(--ease-editorial);
+  }
+  .segmented-item:active {
+    transform: scale(0.96);
+  }
+  .segmented-item[aria-pressed="true"],
+  .segmented-item[data-active="true"] {
+    @apply bg-surface font-semibold text-ink-primary;
+    box-shadow: var(--shadow-control);
+  }
+
+  /* === Soft Rounded Form Controls === */
+  .input {
+    @apply min-h-10 w-full rounded-[12px] border border-border-default bg-surface px-3.5 py-2 text-[13.5px] leading-[1.5] text-ink-primary placeholder:text-ink-muted hover:border-border-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-60;
+    transition:
+      border-color var(--dur-fast) var(--ease-editorial),
+      box-shadow var(--dur-fast) var(--ease-editorial),
+      background-color var(--dur-fast) var(--ease-editorial);
+  }
+  .label {
+    @apply mb-1.5 block text-[12.5px] font-medium leading-[1.45] text-ink-secondary;
+  }
+  .link {
+    @apply text-accent underline-offset-[3px] transition-colors duration-[140ms] hover:text-accent-hover hover:underline;
+  }
+
+  /* === Spacious Data Tables === */
+  .table {
+    @apply w-full border-collapse text-left text-[13.5px] leading-[1.5];
+  }
+  .table th {
+    @apply border-b border-border-default bg-subtle px-5 py-3 text-[12px] font-semibold leading-[1.45] text-ink-secondary;
+  }
+  .table td {
+    @apply border-b border-border-subtle px-5 py-3.5 align-top;
+  }
+  .table tbody tr:last-child td,
+  .table tbody tr:last-child th {
+    @apply border-b-0;
+  }
+  .table tbody tr {
+    transition: background-color 140ms var(--ease-editorial);
+  }
+  .table tbody tr:hover {
+    @apply bg-row-hover;
+  }
+
+  /* === Keycap Hint === */
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-[6px] border border-border-default bg-surface px-1.5 font-mono text-[10.5px] font-medium leading-none text-ink-tertiary;
+  }
+
+  /* === Team Internal Boundary (Soft rounded cool-slate tint — no left bar stripe) === */
+  .internal-row {
+    @apply bg-internal-bg/75;
+  }
+  .internal-card {
+    @apply rounded-[18px] border border-internal-border bg-internal-bg;
+  }
+
+  /* === Meeting Mode Scale Adjustments === */
+  .meeting-mode .card-body {
+    @apply px-7 py-6;
+  }
+  .meeting-mode .card-head {
+    @apply px-7 py-4;
+  }
+  .meeting-mode .page-title {
+    font-size: 30px;
+  }
+  .meeting-mode .section-title {
+    font-size: 18px;
+  }
+  .meeting-mode .table {
+    font-size: 15px;
+  }
+
+  /* === Native Disclosure (<details>) Smooth Unfold === */
+  details.card > summary {
+    list-style: none;
+    transition: background-color var(--dur-fast) var(--ease-editorial);
+  }
+  details.card > summary::-webkit-details-marker {
+    display: none;
+  }
+  details.card:not([open]) > summary {
+    @apply border-b-0;
+  }
+  details.card > summary .disclosure-chevron {
+    transition: transform var(--dur-base) var(--ease-fluid);
+  }
+  details.card[open] > summary .disclosure-chevron {
+    transform: rotate(180deg);
+  }
+  details.card[open] > :not(summary) {
+    animation: cadence-panel-in 220ms var(--ease-fluid) both;
+  }
 }
 
-[data-meeting-section] { scroll-margin-top: 16px; }
-.meeting-mode [data-active-section] { box-shadow: -12px 0 0 -10px var(--accent-primary); }
+/* Reduced Motion: remove spatial movement, preserve legible opacity/color feedback */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn:not(:disabled):active,
+  .segmented-item:active {
+    transform: none;
+  }
+  .motion-modal,
+  .motion-panel,
+  .motion-dock,
+  .motion-error,
+  details.card[open] > :not(summary) {
+    animation-name: cadence-scrim-in;
+    animation-duration: 160ms;
+  }
+  .progress-fill {
+    animation: none;
+  }
+  .routine-check:checked {
+    animation: none;
+  }
+  details.card > summary .disclosure-chevron {
+    transition-duration: 1ms;
+  }
+}
 
-/* Print-to-PDF weekly brief */
-@page { size: A4 landscape; margin: 12mm 14mm; }
+/* Meeting Mode Section Navigation */
+[data-meeting-section] {
+  scroll-margin-top: 20px;
+}
+.meeting-mode [data-active-section] {
+  border-radius: 20px;
+  outline: 2px solid var(--accent-border);
+  outline-offset: 8px;
+  transition: outline-color var(--dur-fast) var(--ease-editorial);
+}
+
+/* Print-to-PDF A4 Landscape Weekly Brief */
+@page {
+  size: A4 landscape;
+  margin: 12mm 14mm;
+}
 @media print {
-  html, body { background: #ffffff !important; color: #171717 !important; font-size: 9.5pt; line-height: 1.48; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .no-print { display: none !important; }
-  .print-page-break { break-before: page; }
-  .print-avoid-break, .print-card, tr { break-inside: avoid; }
-  thead { display: table-header-group; }
-  .print-brief-root { max-width: none; padding: 0; }
-  .print-brief-root .card { border: 0.75pt solid #cfcac0; border-radius: 4pt; }
+  html, body {
+    background: #ffffff !important;
+    color: #171715 !important;
+    font-size: 9.5pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page-break {
+    break-before: page;
+  }
+  .print-avoid-break,
+  .print-card,
+  tr {
+    break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  .print-brief-root {
+    max-width: none;
+    padding: 0;
+  }
+  .print-brief-root .card {
+    border: 0.75pt solid #cfcbc0;
+    border-radius: 6pt;
+  }
+  .motion-panel,
+  .motion-modal,
+  .motion-dock,
+  .progress-fill {
+    animation: none !important;
+  }
 }

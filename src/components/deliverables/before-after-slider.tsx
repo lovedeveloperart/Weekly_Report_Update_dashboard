@@ -1,7 +1,7 @@
 'use client';
 
 /* eslint-disable @next/next/no-img-element */
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MoveHorizontal } from 'lucide-react';
 import { useState } from 'react';
 
 export function BeforeAfterSlider({
@@ -46,20 +46,37 @@ export function BeforeAfterSlider({
         onKeyDown={onKey}
         onPointerDown={onPointer}
         onPointerMove={onPointer}
-        className="relative cursor-ew-resize touch-none select-none overflow-hidden rounded-[8px] border border-border-default"
+        className="group relative cursor-ew-resize touch-none select-none overflow-hidden rounded-[16px] border border-border-default bg-subtle"
       >
         <img src={afterUrl} alt={`After: ${title}`} draggable={false} className="block w-full" />
-        <img src={beforeUrl} alt={`Before: ${title}`} draggable={false} className="absolute inset-0 h-full w-full object-cover object-left" style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }} />
-        <span className="absolute inset-y-0 w-0.5 bg-accent" style={{ left: `${value}%` }} />
-        <span className="absolute left-2 top-2 rounded-[4px] bg-surface px-1.5 font-mono text-[11px]">BEFORE</span>
-        <span className="absolute right-2 top-2 rounded-[4px] bg-surface px-1.5 font-mono text-[11px]">AFTER</span>
+        <img
+          src={beforeUrl}
+          alt={`Before: ${title}`}
+          draggable={false}
+          className="absolute inset-0 h-full w-full object-cover object-left"
+          style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }}
+        />
+        <span className="pointer-events-none absolute inset-y-0 w-0.5 bg-accent" style={{ left: `${value}%` }}>
+          <span
+            aria-hidden
+            className="absolute left-1/2 top-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-surface text-accent shadow-[var(--shadow-popover)] transition-transform duration-[150ms] ease-[var(--ease-settle)] group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none"
+          >
+            <MoveHorizontal size={16} strokeWidth={1.7} />
+          </span>
+        </span>
+        <span className="absolute left-3 top-3 rounded-full border border-border-default bg-surface px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-ink-primary">
+          BEFORE
+        </span>
+        <span className="absolute right-3 top-3 rounded-full border border-border-default bg-surface px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-ink-primary">
+          AFTER
+        </span>
       </div>
       {caption || externalUrl ? (
-        <figcaption className="caption mt-2 flex flex-wrap justify-between gap-2">
+        <figcaption className="caption mt-2.5 flex flex-wrap items-center justify-between gap-2">
           <span>{caption}</span>
           {externalUrl ? (
             <a className="link inline-flex items-center gap-1" href={externalUrl} target="_blank" rel="noreferrer">
-              เปิดลิงก์ <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden />
+              เปิดลิงก์ <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden />
             </a>
           ) : null}
         </figcaption>
