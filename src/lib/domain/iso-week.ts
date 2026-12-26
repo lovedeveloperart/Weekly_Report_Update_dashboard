@@ -63,3 +63,8 @@ export function formatBangkokDateTime(value: string | Date): string {
   const time = d.toISOString().slice(11, 16);
   return `${d.getUTCDate()} ${THAI_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} ${time}`;
 }
+
+/** `workspace_settings.weekly_meeting_day` is 0=Sun..6=Sat; the UI takes ISO weekdays, 1=Mon..7=Sun. */
+export function toIsoWeekday(dbDay: number | null | undefined): number | undefined {
+  return dbDay == null ? undefined : dbDay === 0 ? 7 : dbDay;
+}

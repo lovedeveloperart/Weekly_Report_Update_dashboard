@@ -46,6 +46,8 @@ export interface WeeklyReviewProps {
   weeks?: WeekOption[];
   draftWeeks?: string[];
   weekKeys?: Record<string, string>;
+  /** Weekly meeting day as an ISO weekday: 1=Mon..7=Sun. */
+  meetingDay?: number;
 }
 
 /** Meeting Mode filters records before render and recomputes cycle totals from what is left. */

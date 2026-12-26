@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getBangkokIsoWeek, computeBangkokCutoff, getSelectableDraftWeeks, computeIssueAgeDays, formatThaiWeekRange } from '@/lib/domain/iso-week';
+import { getBangkokIsoWeek, computeBangkokCutoff, getSelectableDraftWeeks, computeIssueAgeDays, formatThaiWeekRange, toIsoWeekday } from '@/lib/domain/iso-week';
 import { formatCycleEntityLabel } from '@/lib/domain/alias-mask';
 import { resolveFeaturedDeliverables, projectMeetingSafeView } from '@/lib/domain/snapshot-projection';
 import { buildLiveWeeklyDiff } from '@/lib/domain/weekly-diff';
@@ -16,6 +16,11 @@ describe('Domain Logic, ISO Week (RF-3), Alias Mask & Validation', () => {
     expect(res).toEqual({ weekKey: '2026-W53', weekStart: '2026-12-28', weekEnd: '2027-01-03' });
     // 18:00 UTC Sunday is already Monday in Bangkok.
     expect(getBangkokIsoWeek(new Date('2026-12-20T18:00:00Z')).weekKey).toBe('2026-W52');
+  });
+
+  it('converts the stored meeting day (0=Sun..6=Sat) to an ISO weekday (1=Mon..7=Sun)', () => {
+    expect([0, 1, 5, 6].map(toIsoWeekday)).toEqual([7, 1, 5, 6]);
+    expect(toIsoWeekday(undefined)).toBeUndefined();
   });
 
   it('caps past-week cutoff at Sunday 23:59:59.999+07 and allows only current/prev unpublished week (RF-3)', () => {

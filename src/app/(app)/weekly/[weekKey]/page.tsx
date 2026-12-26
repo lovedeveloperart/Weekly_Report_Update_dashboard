@@ -39,6 +39,7 @@ export default async function WeekPage({ params }: { params: Promise<{ weekKey: 
         signedUrls={await signRowPaths(snapshot.leadership_payload.deliverables)}
         weeks={shell.weeks}
         weekKeys={shell.weekKeys}
+        meetingDay={shell.meetingDay}
       />
     </div>
   );

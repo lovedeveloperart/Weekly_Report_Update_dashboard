@@ -41,6 +41,7 @@ export default async function WeeklyPage({ searchParams }: { searchParams: Promi
         weeks={shell.weeks}
         draftWeeks={getSelectableDraftWeeks(new Date(), published)}
         weekKeys={shell.weekKeys}
+        meetingDay={shell.meetingDay}
       />
     </div>
   );
