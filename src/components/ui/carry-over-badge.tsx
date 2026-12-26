@@ -9,7 +9,7 @@ export function CarryOverBadge({ count }: { count: number }) {
   return (
     <span
       title={`ค้างมา ${count} สัปดาห์`}
-      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-[5px] border px-1.5 py-[2px] font-mono text-[11px] font-medium leading-[1.45] tabular-nums ${tone}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border px-2 py-[2px] font-mono text-[11px] font-medium leading-[1.45] tabular-nums ${tone}`}
     >
       {formatCarryOverPill(count)}
     </span>

@@ -190,18 +190,18 @@ export function QuickRedactModal({
 
   return (
     <>
-      <button type="button" className="btn btn-primary btn-sm" onClick={() => setOpen(true)}>
-        <Upload size={14} strokeWidth={1.6} aria-hidden />
+      <button type="button" className="btn btn-primary btn-sm btn-pill" onClick={() => setOpen(true)}>
+        <Upload size={14} strokeWidth={1.65} aria-hidden />
         อัปโหลดภาพชิ้นงาน
       </button>
       {saved ? <span role="status" className="caption">{saved}</span> : null}
       {open ? (
         <Modal title="อัปโหลดภาพชิ้นงาน" onClose={reset} wide>
-          <p className="mb-4 rounded-[7px] border border-accent-border bg-accent-tint px-3 py-2 text-[12.5px] leading-[1.55] text-accent">
+          <p className="mb-4 rounded-[14px] border border-accent-border bg-accent-tint px-4 py-2.5 text-[12.5px] leading-[1.55] text-accent">
             {MICROCOPY.redactNotice}
           </p>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3.5 sm:grid-cols-2">
             <label className="block">
               <span className="label">ประเภท</span>
               <select className="input" value={type} onChange={(e) => { setType(e.target.value as DeliverableType); setActive('after'); }}>
@@ -239,7 +239,7 @@ export function QuickRedactModal({
 
           {type !== 'link' ? (
             <div
-              className="mt-4 space-y-3 rounded-[9px] border border-dashed border-border-strong bg-row-hover/60 p-4"
+              className="mt-4 space-y-3 rounded-[16px] border border-dashed border-border-strong bg-row-hover/65 p-4"
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault();
@@ -267,7 +267,7 @@ export function QuickRedactModal({
                   type="file"
                   accept={RASTER.join(',')}
                   aria-label="เลือกไฟล์ภาพ"
-                  className="text-[12px] text-ink-secondary file:mr-2 file:cursor-pointer file:rounded-[6px] file:border file:border-border-default file:bg-surface file:px-2.5 file:py-1 file:text-[12px] file:font-medium file:text-ink-primary hover:file:bg-subtle"
+                  className="text-[12px] text-ink-secondary file:mr-2.5 file:cursor-pointer file:rounded-full file:border file:border-border-default file:bg-surface file:px-3 file:py-1.5 file:text-[12px] file:font-medium file:text-ink-primary hover:file:bg-subtle"
                   onChange={(e) => {
                     void load(e.target.files?.[0]);
                     e.target.value = '';

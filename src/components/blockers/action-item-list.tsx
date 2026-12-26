@@ -39,12 +39,12 @@ export function ActionItemList({
                 <div className="caption flex flex-wrap items-center gap-2">
                   {wsName ? <span>{wsName}</span> : null}
                   {a.snapshot_id && weekKeys[a.snapshot_id] ? (
-                    <span className="rounded-[4px] border border-border-default bg-subtle px-1.5 py-[1px] font-mono text-[11px] tabular-nums">
+                    <span className="rounded-full border border-border-default bg-subtle px-2 py-[1px] font-mono text-[11px] tabular-nums">
                       จาก {weekKeys[a.snapshot_id].slice(5)}
                     </span>
                   ) : null}
                   {a.due_week ? (
-                    <span className="rounded-[4px] border border-warn-border bg-warn-bg px-1.5 py-[1px] font-mono text-[11px] tabular-nums text-warn-ink">
+                    <span className="rounded-full border border-warn-border bg-warn-bg px-2 py-[1px] font-mono text-[11px] tabular-nums text-warn-ink">
                       กำหนด {a.due_week.slice(5)}
                     </span>
                   ) : null}
@@ -53,7 +53,7 @@ export function ActionItemList({
               {canEdit && !meetingMode ? (
                 <button
                   type="button"
-                  className="btn btn-sm"
+                  className="btn btn-sm btn-pill"
                   disabled={pending}
                   onClick={() => run(() => resolveActionItemAction(a.id, true))}
                 >

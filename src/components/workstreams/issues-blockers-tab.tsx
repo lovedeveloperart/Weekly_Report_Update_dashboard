@@ -95,7 +95,7 @@ export function IssuesBlockersTab({
                 </div>
               </div>
               <div className="caption flex flex-wrap items-center gap-2">
-                <span className="rounded-[5px] border border-border-default bg-subtle px-2 py-[2px] text-[11.5px] text-ink-secondary">
+                <span className="rounded-full border border-border-default bg-subtle px-2.5 py-[2px] text-[11.5px] text-ink-secondary">
                   {STATUS_LABELS.category[i.category].label}
                 </span>
                 {i.status === 'resolved' ? (
@@ -107,7 +107,7 @@ export function IssuesBlockersTab({
                 {editable && i.status !== 'resolved' ? (
                   <button
                     type="button"
-                    className="btn btn-sm ml-auto"
+                    className="btn btn-sm btn-pill ml-auto"
                     onClick={() => {
                       setNote('');
                       setResolving(i);

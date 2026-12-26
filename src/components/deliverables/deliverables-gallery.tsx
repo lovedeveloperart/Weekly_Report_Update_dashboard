@@ -80,14 +80,14 @@ export function DeliverableCards({
                 </a>
               ) : null}
 
-              <div className="flex flex-1 flex-col gap-2 p-4">
-                <div className="min-w-0 space-y-0.5">
+              <div className="flex flex-1 flex-col gap-2.5 p-5">
+                <div className="min-w-0 space-y-1">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="min-w-0 flex-1 text-[13.5px] font-semibold leading-[1.45] text-ink-primary">
+                    <p className="min-w-0 flex-1 text-[14px] font-semibold leading-[1.45] text-ink-primary">
                       {d.title}
                     </p>
                     {d.deliverable_type === 'before_after' ? (
-                      <span className="shrink-0 rounded-[4px] border border-accent-border bg-accent-tint px-1.5 py-[1px] font-mono text-[10px] font-semibold text-accent">
+                      <span className="shrink-0 rounded-full border border-accent-border bg-accent-tint px-2 py-[2px] font-mono text-[10px] font-semibold text-accent">
                         Before / After
                       </span>
                     ) : null}
@@ -104,11 +104,11 @@ export function DeliverableCards({
                     {!meetingMode && onToggleFeatured && !isInternal ? (
                       <button
                         type="button"
-                        className={`btn btn-sm ${d.is_featured ? 'border-warn-border bg-warn-bg text-warn-ink' : ''}`}
+                        className={`btn btn-sm btn-pill ${d.is_featured ? 'border-warn-border bg-warn-bg text-warn-ink' : ''}`}
                         aria-pressed={d.is_featured}
                         onClick={() => onToggleFeatured(d)}
                       >
-                        <Star size={13} strokeWidth={1.6} aria-hidden fill={d.is_featured ? 'currentColor' : 'none'} />
+                        <Star size={13} strokeWidth={1.65} aria-hidden fill={d.is_featured ? 'currentColor' : 'none'} />
                         {d.is_featured ? 'ภาพแนะนำ' : 'ตั้งเป็นภาพแนะนำ'}
                       </button>
                     ) : null}

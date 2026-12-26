@@ -10,11 +10,11 @@ export function BlockerAgePill({ ageDays, waitingOn }: { ageDays: number; waitin
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5 text-[12px] leading-[1.45]">
       {waitingOn ? (
-        <span className="inline-flex items-center rounded-[5px] border border-border-default bg-subtle px-2 py-[2px] text-[12px] font-medium leading-[1.45] text-ink-secondary">
+        <span className="inline-flex items-center rounded-full border border-border-default bg-subtle px-2.5 py-[2px] text-[12px] font-medium leading-[1.45] text-ink-secondary">
           {`รอ: ${waitingOn}`}
         </span>
       ) : null}
-      <span className={`inline-flex items-center gap-1 rounded-[5px] border px-2 py-[2px] font-medium leading-[1.45] tabular-nums ${tone}`}>
+      <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-[2px] font-medium leading-[1.45] tabular-nums ${tone}`}>
         <Clock size={11} strokeWidth={1.75} aria-hidden className="shrink-0" />
         {formatBlockerAge(ageDays)}
       </span>

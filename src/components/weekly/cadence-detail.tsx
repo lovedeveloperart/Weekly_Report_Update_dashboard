@@ -48,7 +48,7 @@ export function CycleReadinessTable({
         ) : null}
       </div>
 
-      <div className="overflow-x-auto rounded-[8px] border border-border-default">
+      <div className="overflow-x-auto rounded-[14px] border border-border-default">
         <table className="table">
           <thead>
             <tr>
@@ -89,7 +89,7 @@ export function RoutineLog({ workstream }: { workstream: SnapshotWorkstream }) {
   return (
     <div className="space-y-4">
       {workstream.routine_runs.map((run) => (
-        <div key={run.template_id} className="space-y-3 rounded-[8px] border border-border-default bg-row-hover/60 p-4">
+        <div key={run.template_id} className="space-y-3 rounded-[14px] border border-border-default bg-row-hover/65 p-4.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-[13.5px] font-semibold leading-[1.45] text-ink-primary">
               {run.template_name}{' '}
@@ -119,7 +119,7 @@ export function RoutineLog({ workstream }: { workstream: SnapshotWorkstream }) {
           </ul>
 
           {run.notes ? (
-            <p className="max-w-[68ch] rounded-[6px] border border-border-subtle bg-surface px-3 py-2 text-[13px] leading-[1.6] text-ink-secondary">
+            <p className="max-w-[68ch] rounded-[12px] border border-border-subtle bg-surface px-3.5 py-2.5 text-[13px] leading-[1.6] text-ink-secondary">
               {run.notes}
             </p>
           ) : null}

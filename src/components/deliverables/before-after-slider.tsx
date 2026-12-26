@@ -46,7 +46,7 @@ export function BeforeAfterSlider({
         onKeyDown={onKey}
         onPointerDown={onPointer}
         onPointerMove={onPointer}
-        className="group relative cursor-ew-resize touch-none select-none overflow-hidden rounded-[8px] border border-border-default bg-subtle"
+        className="group relative cursor-ew-resize touch-none select-none overflow-hidden rounded-[16px] border border-border-default bg-subtle"
       >
         <img src={afterUrl} alt={`After: ${title}`} draggable={false} className="block w-full" />
         <img
@@ -59,15 +59,15 @@ export function BeforeAfterSlider({
         <span className="pointer-events-none absolute inset-y-0 w-0.5 bg-accent" style={{ left: `${value}%` }}>
           <span
             aria-hidden
-            className="absolute left-1/2 top-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-surface text-accent shadow-[var(--shadow-popover)] transition-transform duration-[150ms] ease-[var(--ease-settle)] group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none"
+            className="absolute left-1/2 top-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-surface text-accent shadow-[var(--shadow-popover)] transition-transform duration-[150ms] ease-[var(--ease-settle)] group-hover:scale-105 group-active:scale-95 motion-reduce:transition-none"
           >
-            <MoveHorizontal size={15} strokeWidth={1.7} />
+            <MoveHorizontal size={16} strokeWidth={1.7} />
           </span>
         </span>
-        <span className="absolute left-2.5 top-2.5 rounded-[5px] border border-border-default bg-surface px-2 py-0.5 font-mono text-[10.5px] font-semibold text-ink-primary">
+        <span className="absolute left-3 top-3 rounded-full border border-border-default bg-surface px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-ink-primary">
           BEFORE
         </span>
-        <span className="absolute right-2.5 top-2.5 rounded-[5px] border border-border-default bg-surface px-2 py-0.5 font-mono text-[10.5px] font-semibold text-ink-primary">
+        <span className="absolute right-3 top-3 rounded-full border border-border-default bg-surface px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-ink-primary">
           AFTER
         </span>
       </div>

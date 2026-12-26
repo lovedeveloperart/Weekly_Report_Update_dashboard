@@ -82,14 +82,14 @@ export function CommentsThread({
             return (
               <li
                 key={c.id}
-                className={`rounded-[9px] border p-3.5 ${
-                  isInternal ? 'border-internal-border bg-internal-bg' : 'border-border-subtle bg-row-hover/60'
+                className={`rounded-[16px] border p-4 ${
+                  isInternal ? 'border-internal-border bg-internal-bg' : 'border-border-subtle bg-row-hover/65'
                 }`}
               >
-                <div className="flex items-start gap-2.5">
+                <div className="flex items-start gap-3">
                   <span
                     aria-hidden
-                    className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border font-mono text-[10.5px] font-semibold ${
+                    className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-semibold ${
                       isInternal
                         ? 'border-internal-border bg-surface text-internal-ink'
                         : 'border-border-default bg-surface text-ink-secondary'
@@ -104,7 +104,7 @@ export function CommentsThread({
                       {isInternal ? <InternalBadge /> : null}
                       {c.is_followup_flag ? (
                         <span
-                          className={`inline-flex items-center gap-1 rounded-[5px] border px-2 py-[1px] text-[11px] font-medium leading-[1.45] ${
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-[1px] text-[11px] font-medium leading-[1.45] ${
                             c.is_resolved
                               ? 'border-ok-border bg-ok-bg text-ok-ink'
                               : 'border-accent-border bg-accent-tint text-accent'
@@ -127,7 +127,7 @@ export function CommentsThread({
       ) : null}
 
       {meetingMode ? null : (
-        <form onSubmit={submit} className="space-y-2.5 rounded-[9px] border border-border-default bg-subtle/40 p-3.5">
+        <form onSubmit={submit} className="space-y-3 rounded-[16px] border border-border-default bg-subtle/45 p-4">
           <textarea
             className="input min-h-20 bg-surface"
             aria-label="เขียนความเห็น"

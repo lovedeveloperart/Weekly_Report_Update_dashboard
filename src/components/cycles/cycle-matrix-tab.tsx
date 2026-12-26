@@ -203,16 +203,16 @@ export function CycleMatrixTab({
         </select>
         <button
           type="button"
-          className={`btn btn-sm ${maskAliases ? 'border-accent-border bg-accent-tint text-accent' : ''}`}
+          className={`btn btn-sm btn-pill ${maskAliases ? 'border-accent-border bg-accent-tint text-accent' : ''}`}
           onClick={toggleMaskAliases}
           aria-pressed={maskAliases}
         >
-          {maskAliases ? <EyeOff size={14} strokeWidth={1.6} aria-hidden /> : <Eye size={14} strokeWidth={1.6} aria-hidden />}
+          {maskAliases ? <EyeOff size={14} strokeWidth={1.65} aria-hidden /> : <Eye size={14} strokeWidth={1.65} aria-hidden />}
           {maskAliases ? MICROCOPY.maskOn : MICROCOPY.maskOff}
         </button>
         {editable && cycle.is_active ? (
-          <button type="button" className="btn btn-sm ml-auto" onClick={() => setCloning(true)}>
-            <CopyPlus size={14} strokeWidth={1.6} aria-hidden />
+          <button type="button" className="btn btn-sm btn-pill ml-auto" onClick={() => setCloning(true)}>
+            <CopyPlus size={14} strokeWidth={1.65} aria-hidden />
             {MICROCOPY.cloneCycle}
           </button>
         ) : null}

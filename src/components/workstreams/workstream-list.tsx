@@ -227,7 +227,7 @@ export function WorkstreamList({ workstreams, canEdit }: { workstreams: Workstre
                       {w.progress_percent}%
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-inset" aria-hidden>
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-inset" aria-hidden>
                     <span
                       className={`progress-fill block h-full rounded-full ${BAR_COLOR[w.health]}`}
                       style={{ width: `${Math.max(0, Math.min(100, w.progress_percent))}%` }}

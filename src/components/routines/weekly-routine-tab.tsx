@@ -106,11 +106,11 @@ export function WeeklyRoutineTab({
             </button>
           ) : null}
 
-          <ul className="divide-y divide-border-subtle overflow-hidden rounded-[8px] border border-border-default">
+          <ul className="divide-y divide-border-subtle overflow-hidden rounded-[14px] border border-border-default">
             {steps.map((s) => (
               <li key={s.step_id}>
                 <label
-                  className={`flex items-start gap-3 px-4 py-3 text-[13.5px] leading-[1.55] transition-colors ${
+                  className={`flex items-start gap-3 px-4 py-3.5 text-[13.5px] leading-[1.55] transition-colors ${
                     editable && run && !pending ? 'cursor-pointer hover:bg-row-hover' : 'cursor-default'
                   } ${s.checked ? 'bg-row-hover/50 text-ink-tertiary' : 'text-ink-primary'}`}
                 >
@@ -142,22 +142,22 @@ export function WeeklyRoutineTab({
                 <textarea className="input min-h-20" value={notes} onChange={(e) => setNotes(e.target.value)} />
               </label>
               <div className="flex flex-wrap items-center gap-2">
-                <button type="button" className="btn btn-primary btn-sm" disabled={pending} onClick={() => save({ status: 'completed' })}>
+                <button type="button" className="btn btn-primary btn-sm btn-pill" disabled={pending} onClick={() => save({ status: 'completed' })}>
                   เรียบร้อย
                 </button>
-                <button type="button" className="btn btn-warn btn-sm" disabled={pending} onClick={() => save({ status: 'completed_with_issues' })}>
+                <button type="button" className="btn btn-warn btn-sm btn-pill" disabled={pending} onClick={() => save({ status: 'completed_with_issues' })}>
                   เสร็จ (มีประเด็น)
                 </button>
-                <button type="button" className="btn btn-sm" disabled={pending} onClick={() => save({ status: 'skipped' })}>
+                <button type="button" className="btn btn-sm btn-pill" disabled={pending} onClick={() => save({ status: 'skipped' })}>
                   ข้ามรอบ
                 </button>
-                <button type="button" className="btn btn-ghost btn-sm" disabled={pending} onClick={() => save({ status: 'pending' })}>
+                <button type="button" className="btn btn-ghost btn-sm btn-pill" disabled={pending} onClick={() => save({ status: 'pending' })}>
                   บันทึกไว้ก่อน
                 </button>
                 {status === 'completed_with_issues' && run.notes ? (
                   <button
                     type="button"
-                    className="btn btn-sm ml-auto"
+                    className="btn btn-sm btn-pill ml-auto"
                     disabled={pending}
                     onClick={() =>
                       act(() =>
@@ -176,7 +176,7 @@ export function WeeklyRoutineTab({
               </div>
             </div>
           ) : run?.notes ? (
-            <p className="max-w-[68ch] rounded-[7px] border border-border-subtle bg-subtle/50 px-3.5 py-2.5 text-[13.5px] leading-[1.65] text-ink-secondary">
+            <p className="max-w-[68ch] rounded-[12px] border border-border-subtle bg-subtle/50 px-4 py-3 text-[13.5px] leading-[1.65] text-ink-secondary">
               {run.notes}
             </p>
           ) : null}

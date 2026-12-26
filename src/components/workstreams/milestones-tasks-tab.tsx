@@ -199,7 +199,7 @@ export function MilestonesTasksTab({
         </ul>
       </section>
 
-      <section className="overflow-hidden rounded-[10px] border border-dashed border-border-strong bg-surface/60">
+      <section className="overflow-hidden rounded-[18px] border border-dashed border-border-strong bg-surface/70">
         <header className="card-head border-border-default">
           <h2 className="section-title text-ink-secondary">Backlog</h2>
           <span className="caption tabular-nums">{backlog.length} งาน</span>
@@ -209,14 +209,14 @@ export function MilestonesTasksTab({
             row(
               t,
               editable ? (
-                <button type="button" className="btn btn-sm" disabled={pending} onClick={() => promote(t.id)}>
+                <button type="button" className="btn btn-sm btn-pill" disabled={pending} onClick={() => promote(t.id)}>
                   ดึงเข้าสัปดาห์นี้
-                  <ArrowRight size={13} strokeWidth={1.6} aria-hidden />
+                  <ArrowRight size={13} strokeWidth={1.65} aria-hidden />
                 </button>
               ) : null,
             ),
           )}
-          {backlog.length === 0 ? <li className="caption px-5 py-5 text-center">{MICROCOPY.emptyBacklog}</li> : null}
+          {backlog.length === 0 ? <li className="caption px-6 py-6 text-center">{MICROCOPY.emptyBacklog}</li> : null}
         </ul>
       </section>
 

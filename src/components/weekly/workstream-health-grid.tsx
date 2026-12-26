@@ -32,16 +32,16 @@ export function WorkstreamHealthGrid({
   viewMode: ViewMode;
 }) {
   return (
-    <ul className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+    <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {workstreams.map((w) => (
         <li
           key={w.id}
-          className="card print-card flex flex-col gap-3 p-4 transition-colors duration-[140ms] hover:border-border-strong"
+          className="card print-card flex flex-col gap-3.5 p-5 transition-colors duration-[160ms] hover:border-border-strong"
         >
           <div className="flex items-start justify-between gap-2">
             <Link
               href={`/workstreams/${w.slug}`}
-              className="min-w-0 text-[15px] font-semibold leading-[1.4] text-ink-primary underline-offset-[3px] hover:text-accent hover:underline"
+              className="min-w-0 text-[15.5px] font-semibold leading-[1.4] text-ink-primary underline-offset-[3px] hover:text-accent hover:underline"
             >
               {w.name}
             </Link>
@@ -51,14 +51,14 @@ export function WorkstreamHealthGrid({
             <StatusPill domain="health" value={w.health} />
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="flex items-baseline justify-between gap-2">
               <p className="caption min-w-0 truncate py-[1px]">{w.current_phase || '—'}</p>
               <span className="shrink-0 font-mono text-[15px] font-semibold leading-none tabular-nums text-ink-primary">
                 {w.progress_percent}%
               </span>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-inset" aria-hidden>
+            <div className="h-2 w-full overflow-hidden rounded-full bg-inset" aria-hidden>
               <span
                 className={`progress-fill block h-full rounded-full ${BAR_COLOR[w.health]}`}
                 style={{ width: `${Math.max(0, Math.min(100, w.progress_percent))}%` }}

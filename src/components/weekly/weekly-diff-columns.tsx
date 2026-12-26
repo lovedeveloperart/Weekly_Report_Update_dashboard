@@ -21,19 +21,19 @@ function Column({
 }) {
   return (
     <section className="card print-card overflow-hidden">
-      <header className="flex items-center justify-between gap-2 border-b border-border-subtle bg-subtle/60 px-4 py-3">
-        <h3 className="flex items-center gap-2 text-[14px] font-semibold leading-[1.4] text-ink-primary">
+      <header className="flex items-center justify-between gap-2 border-b border-border-subtle bg-subtle/60 px-5 py-3.5">
+        <h3 className="flex items-center gap-2 text-[14.5px] font-semibold leading-[1.4] text-ink-primary">
           <span aria-hidden className={`size-2 shrink-0 rounded-full ${dotColor}`} />
           <span>{title}</span>
         </h3>
-        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-border-default bg-surface px-1.5 font-mono text-[11px] font-semibold leading-none tabular-nums text-ink-secondary">
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-border-default bg-surface px-2 font-mono text-[11px] font-semibold leading-none tabular-nums text-ink-secondary">
           {count}
         </span>
       </header>
-      <ul className="divide-y divide-border-subtle text-[13px] leading-[1.55]">
-        {count === 0 ? <li className="caption px-4 py-5 text-center">ไม่มีรายการในกลุ่มนี้</li> : children}
+      <ul className="divide-y divide-border-subtle text-[13.5px] leading-[1.55]">
+        {count === 0 ? <li className="caption px-5 py-6 text-center">ไม่มีรายการในกลุ่มนี้</li> : children}
         {more > 0 ? (
-          <li className="caption bg-row-hover px-4 py-2.5 text-center">
+          <li className="caption bg-row-hover px-5 py-3 text-center">
             และอีก {more} รายการ (สลับเป็น Operational View เพื่อดูทั้งหมด)
           </li>
         ) : null}

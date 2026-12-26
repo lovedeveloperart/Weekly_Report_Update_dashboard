@@ -33,7 +33,7 @@ const ICONS: Record<string, LucideIcon> = {
   'action_item.done': Check,
 };
 
-const PILL = 'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[5px] border px-2 py-[3px] text-[12px] font-medium leading-[1.45]';
+const PILL = 'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-[3px] text-[12px] font-medium leading-[1.45]';
 
 export function StatusPill({ domain, value }: { domain: StatusDomain; value: string }) {
   const entry = (STATUS_LABELS[domain] as Record<string, { label: string; tone: Tone }>)[value];

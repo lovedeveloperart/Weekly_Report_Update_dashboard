@@ -27,11 +27,11 @@ const HEALTH_DOT = {
 
 function BrandMark() {
   return (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-accent text-white" aria-hidden>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <rect x="2" y="3" width="12" height="2" rx="1" fill="currentColor" />
-        <rect x="2" y="7" width="8.5" height="2" rx="1" fill="currentColor" opacity="0.82" />
-        <rect x="2" y="11" width="5.5" height="2" rx="1" fill="currentColor" opacity="0.62" />
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-accent text-white" aria-hidden>
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none">
+        <rect x="2" y="3" width="12" height="2.1" rx="1.05" fill="currentColor" />
+        <rect x="2" y="7" width="8.5" height="2.1" rx="1.05" fill="currentColor" opacity="0.82" />
+        <rect x="2" y="11" width="5.5" height="2.1" rx="1.05" fill="currentColor" opacity="0.62" />
       </svg>
     </span>
   );
@@ -82,15 +82,15 @@ export function AppShell({
         title={nav.label}
         aria-label={nav.label}
         aria-current={active ? 'page' : undefined}
-        className={`relative flex items-center gap-2.5 rounded-[7px] border px-2.5 py-2 text-[13px] leading-[1.45] transition-[background-color,border-color,color,transform] duration-[150ms] ease-[var(--ease-editorial)] active:scale-[0.975] motion-reduce:active:scale-100 lg:justify-center lg:px-0 xl:justify-start xl:px-2.5 ${
+        className={`relative flex items-center gap-3 rounded-[12px] border px-3 py-2.5 text-[13.5px] leading-[1.45] transition-[background-color,border-color,color,transform] duration-[150ms] ease-[var(--ease-editorial)] active:scale-[0.975] motion-reduce:active:scale-100 lg:justify-center lg:px-0 xl:justify-start xl:px-3 ${
           active
             ? 'border-border-default bg-surface font-semibold text-ink-primary shadow-[var(--shadow-control)]'
-            : 'border-transparent text-ink-secondary hover:bg-surface/65 hover:text-ink-primary'
+            : 'border-transparent text-ink-secondary hover:bg-surface/70 hover:text-ink-primary'
         }`}
       >
         <Icon
-          size={17}
-          strokeWidth={1.6}
+          size={18}
+          strokeWidth={1.65}
           aria-hidden
           className={`shrink-0 transition-colors duration-[150ms] ${active ? 'text-accent' : 'text-ink-tertiary'}`}
         />
@@ -102,7 +102,7 @@ export function AppShell({
             </span>
             <span
               aria-hidden
-              className="hidden size-2 rounded-full bg-crit-dot lg:absolute lg:right-2 lg:top-2 lg:block xl:hidden"
+              className="hidden size-2 rounded-full bg-crit-dot lg:absolute lg:right-2.5 lg:top-2.5 lg:block xl:hidden"
             />
           </>
         ) : null}
@@ -118,36 +118,36 @@ export function AppShell({
           <header className="no-print sticky top-0 z-30 flex h-[var(--topbar-height)] items-center gap-3 border-b border-border-default bg-surface px-4 lg:hidden">
             <button
               type="button"
-              className="btn btn-ghost btn-icon"
+              className="btn btn-subtle btn-icon"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="cadence-sidebar"
               aria-label={open ? 'ปิดเมนู' : 'เปิดเมนู'}
             >
-              {open ? <X size={18} strokeWidth={1.6} aria-hidden /> : <Menu size={18} strokeWidth={1.6} aria-hidden />}
+              {open ? <X size={18} strokeWidth={1.7} aria-hidden /> : <Menu size={18} strokeWidth={1.7} aria-hidden />}
             </button>
             <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <BrandMark />
-              <span className="truncate text-[15px] font-semibold leading-[1.4] text-ink-primary">
+              <span className="truncate text-[16px] font-semibold leading-[1.4] text-ink-primary">
                 {workspaceName}
               </span>
             </div>
             <button
               type="button"
-              className="btn btn-sm"
+              className="btn btn-sm btn-pill"
               onClick={() => setMeetingMode(true)}
               aria-label={MICROCOPY.meetingMode}
             >
-              <Presentation size={14} strokeWidth={1.6} aria-hidden />
+              <Presentation size={14} strokeWidth={1.65} aria-hidden />
               <span className="hidden sm:inline">{MICROCOPY.meetingMode}</span>
             </button>
           </header>
 
-          {/* Desktop Sidebar: 64px icon rail (1024–1279px) / 244px full rail (>= 1280px) */}
+          {/* Desktop Sidebar: 64px icon rail (1024–1279px) / 252px soft rounded rail (>= 1280px) */}
           <nav
             id="cadence-sidebar"
             aria-label="เมนูหลัก"
-            className={`no-print w-full shrink-0 flex-col border-b border-border-default bg-rail px-3 py-3 transition-[width] duration-[220ms] ease-[var(--ease-fluid)] motion-reduce:transition-none lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[var(--rail-collapsed)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-2 lg:py-4 xl:w-[var(--rail-width)] xl:px-3.5 ${
+            className={`no-print w-full shrink-0 flex-col border-b border-border-default bg-rail px-3.5 py-4 transition-[width] duration-[220ms] ease-[var(--ease-fluid)] motion-reduce:transition-none lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[var(--rail-collapsed)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-2 lg:py-5 xl:w-[var(--rail-width)] xl:px-4 ${
               open ? 'motion-panel flex' : 'hidden'
             }`}
           >
@@ -155,22 +155,22 @@ export function AppShell({
             <Link
               href="/weekly"
               title={workspaceName}
-              className="mb-5 flex items-center gap-2.5 rounded-[7px] px-1 py-0.5 transition-transform duration-[100ms] active:scale-[0.98] motion-reduce:active:scale-100 lg:justify-center xl:justify-start xl:px-1.5"
+              className="mb-6 flex items-center gap-3 rounded-[12px] px-1 py-0.5 transition-transform duration-[100ms] active:scale-[0.98] motion-reduce:active:scale-100 lg:justify-center xl:justify-start xl:px-1.5"
             >
               <BrandMark />
-              <span className="min-w-0 flex-1 truncate text-[16px] font-semibold leading-[1.35] text-ink-primary lg:hidden xl:block">
+              <span className="min-w-0 flex-1 truncate text-[17px] font-semibold leading-[1.35] text-ink-primary lg:hidden xl:block">
                 {workspaceName}
               </span>
             </Link>
 
             {/* Primary Navigation */}
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               {renderNavItem(NAV_LABELS.weekly, CalendarRange)}
               {renderNavItem(NAV_LABELS.workstreams, Layers)}
 
-              {/* Workstreams quick jump (hidden in 64px icon rail to preserve clean geometry) */}
+              {/* Workstreams quick jump (hidden in 64px icon rail) */}
               {workstreams.length ? (
-                <ul className="my-1.5 ml-3 space-y-0.5 border-l border-border-strong/60 pl-2.5 lg:hidden xl:block">
+                <ul className="my-2 ml-3.5 space-y-1 border-l border-border-strong/60 pl-3 lg:hidden xl:block">
                   {workstreams.map((w) => {
                     const wsActive = pathname === `/workstreams/${w.slug}`;
                     return (
@@ -178,14 +178,14 @@ export function AppShell({
                         <Link
                           href={`/workstreams/${w.slug}`}
                           aria-current={wsActive ? 'page' : undefined}
-                          className={`flex items-center gap-2 rounded-[6px] px-2 py-1.5 text-[12.5px] leading-[1.45] transition-[background-color,color,transform] duration-[140ms] ease-[var(--ease-editorial)] active:scale-[0.98] motion-reduce:active:scale-100 ${
+                          className={`flex items-center gap-2.5 rounded-[10px] px-2.5 py-1.5 text-[12.5px] leading-[1.45] transition-[background-color,color,transform] duration-[140ms] ease-[var(--ease-editorial)] active:scale-[0.98] motion-reduce:active:scale-100 ${
                             wsActive
-                              ? 'bg-surface/90 font-semibold text-accent'
-                              : 'text-ink-secondary hover:bg-surface/55 hover:text-ink-primary'
+                              ? 'bg-surface font-semibold text-accent shadow-[var(--shadow-control)]'
+                              : 'text-ink-secondary hover:bg-surface/65 hover:text-ink-primary'
                           }`}
                         >
                           <span
-                            className={`size-1.5 shrink-0 rounded-full ${HEALTH_DOT[w.health]}`}
+                            className={`size-2 shrink-0 rounded-full ${HEALTH_DOT[w.health]}`}
                             title={w.health}
                             aria-hidden
                           />
@@ -202,15 +202,15 @@ export function AppShell({
             </div>
 
             {/* Utility Footer */}
-            <div className="mt-auto space-y-1.5 border-t border-border-default pt-3">
+            <div className="mt-auto space-y-2 border-t border-border-default pt-4">
               <button
                 type="button"
-                className="flex w-full cursor-pointer items-center gap-2.5 rounded-[7px] border border-border-default bg-surface px-2.5 py-2 text-[13px] font-medium leading-[1.45] text-ink-primary transition-[background-color,border-color,transform] duration-[140ms] ease-[var(--ease-editorial)] hover:border-border-strong hover:bg-row-hover active:scale-[0.975] motion-reduce:active:scale-100 lg:justify-center lg:px-0 xl:justify-start xl:px-2.5"
+                className="flex w-full cursor-pointer items-center gap-3 rounded-[12px] border border-border-default bg-surface px-3 py-2.5 text-[13px] font-medium leading-[1.45] text-ink-primary transition-[background-color,border-color,transform] duration-[140ms] ease-[var(--ease-editorial)] hover:border-border-strong hover:bg-row-hover active:scale-[0.975] motion-reduce:active:scale-100 lg:justify-center lg:px-0 xl:justify-start xl:px-3"
                 onClick={() => setMeetingMode(true)}
                 title={`${MICROCOPY.meetingMode} (M)`}
                 aria-label={MICROCOPY.meetingMode}
               >
-                <Presentation size={16} strokeWidth={1.6} aria-hidden className="shrink-0 text-accent" />
+                <Presentation size={17} strokeWidth={1.65} aria-hidden className="shrink-0 text-accent" />
                 <span className="min-w-0 flex-1 text-left lg:hidden xl:inline">{MICROCOPY.meetingMode}</span>
                 <kbd className="kbd lg:hidden xl:inline-flex">M</kbd>
               </button>
@@ -221,15 +221,15 @@ export function AppShell({
                 href="/account"
                 title={`${profile.full_name} · ${roleLabel}`}
                 aria-label={`${profile.full_name} · ${roleLabel}`}
-                className={`mt-1 flex items-center gap-2.5 rounded-[7px] border px-2 py-2 transition-[background-color,border-color,transform] duration-[140ms] ease-[var(--ease-editorial)] active:scale-[0.98] motion-reduce:active:scale-100 lg:justify-center lg:px-0 xl:justify-start xl:px-2 ${
+                className={`mt-1 flex items-center gap-3 rounded-[12px] border px-2.5 py-2 transition-[background-color,border-color,transform] duration-[140ms] ease-[var(--ease-editorial)] active:scale-[0.98] motion-reduce:active:scale-100 lg:justify-center lg:px-0 xl:justify-start xl:px-2.5 ${
                   pathname === '/account'
                     ? 'border-border-default bg-surface shadow-[var(--shadow-control)]'
-                    : 'border-transparent hover:bg-surface/65'
+                    : 'border-transparent hover:bg-surface/70'
                 }`}
               >
                 <span
                   aria-hidden
-                  className="flex size-7 shrink-0 items-center justify-center rounded-full border border-accent-border bg-accent-tint font-mono text-[11px] font-semibold text-accent"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full border border-accent-border bg-accent-tint font-mono text-[11px] font-semibold text-accent"
                 >
                   {userInitials}
                 </span>
@@ -246,7 +246,7 @@ export function AppShell({
       )}
 
       <main
-        className={`mx-auto w-full min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8 ${
+        className={`mx-auto w-full min-w-0 flex-1 px-4 py-6 sm:px-7 lg:px-9 lg:py-8 ${
           meetingMode ? 'max-w-[var(--content-max-meeting)] pb-28' : 'max-w-[var(--content-max)]'
         }`}
       >

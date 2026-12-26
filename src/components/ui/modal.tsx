@@ -45,20 +45,20 @@ export function Modal({
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={`motion-modal flex max-h-[calc(100vh-3rem)] w-full flex-col overflow-hidden rounded-[12px] border border-border-default bg-surface shadow-[var(--shadow-modal)] outline-none ${wide ? 'max-w-[960px]' : 'max-w-[540px]'}`}
+        className={`motion-modal flex max-h-[calc(100vh-3rem)] w-full flex-col overflow-hidden rounded-[22px] border border-border-default bg-surface shadow-[var(--shadow-modal)] outline-none ${wide ? 'max-w-[960px]' : 'max-w-[540px]'}`}
       >
-        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border-subtle px-5 py-3.5">
+        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border-subtle px-6 py-4">
           <h2 className="section-title min-w-0 truncate py-[1px]">{title}</h2>
           <button
             type="button"
-            className="btn btn-ghost btn-icon"
+            className="btn btn-subtle btn-icon"
             onClick={onClose}
             aria-label="ปิดหน้าต่าง"
           >
-            <X size={16} strokeWidth={1.75} aria-hidden />
+            <X size={15} strokeWidth={1.8} aria-hidden />
           </button>
         </header>
-        <div className="overflow-y-auto px-5 py-4">{children}</div>
+        <div className="overflow-y-auto px-6 py-5">{children}</div>
       </div>
     </div>
   );

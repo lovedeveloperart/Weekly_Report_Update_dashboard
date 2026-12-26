@@ -24,8 +24,8 @@ export function PrepareDraftButton({ weeks }: { weeks: string[] }) {
 
   return (
     <>
-      <button type="button" className="btn btn-primary btn-sm" onClick={() => setOpen(true)}>
-        <FileEdit size={14} strokeWidth={1.6} aria-hidden />
+      <button type="button" className="btn btn-primary btn-sm btn-pill" onClick={() => setOpen(true)}>
+        <FileEdit size={14} strokeWidth={1.65} aria-hidden />
         {MICROCOPY.prepareDraft}
       </button>
       {open ? (
@@ -35,7 +35,7 @@ export function PrepareDraftButton({ weeks }: { weeks: string[] }) {
             {weeks.map((w) => (
               <label
                 key={w}
-                className={`flex cursor-pointer items-center gap-2.5 rounded-[7px] border px-3 py-2 font-mono text-[13px] transition-colors ${
+                className={`flex cursor-pointer items-center gap-2.5 rounded-[12px] border px-3.5 py-2.5 font-mono text-[13px] transition-colors ${
                   week === w ? 'border-accent bg-accent-tint font-medium text-accent' : 'border-border-default hover:bg-row-hover'
                 }`}
               >
@@ -116,10 +116,10 @@ export function SnapshotControls({
   };
 
   return (
-    <div className={draft ? 'rounded-[10px] border border-warn-border bg-warn-bg p-4' : 'flex flex-wrap items-center justify-between gap-2'}>
+    <div className={draft ? 'rounded-[18px] border border-warn-border bg-warn-bg p-5' : 'flex flex-wrap items-center justify-between gap-2'}>
       {draft ? (
-        <p className="mb-3 flex items-start gap-2 text-[13px] font-medium leading-[1.55] text-warn-ink">
-          <FileEdit size={16} strokeWidth={1.6} aria-hidden className="mt-0.5 shrink-0" />
+        <p className="mb-3 flex items-start gap-2 text-[13.5px] font-medium leading-[1.55] text-warn-ink">
+          <FileEdit size={16} strokeWidth={1.65} aria-hidden className="mt-0.5 shrink-0" />
           <span>
             Draft · <span className="font-mono">{snapshot.week_key}</span> — เฉพาะทีมที่มองเห็น (Leadership ยังไม่เห็นจนกว่าจะเผยแพร่)
           </span>
@@ -131,29 +131,29 @@ export function SnapshotControls({
       <div className="flex flex-wrap items-center gap-2">
         {draft ? (
           <>
-            <button type="button" className="btn btn-sm" onClick={() => open('edit')}>
+            <button type="button" className="btn btn-sm btn-pill" onClick={() => open('edit')}>
               แก้ Headline และโน้ต
             </button>
-            <button type="button" className="btn btn-sm" onClick={() => setMeetingMode(true)}>
-              <Presentation size={14} strokeWidth={1.6} aria-hidden />
+            <button type="button" className="btn btn-sm btn-pill" onClick={() => setMeetingMode(true)}>
+              <Presentation size={14} strokeWidth={1.65} aria-hidden />
               Preview Meeting Mode
             </button>
             <button
               type="button"
-              className="btn btn-sm"
+              className="btn btn-sm btn-pill"
               disabled={pending}
               onClick={() => run(() => prepareWeeklyDraftAction(snapshot.week_key))}
             >
-              <RefreshCw size={13} strokeWidth={1.6} aria-hidden />
+              <RefreshCw size={13} strokeWidth={1.65} aria-hidden />
               {MICROCOPY.refreshDraft}
             </button>
-            <button type="button" className="btn btn-primary btn-sm ml-auto" onClick={() => open('publish')}>
-              <Send size={13} strokeWidth={1.6} aria-hidden />
+            <button type="button" className="btn btn-primary btn-sm btn-pill ml-auto" onClick={() => open('publish')}>
+              <Send size={13} strokeWidth={1.65} aria-hidden />
               {MICROCOPY.publish}
             </button>
           </>
         ) : (
-          <button type="button" className="btn btn-sm" onClick={() => open('edit')}>
+          <button type="button" className="btn btn-sm btn-pill" onClick={() => open('edit')}>
             {MICROCOPY.editPublished}
           </button>
         )}
@@ -164,11 +164,11 @@ export function SnapshotControls({
       {modal === 'publish' ? (
         <Modal title={MICROCOPY.publish} onClose={() => setModal(null)}>
           {headlineOk ? (
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               <p className="text-[14px] leading-[1.65] text-ink-primary">
                 ยืนยันเผยแพร่สรุป <span className="font-mono font-semibold">{snapshot.week_key}</span>?
               </p>
-              <dl className="grid grid-cols-3 gap-2 rounded-[8px] border border-border-default bg-subtle/60 p-3 text-center">
+              <dl className="grid grid-cols-3 gap-2 rounded-[14px] border border-border-default bg-subtle/60 p-3.5 text-center">
                 <div>
                   <dt className="caption">ปิดงาน</dt>
                   <dd className="font-mono text-[18px] font-semibold tabular-nums text-ok-ink">{counts.done}</dd>

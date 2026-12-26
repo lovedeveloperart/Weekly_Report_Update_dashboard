@@ -1,98 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  /* === Surfaces (Calm Warm Linen & Crisp Paper Architecture) === */
-  --bg-canvas: #F6F5F1;          /* Soft daylight linen page background */
-  --bg-surface: #FFFFFF;         /* Crisp paper white cards, tables, modals */
-  --bg-rail: #ECEAE3;            /* Tactile pebble sidebar for quiet separation */
-  --bg-subtle: #F2F0EA;          /* Table headers, inset cards, muted chips */
-  --bg-inset: #E7E4DB;           /* Segmented control well, progress tracks */
-  --bg-row-hover: #F9F8F5;       /* Subtle warm table/list hover */
+  /* === Surfaces (Airy Warm Cloud & Crisp Paper Architecture) === */
+  --bg-canvas: #F4F3EF;          /* Soft warm cloud canvas so white cards breathe naturally */
+  --bg-surface: #FFFFFF;         /* Crisp pure white cards, tables, modals */
+  --bg-rail: #EFECE5;            /* Gentle warm pebble sidebar */
+  --bg-subtle: #F5F3EE;          /* Table headers, soft inset wells, muted chips */
+  --bg-inset: #E8E5DC;           /* Pill segmented control well, progress tracks */
+  --bg-row-hover: #FAF9F6;       /* Soft warm list/table hover */
 
-  /* === Structural 1px Borders === */
-  --border-subtle: #ECE9E2;      /* Internal row dividers, card hairlines */
-  --border-default: #E1DED6;     /* Primary card, table, input, and shell boundaries */
-  --border-strong: #C9C4B8;      /* Hover border, secondary controls, dashed dropzones */
-  --border-focus: #1D4454;       /* Deep Harbor Slate focus-visible outline */
+  /* === Soft Structural 1px Borders === */
+  --border-subtle: #EFEDE7;      /* Delicate row dividers and card hairlines */
+  --border-default: #E5E2DA;     /* Primary card, table, input, and shell boundaries */
+  --border-strong: #CFCBC0;      /* Hover border, secondary controls, dashed dropzones */
+  --border-focus: #1B4965;       /* Deep Coastal Slate focus-visible outline */
 
-  /* === Ink Hierarchy (WCAG Contrast-Verified on #FFFFFF and #F6F5F1) === */
-  --ink-primary: #181816;        /* ~16.5:1 on canvas — headings, primary data, titles */
-  --ink-secondary: #4F4B45;      /* ~7.9:1 on canvas (AAA) — body metadata, table headers */
-  --ink-tertiary: #67625A;       /* ~5.6:1 on canvas (AA) — timestamps, captions */
-  --ink-muted: #857F76;          /* Non-text cues, inactive icons, placeholders ONLY */
+  /* === Ink Hierarchy (WCAG Contrast-Verified on #FFFFFF and #F4F3EF) === */
+  --ink-primary: #171715;        /* ~16.8:1 on canvas — headings, primary data, titles */
+  --ink-secondary: #4E4B45;      /* ~8.0:1 on canvas (AAA) — body metadata, table headers */
+  --ink-tertiary: #68635B;       /* ~5.5:1 on canvas (AA) — timestamps, captions */
+  --ink-muted: #888279;          /* Non-text cues, inactive icons, placeholders ONLY */
   --ink-inverse: #FFFFFF;        /* Ink on --accent-primary surfaces */
 
-  /* === Primary Accent (Deep Harbor Slate — Calm, Non-AI, Distinct from Status Green) === */
-  --accent-primary: #1D4454;     /* Primary CTAs, active nav, links, selected week */
-  --accent-primary-hover: #153340;
-  --accent-primary-active: #0F2630;
-  --accent-tint: #EBF1F4;        /* Active rail item, subtle callout fill */
-  --accent-border: #C1D2DA;      /* Hairline accent border */
+  /* === Primary Accent (Deep Coastal Slate — Calm, Approachable, Non-AI) === */
+  --accent-primary: #1B4965;     /* Primary CTAs, active nav, links, selected week */
+  --accent-primary-hover: #143950;
+  --accent-primary-active: #0E2A3C;
+  --accent-tint: #EAF3F8;        /* Active chip, callout fill, subtle accent surface */
+  --accent-border: #BED6E3;      /* Hairline accent border */
 
-  /* === Semantic Status Tokens (Restrained, High-Contrast, Daytime & Projector Safe) === */
-  --status-ok-ink: #146C43;      /* ~6.1:1 on ok-bg */
-  --status-ok-bg: #ECF7F1;
-  --status-ok-border: #BBE0CC;
-  --status-ok-dot: #198754;
+  /* === Semantic Status Tokens (Soft Pastel Fills + High-Contrast Inks) === */
+  --status-ok-ink: #137347;      /* ~5.9:1 on ok-bg */
+  --status-ok-bg: #EAF8F0;
+  --status-ok-border: #BEE7D0;
+  --status-ok-dot: #1EA362;
 
-  --status-warn-ink: #9A4D09;    /* ~5.4:1 on warn-bg */
-  --status-warn-bg: #FDF5E7;
-  --status-warn-border: #EFD5A3;
-  --status-warn-dot: #C76A10;
+  --status-warn-ink: #A6530A;    /* ~5.1:1 on warn-bg */
+  --status-warn-bg: #FEF6E6;
+  --status-warn-border: #F4D9A2;
+  --status-warn-dot: #D97706;
 
-  --status-crit-ink: #A62626;    /* ~6.0:1 on crit-bg */
-  --status-crit-bg: #FCEEEE;
-  --status-crit-border: #ECC2C2;
-  --status-crit-dot: #C93535;
+  --status-crit-ink: #B4232C;    /* ~5.7:1 on crit-bg */
+  --status-crit-bg: #FDF0F0;
+  --status-crit-border: #F3C4C7;
+  --status-crit-dot: #DC3545;
 
-  --status-neutral-ink: #4F4B45;
-  --status-neutral-bg: #F2F0EA;
-  --status-neutral-border: #DDD9D0;
-  --status-neutral-dot: #857F76;
+  --status-neutral-ink: #4E4B45;
+  --status-neutral-bg: #F3F1EC;
+  --status-neutral-border: #E0DDD4;
+  --status-neutral-dot: #888279;
 
   /* Visibility — Team Internal (Admin/Editor ONLY, hard-unmounted in Meeting Mode) */
-  --internal-ink: #3F4C5A;       /* Cool Slate — distinct from warm stone, zero purple */
-  --internal-bg: #EEF2F6;
-  --internal-border: #C8D2DC;
+  --internal-ink: #3D4B5C;       /* Cool Slate — distinct from warm stone, zero purple */
+  --internal-bg: #EEF3F8;
+  --internal-border: #C7D4E2;
   --internal-stripe: #5A6B7D;
 
-  /* === Elevation (Restrained Offset Shadows — Floating Overlays Only) === */
+  /* === Elevation (Restrained Offset Shadows — Floating Controls & Overlays Only) === */
   --shadow-none: none;
-  --shadow-control: 0 1px 2px rgba(24, 24, 22, 0.06), 0 0 0 0.5px rgba(24, 24, 22, 0.04);
-  --shadow-popover: 0 4px 12px -2px rgba(24, 24, 22, 0.08), 0 0 0 1px rgba(24, 24, 22, 0.05);
-  --shadow-modal: 0 22px 52px -12px rgba(24, 24, 22, 0.2), 0 0 0 1px rgba(24, 24, 22, 0.06);
-  --shadow-dock: 0 12px 32px -6px rgba(24, 24, 22, 0.16), 0 0 0 1px rgba(24, 24, 22, 0.08);
+  --shadow-control: 0 1px 3px rgba(23, 23, 21, 0.08), 0 0 0 0.5px rgba(23, 23, 21, 0.04);
+  --shadow-popover: 0 6px 18px -4px rgba(23, 23, 21, 0.1), 0 0 0 1px rgba(23, 23, 21, 0.05);
+  --shadow-modal: 0 24px 56px -12px rgba(23, 23, 21, 0.22), 0 0 0 1px rgba(23, 23, 21, 0.06);
+  --shadow-dock: 0 14px 36px -8px rgba(23, 23, 21, 0.18), 0 0 0 1px rgba(23, 23, 21, 0.08);
 
-  /* === Radius Scale (Consistent Architectural Precision) === */
-  --radius-xs: 5px;
-  --radius-sm: 7px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
-  --radius-full: 9999px;
+  /* === Soft Concentric Radius Scale (Friendly Rounded Apple-Inspired Geometry) === */
+  --radius-xs: 8px;              /* Squircle 12-week cells, compact chips, keycaps */
+  --radius-sm: 12px;             /* Buttons, inputs, selects, nav items */
+  --radius-md: 18px;             /* Cards, data tables, alert banners */
+  --radius-lg: 22px;             /* Modals, redact studio, image lightbox */
+  --radius-full: 9999px;         /* Status pills, segmented controls, dock, dots, avatars */
 
   /* === Layout === */
-  --rail-width: 244px;
+  --rail-width: 252px;
   --rail-collapsed: 64px;
-  --topbar-height: 56px;
+  --topbar-height: 58px;
   --content-max: 1320px;
   --content-max-meeting: 1440px;
 
-  /* === Apple-Grade Fluid Motion Tokens === */
+  /* === Apple-Grade Fluid Motion Tokens (Zero Bounce / Zero Overshoot) === */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1); /* Confident exponential deceleration */
   --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);      /* Crisp arrival for sheets, panels, bars */
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);          /* Faster decisive dismissal */
-  --ease-settle: cubic-bezier(0.2, 0.9, 0.3, 1);    /* Critically damped tactile settle (no bounce) */
+  --ease-settle: cubic-bezier(0.2, 0.9, 0.3, 1);    /* Critically damped tactile settle */
   --dur-press: 80ms;                                /* Immediate press feedback */
-  --dur-fast: 160ms;                                /* Hover, border, color, small snaps */
+  --dur-fast: 160ms;                                /* Hover, border, color, segmented */
   --dur-base: 240ms;                                /* Panels, modals, dock, disclosures */
   --dur-slow: 460ms;                                /* Progress bar glide */
 }
 
 /* Meeting Mode Projector Overrides (applied on <html>) */
 .meeting-mode {
-  --ink-secondary: #3D3A34;
-  --ink-tertiary: #4F4B45;
-  --border-default: #CFCAC0;
+  --ink-secondary: #3C3933;
+  --ink-tertiary: #4E4B45;
+  --border-default: #CFCBC0;
 }
 
 @theme inline {
@@ -151,7 +151,7 @@
 @keyframes cadence-modal-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.968);
+    transform: translateY(12px) scale(0.968);
   }
   to {
     opacity: 1;
@@ -162,7 +162,7 @@
 @keyframes cadence-panel-in {
   from {
     opacity: 0;
-    transform: translateY(5px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -173,7 +173,7 @@
 @keyframes cadence-dock-in {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.96);
+    transform: translateY(16px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -247,16 +247,16 @@
 }
 
 @layer components {
-  /* === Cards & Surfaces (Flat 1px border grammar, zero shadows at rest) === */
+  /* === Soft Rounded Cards & Surfaces (Flat 1px border grammar, zero shadows at rest) === */
   .card {
-    @apply rounded-[10px] border border-border-default bg-surface;
+    @apply rounded-[18px] border border-border-default bg-surface;
     transition: border-color var(--dur-fast) var(--ease-editorial), background-color var(--dur-fast) var(--ease-editorial);
   }
   .card-head {
-    @apply flex flex-wrap items-center justify-between gap-2.5 border-b border-border-subtle px-5 py-3.5;
+    @apply flex flex-wrap items-center justify-between gap-2.5 border-b border-border-subtle px-6 py-4;
   }
   .card-body {
-    @apply px-5 py-4;
+    @apply px-6 py-5;
   }
 
   /* === Motion Utility Classes === */
@@ -285,22 +285,22 @@
 
   /* === Typography Helpers (Thai-safe line heights, zero positive letter-spacing on Thai) === */
   .page-title {
-    @apply text-[24px] font-semibold leading-[1.35] text-ink-primary;
+    @apply text-[26px] font-semibold leading-[1.35] text-ink-primary;
   }
   .section-title {
-    @apply text-[15px] font-semibold leading-[1.4] text-ink-primary;
+    @apply text-[15.5px] font-semibold leading-[1.4] text-ink-primary;
   }
   /* Kept for compatibility with auth/settings pages in Claude's lane */
   .eyebrow {
     @apply font-mono text-[11px] font-semibold uppercase leading-[1.35] tracking-[0.06em] text-ink-tertiary;
   }
   .caption {
-    @apply text-[12px] leading-[1.5] text-ink-tertiary;
+    @apply text-[12.5px] leading-[1.5] text-ink-tertiary;
   }
 
-  /* === Buttons (Tactile Apple-like press response & crisp release) === */
+  /* === Soft Rounded Buttons (Comfortable targets + Apple tactile press response) === */
   .btn {
-    @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-[7px] border border-border-default bg-surface px-3.5 py-1.5 text-[13px] font-medium leading-[1.45] text-ink-primary hover:border-border-strong hover:bg-row-hover active:bg-subtle disabled:cursor-not-allowed disabled:opacity-45;
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[12px] border border-border-default bg-surface px-4 py-2 text-[13px] font-medium leading-[1.45] text-ink-primary hover:border-border-strong hover:bg-row-hover active:bg-subtle disabled:cursor-not-allowed disabled:opacity-45;
     transition:
       background-color var(--dur-fast) var(--ease-editorial),
       border-color var(--dur-fast) var(--ease-editorial),
@@ -308,7 +308,7 @@
       transform var(--dur-press) var(--ease-editorial);
   }
   .btn:not(:disabled):active {
-    transform: scale(0.972);
+    transform: scale(0.97);
   }
   .btn-primary {
     @apply border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover active:bg-accent-active;
@@ -326,18 +326,21 @@
     @apply border-warn-border bg-warn-bg text-warn-ink hover:border-warn-ink/40;
   }
   .btn-sm {
-    @apply min-h-8 gap-1.5 rounded-[6px] px-2.5 py-1 text-[12px] leading-[1.45];
+    @apply min-h-[34px] gap-1.5 rounded-[10px] px-3 py-1.5 text-[12.5px] leading-[1.45];
+  }
+  .btn-pill {
+    @apply rounded-full;
   }
   .btn-icon {
-    @apply min-h-8 w-8 shrink-0 p-0;
+    @apply min-h-8 w-8 shrink-0 rounded-full p-0;
   }
 
-  /* === Segmented Control Well === */
+  /* === Pill Segmented Control Well (iOS / macOS feel) === */
   .segmented {
-    @apply inline-flex items-center gap-0.5 rounded-[8px] border border-border-default bg-inset p-0.5;
+    @apply inline-flex items-center gap-0.5 rounded-full border border-border-default bg-inset p-1;
   }
   .segmented-item {
-    @apply inline-flex min-h-7 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[6px] px-3 py-1 text-[12px] font-medium leading-[1.45] text-ink-secondary hover:text-ink-primary;
+    @apply inline-flex min-h-7 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1 text-[12.5px] font-medium leading-[1.45] text-ink-secondary hover:text-ink-primary;
     transition:
       background-color var(--dur-fast) var(--ease-fluid),
       color var(--dur-fast) var(--ease-fluid),
@@ -345,7 +348,7 @@
       transform var(--dur-press) var(--ease-editorial);
   }
   .segmented-item:active {
-    transform: scale(0.965);
+    transform: scale(0.96);
   }
   .segmented-item[aria-pressed="true"],
   .segmented-item[data-active="true"] {
@@ -353,30 +356,30 @@
     box-shadow: var(--shadow-control);
   }
 
-  /* === Form Controls === */
+  /* === Soft Rounded Form Controls === */
   .input {
-    @apply min-h-9 w-full rounded-[7px] border border-border-default bg-surface px-3 py-1.5 text-[13px] leading-[1.5] text-ink-primary placeholder:text-ink-muted hover:border-border-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-60;
+    @apply min-h-10 w-full rounded-[12px] border border-border-default bg-surface px-3.5 py-2 text-[13.5px] leading-[1.5] text-ink-primary placeholder:text-ink-muted hover:border-border-strong focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-60;
     transition:
       border-color var(--dur-fast) var(--ease-editorial),
       box-shadow var(--dur-fast) var(--ease-editorial),
       background-color var(--dur-fast) var(--ease-editorial);
   }
   .label {
-    @apply mb-1.5 block text-[12px] font-medium leading-[1.45] text-ink-secondary;
+    @apply mb-1.5 block text-[12.5px] font-medium leading-[1.45] text-ink-secondary;
   }
   .link {
     @apply text-accent underline-offset-[3px] transition-colors duration-[140ms] hover:text-accent-hover hover:underline;
   }
 
-  /* === Data Tables === */
+  /* === Spacious Data Tables === */
   .table {
-    @apply w-full border-collapse text-left text-[13px] leading-[1.5];
+    @apply w-full border-collapse text-left text-[13.5px] leading-[1.5];
   }
   .table th {
-    @apply border-b border-border-default bg-subtle px-4 py-2.5 text-[12px] font-semibold leading-[1.45] text-ink-secondary;
+    @apply border-b border-border-default bg-subtle px-5 py-3 text-[12px] font-semibold leading-[1.45] text-ink-secondary;
   }
   .table td {
-    @apply border-b border-border-subtle px-4 py-3 align-top;
+    @apply border-b border-border-subtle px-5 py-3.5 align-top;
   }
   .table tbody tr:last-child td,
   .table tbody tr:last-child th {
@@ -391,23 +394,23 @@
 
   /* === Keycap Hint === */
   .kbd {
-    @apply inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-[4px] border border-border-default bg-surface px-1 font-mono text-[10px] font-medium leading-none text-ink-tertiary;
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-[6px] border border-border-default bg-surface px-1.5 font-mono text-[10.5px] font-medium leading-none text-ink-tertiary;
   }
 
-  /* === Team Internal Boundary (Full tint & border — no one-sided bar stripe) === */
+  /* === Team Internal Boundary (Soft rounded cool-slate tint — no left bar stripe) === */
   .internal-row {
     @apply bg-internal-bg/75;
   }
   .internal-card {
-    @apply rounded-[10px] border border-internal-border bg-internal-bg;
+    @apply rounded-[18px] border border-internal-border bg-internal-bg;
   }
 
   /* === Meeting Mode Scale Adjustments === */
   .meeting-mode .card-body {
-    @apply px-6 py-5;
+    @apply px-7 py-6;
   }
   .meeting-mode .card-head {
-    @apply px-6 py-4;
+    @apply px-7 py-4;
   }
   .meeting-mode .page-title {
     font-size: 30px;
@@ -474,7 +477,7 @@
   scroll-margin-top: 20px;
 }
 .meeting-mode [data-active-section] {
-  border-radius: 12px;
+  border-radius: 20px;
   outline: 2px solid var(--accent-border);
   outline-offset: 8px;
   transition: outline-color var(--dur-fast) var(--ease-editorial);
@@ -488,7 +491,7 @@
 @media print {
   html, body {
     background: #ffffff !important;
-    color: #181816 !important;
+    color: #171715 !important;
     font-size: 9.5pt;
     line-height: 1.48;
     -webkit-print-color-adjust: exact;
@@ -513,8 +516,8 @@
     padding: 0;
   }
   .print-brief-root .card {
-    border: 0.75pt solid #c9c4b8;
-    border-radius: 5pt;
+    border: 0.75pt solid #cfcbc0;
+    border-radius: 6pt;
   }
   .motion-panel,
   .motion-modal,

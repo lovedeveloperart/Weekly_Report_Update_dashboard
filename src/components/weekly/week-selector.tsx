@@ -26,7 +26,7 @@ export function WeekSelector({ weeks, activeWeekKey }: { weeks: WeekOption[]; ac
     <nav aria-label="เลือกสัปดาห์" className="no-print flex flex-wrap items-center gap-2">
       {older.length ? (
         <select
-          className="input !min-h-8 !w-auto !py-1 text-[12px]"
+          className="input !min-h-9 !w-auto !rounded-full !px-3.5 !py-1 text-[12.5px]"
           aria-label="ประวัติย้อนหลัง"
           value=""
           onChange={(e) => e.target.value && router.push(`/weekly/${e.target.value}`)}
@@ -54,7 +54,7 @@ export function WeekSelector({ weeks, activeWeekKey }: { weeks: WeekOption[]; ac
               {dot(w.status)}
               <span>{w.week_key.slice(5)}</span>
               {w.status === 'draft' ? (
-                <span className="rounded-[4px] bg-warn-bg px-1 py-[1px] font-sans text-[10px] font-semibold leading-none text-warn-ink">
+                <span className="rounded-full bg-warn-bg px-1.5 py-[1px] font-sans text-[10px] font-semibold leading-none text-warn-ink">
                   Draft
                 </span>
               ) : null}

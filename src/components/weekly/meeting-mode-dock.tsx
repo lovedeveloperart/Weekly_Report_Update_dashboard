@@ -64,7 +64,7 @@ export function MeetingModeDock() {
   const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
-    <div className="motion-dock no-print fixed bottom-5 right-5 z-40 flex items-center gap-1.5 rounded-[10px] border border-border-default bg-surface p-1.5 shadow-[var(--shadow-dock)]">
+    <div className="motion-dock no-print fixed bottom-5 right-5 z-40 flex items-center gap-1.5 rounded-full border border-border-default bg-surface px-2.5 py-2 shadow-[var(--shadow-dock)]">
       {count > 0 ? (
         <div className="flex items-center gap-1 pr-1">
           <button
@@ -95,7 +95,7 @@ export function MeetingModeDock() {
       <span aria-hidden className="h-5 w-px bg-border-subtle" />
       <button
         type="button"
-        className={`btn btn-sm ${maskAliases ? 'btn-primary' : ''}`}
+        className={`btn btn-sm btn-pill ${maskAliases ? 'btn-primary' : ''}`}
         onClick={toggleMaskAliases}
         aria-pressed={maskAliases}
         title="คีย์ลัด A"
@@ -103,7 +103,7 @@ export function MeetingModeDock() {
         {maskAliases ? <EyeOff size={14} strokeWidth={1.6} aria-hidden /> : <Eye size={14} strokeWidth={1.6} aria-hidden />}
         <span>Mask: {maskAliases ? 'ON' : 'OFF'}</span>
       </button>
-      <button type="button" className="btn btn-sm btn-subtle" onClick={() => setMeetingMode(false)} title="คีย์ลัด Esc">
+      <button type="button" className="btn btn-sm btn-pill btn-subtle" onClick={() => setMeetingMode(false)} title="คีย์ลัด Esc">
         <X size={14} strokeWidth={1.7} aria-hidden />
         <span>{MICROCOPY.exitMeetingMode}</span>
       </button>

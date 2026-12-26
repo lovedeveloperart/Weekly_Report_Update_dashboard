@@ -25,7 +25,7 @@ export function RoutineConsistencyStrip({
         const state = cell.status ?? 'none';
         const label = `${cell.week_key} · ${cell.status ? STATUS_LABELS.routine[cell.status].label : 'ไม่มีรอบบันทึก'}`;
         const isActive = cell.week_key === activeWeekKey;
-        const className = `flex size-6 items-center justify-center rounded-[5px] border transition-[transform,border-color,background-color] duration-[140ms] ease-[var(--ease-editorial)] ${STYLE[state]} ${
+        const className = `flex size-7 items-center justify-center rounded-[8px] border transition-[transform,border-color,background-color] duration-[140ms] ease-[var(--ease-editorial)] ${STYLE[state]} ${
           isActive ? 'ring-2 ring-accent ring-offset-1 ring-offset-surface' : ''
         }`;
         const glyph =

@@ -19,20 +19,20 @@ export function PrintToolbar({ weekKey, view, maskAliases }: { weekKey: string; 
           </Link>
         </div>
         <Link
-          className={`btn btn-sm ${maskAliases ? 'border-accent-border bg-accent-tint text-accent' : ''}`}
+          className={`btn btn-sm btn-pill ${maskAliases ? 'border-accent-border bg-accent-tint text-accent' : ''}`}
           href={href(view, !maskAliases)}
         >
-          {maskAliases ? <EyeOff size={14} strokeWidth={1.6} aria-hidden /> : <Eye size={14} strokeWidth={1.6} aria-hidden />}
+          {maskAliases ? <EyeOff size={14} strokeWidth={1.65} aria-hidden /> : <Eye size={14} strokeWidth={1.65} aria-hidden />}
           Mask Aliases: {maskAliases ? 'ON' : 'OFF'}
         </Link>
       </div>
       <div className="flex items-center gap-2">
-        <Link className="btn btn-sm" href={weekKey === 'live' ? '/weekly?mode=live' : `/weekly/${weekKey}`}>
-          <ArrowLeft size={14} strokeWidth={1.6} aria-hidden />
+        <Link className="btn btn-sm btn-pill" href={weekKey === 'live' ? '/weekly?mode=live' : `/weekly/${weekKey}`}>
+          <ArrowLeft size={14} strokeWidth={1.65} aria-hidden />
           กลับหน้าสรุป
         </Link>
-        <button type="button" className="btn btn-primary btn-sm" onClick={() => window.print()}>
-          <Printer size={14} strokeWidth={1.6} aria-hidden />
+        <button type="button" className="btn btn-primary btn-sm btn-pill" onClick={() => window.print()}>
+          <Printer size={14} strokeWidth={1.65} aria-hidden />
           บันทึกเป็น PDF / พิมพ์
         </button>
       </div>
