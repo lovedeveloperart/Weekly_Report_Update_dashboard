@@ -427,6 +427,9 @@ isOneToOne: false
 "clone_cycle":
 { Args: { "p_deactivate_source"?: boolean,"p_new_name": string,"p_source_cycle_id": string }; Returns: Json
                            },
+"create_comment_with_followup":
+{ Args: { "p_body": string,"p_is_followup": boolean,"p_snapshot_id"?: string,"p_target_id": string,"p_target_type": string,"p_visibility": string,"p_workstream_id"?: string }; Returns: string
+                           },
 "current_user_role":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
@@ -440,6 +443,9 @@ isOneToOne: false
                            },
 "is_deliverable_object_captured":
 { Args: { "p_object_path": string }; Returns: boolean
+                           },
+"mfa_satisfied":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "prepare_weekly_draft":
 { Args: { "p_week_key"?: string }; Returns: Json
