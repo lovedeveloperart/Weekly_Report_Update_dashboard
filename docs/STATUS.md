@@ -3,10 +3,15 @@
 Task 1–16 ใน `plans/2026-12-21-cadence-implementation-plan.md` ทำครบและทดสอบกับ Supabase local แล้ว
 ยังไม่ได้ deploy ขึ้น Supabase cloud / Vercel (ดู `deployment-runbook.md`)
 
-## ค้างไว้ (ยังไม่ทำ)
+## งานค้าง
 
-- เปลี่ยนรหัสผ่านในหน้าบัญชีไม่ถามรหัสเดิม
-- คอมเมนต์ + action item บันทึกไม่เป็น transaction เดียว
-- ไม่มี icon rail 64px ช่วง 1024–1279px
-- Admin เข้า `/weekly` แล้วลงที่ Live เสมอ (ไม่เด้งไป Draft ที่ค้าง) และไม่มีป้ายเตือนวันประชุม
-- เรียงลำดับ Workstream ใช้ปุ่มขึ้น/ลง ไม่ใช่ลากวาง
+กติกาแบ่งงานอยู่ใน `AGENTS.md` งานที่คนละเจ้าของทำพร้อมกันได้
+
+| งาน | เจ้าของ |
+|---|---|
+| เปลี่ยนรหัสผ่านในหน้าบัญชีต้องถามรหัสเดิม | Claude |
+| บันทึกคอมเมนต์ + action item ใน transaction เดียว (RPC ใหม่) | Claude |
+| Admin เข้า `/weekly` แล้วไปที่ Draft ที่ค้าง แทนที่จะลง Live เสมอ | Claude |
+| Icon rail 64px ช่วง 1024–1279px (`app-shell.tsx`) | Gemini |
+| ป้ายเตือนวันประชุมในหน้า Weekly Review | Gemini (อาจต้องขอ prop วันประชุมจาก Claude) |
+| เรียงลำดับ Workstream ด้วยการลากวาง โดยคงปุ่มขึ้น/ลงไว้ | Gemini |
