@@ -1,8 +1,8 @@
 # สถานะงาน (2026-12-24)
 
 Task 1–16 ใน `plans/2026-12-21-cadence-implementation-plan.md` ทำครบและทดสอบกับ Supabase local แล้ว
-Deploy (2026-12-27): สร้างตารางและข้อมูลตัวอย่างบน Supabase cloud แล้ว (migration ถึง `...000007`)
-ยังเหลือตั้งค่า Auth, สร้าง Admin และเชื่อม Vercel (ดู `deployment-runbook.md`)
+Deploy (2026-12-27): ออนไลน์บน Vercel + Supabase cloud แล้ว (migration ถึง `...000007`, มี Admin แล้ว, ข้อมูลตัวอย่างเท่านั้น)
+push เข้า `main` = deploy production อัตโนมัติ ส่วน migration ใหม่ต้องรันบน Supabase เองก่อน
 
 ## งานค้าง
 
