@@ -413,7 +413,7 @@ Week Selector Anatomy:
   - Clicking `[Live · สัปดาห์นี้]` (either in the banner or in the Week Selector) switches seamlessly to live `leadership_visible` items (strictly RLS-enforced), displaying a calm warm-ochre context pill `"Live · สัปดาห์ 2026-W51 (ยังไม่ปิดรอบสรุป)"` and a 1-click `[กลับไปสรุปรอบล่าสุด (W50)]` link.
   - **Cold-Start Fallback**: If zero `published` snapshots exist yet, gracefully renders `Live` mode (`leadership_visible` only) with a calm notice: `"ยังไม่มีสรุปรอบสัปดาห์ที่เผยแพร่ — กำลังแสดงข้อมูลความคืบหน้าปัจจุบัน (Live)"`.
   - **Draft Route Protection**: If a `viewer` navigates directly to `/weekly/[weekKey]` for a `draft` or non-existent week, the server quietly redirects to Latest Published without revealing draft existence.
-- **Admin / Editor Landing**: Always lands on `Live` (or active `Draft` if one is in progress for the current/prior week), with a subtle reminder pill on or after `workspace_settings.weekly_meeting_day` (`พร้อมสรุปรอบสัปดาห์ {week_key} แล้ว`).
+- **Admin / Editor Landing**: Always lands on `Live`, with a subtle reminder pill on or after `workspace_settings.weekly_meeting_day` (`พร้อมสรุปรอบสัปดาห์ {week_key} แล้ว`).
 
 #### B. Executive View Layout Blueprint (Head of Procurement Default)
 
