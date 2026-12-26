@@ -268,3 +268,43 @@ test('2FA: a password alone reaches no data once TOTP is verified', async ({ bro
   await expect(page.getByRole('navigation', { name: 'เมนูหลัก' })).toContainText('Procurement Dashboard');
   await context.close();
 });
+
+test('password: a change needs the current one, a reset link does not', async ({ browser }) => {
+  const email = `pw-${run}@example.local`;
+  const created = await service.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
+  const id = created.data.user!.id;
+  expect((await service.from('profiles').upsert({ id, email, full_name: 'E2E Password', role: 'editor', is_active: true })).error).toBeNull();
+
+  // Enforced by the auth server, not just by the form.
+  const api = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+  await api.auth.signInWithPassword({ email, password: PASSWORD });
+  expect((await api.auth.updateUser({ password: 'hijacked-passphrase-456' })).error).not.toBeNull();
+
+  const next = 'changed-passphrase-456';
+  const page = await signIn(browser, email, PASSWORD);
+  await page.goto('/account');
+  await page.getByLabel('รหัสผ่านปัจจุบัน').fill('not-the-password');
+  await page.getByLabel(/รหัสผ่านใหม่/).fill(next);
+  await page.getByRole('button', { name: 'เปลี่ยนรหัสผ่าน' }).click();
+  await expect(page.getByText('รหัสผ่านปัจจุบันไม่ถูกต้อง')).toBeVisible();
+  await page.getByLabel('รหัสผ่านปัจจุบัน').fill(PASSWORD);
+  await page.getByRole('button', { name: 'เปลี่ยนรหัสผ่าน' }).click();
+  await expect(page.getByText('เปลี่ยนรหัสผ่านแล้ว')).toBeVisible();
+  await page.context().close();
+  await (await signIn(browser, email, next)).context().close();
+
+  // Someone who forgot the password has no current one to give.
+  const admin = await signIn(browser, ADMIN.email, ADMIN.password);
+  const res = await admin.request.post(`/api/admin/users/${id}/reset-link`);
+  expect(res.status()).toBe(200);
+  const link = new URL((await res.json()).activationUrl);
+  await admin.context().close();
+  const reset = await (await browser.newContext()).newPage();
+  await reset.goto(link.pathname + link.search);
+  await reset.getByRole('button', { name: 'ยืนยันการเข้าร่วมและตั้งรหัสผ่าน' }).click();
+  await reset.locator('#new-password').fill('reset-passphrase-789');
+  await reset.locator('#confirm-password').fill('reset-passphrase-789');
+  await reset.getByRole('button', { name: 'บันทึกรหัสผ่านและเข้าใช้งาน' }).click();
+  await reset.waitForURL(/\/weekly/);
+  await reset.context().close();
+});

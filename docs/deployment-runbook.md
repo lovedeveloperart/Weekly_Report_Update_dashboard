@@ -11,6 +11,7 @@
    - `Allow new users to sign up` = **OFF**
    - Email provider = **ON**, `Confirm email` = **ON**
    - `Minimum password length` = **12**
+   - `Require current password` เมื่อเปลี่ยนรหัสผ่าน = **ON** (ไม่กระทบลิงก์เชิญและลิงก์รีเซ็ต)
    - Custom SMTP = **ไม่ตั้งค่า** (ระบบไม่ส่งอีเมลใดๆ)
 3. **Authentication → Multi-Factor** เปิด TOTP (enroll + verify)
 

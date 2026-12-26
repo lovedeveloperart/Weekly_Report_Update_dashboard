@@ -14,6 +14,7 @@ import type { ViewMode } from '@/types/database';
 export function AccountForms({ fullName, defaultView }: { fullName: string; defaultView: ViewMode }) {
   const [name, setName] = useState(fullName);
   const [view, setView] = useState(defaultView);
+  const [currentPassword, setCurrentPassword] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [passwordMessage, setPasswordMessage] = useState('');
@@ -23,9 +24,11 @@ export function AccountForms({ fullName, defaultView }: { fullName: string; defa
     e.preventDefault();
     const parsed = passwordSchema.safeParse(password);
     if (!parsed.success) return setPasswordMessage(parsed.error.issues[0].message);
-    const { error: updateError } = await createBrowserSupabaseClient().auth.updateUser({ password });
-    setPasswordMessage(updateError ? 'เปลี่ยนรหัสผ่านไม่สำเร็จ' : 'เปลี่ยนรหัสผ่านแล้ว');
-    if (!updateError) setPassword('');
+    const { error: updateError } = await createBrowserSupabaseClient().auth.updateUser({ password, current_password: currentPassword });
+    if (updateError) return setPasswordMessage(updateError.code === 'current_password_invalid' ? 'รหัสผ่านปัจจุบันไม่ถูกต้อง' : 'เปลี่ยนรหัสผ่านไม่สำเร็จ');
+    setPasswordMessage('เปลี่ยนรหัสผ่านแล้ว');
+    setCurrentPassword('');
+    setPassword('');
   }
 
   return (
@@ -46,6 +49,7 @@ export function AccountForms({ fullName, defaultView }: { fullName: string; defa
       </EditorialCard>
       <EditorialCard title="เปลี่ยนรหัสผ่าน">
         <form className="space-y-3" onSubmit={changePassword}>
+          <label className="block"><span className="label">รหัสผ่านปัจจุบัน</span><input className="input" type="password" autoComplete="current-password" required value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} /></label>
           <label className="block"><span className="label">รหัสผ่านใหม่ (อย่างน้อย 12 ตัวอักษร)</span><input className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
           <button className="btn">เปลี่ยนรหัสผ่าน</button>
           {passwordMessage ? <span role="status" className="caption ml-2">{passwordMessage}</span> : null}
