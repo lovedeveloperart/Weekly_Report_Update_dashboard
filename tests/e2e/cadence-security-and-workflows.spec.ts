@@ -214,6 +214,15 @@ test('RF-5: a redacted screenshot uploads and loads through a signed URL', async
   await page.context().close();
 });
 
+test('a modal opened inside an animated tab panel covers the whole viewport', async ({ browser }) => {
+  const page = await signIn(browser, ADMIN.email, ADMIN.password);
+  await page.goto('/workstreams/partnership-dashboard');
+  await page.getByRole('button', { name: 'อัปโหลดภาพชิ้นงาน' }).click();
+  // A transform left on an ancestor would make `position: fixed` relative to that ancestor.
+  await expect.poll(() => page.locator('[data-modal]').boundingBox()).toEqual({ x: 0, y: 0, ...page.viewportSize()! });
+  await page.context().close();
+});
+
 /** RFC 6238 code (SHA-1, 30 s, 6 digits) from a base32 secret. */
 function totp(secret: string): string {
   const bits = [...secret.replace(/=+$/, '')].map((c) => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c).toString(2).padStart(5, '0')).join('');

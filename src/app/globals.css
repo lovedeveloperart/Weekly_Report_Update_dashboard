@@ -267,7 +267,7 @@
     animation: cadence-modal-in 260ms var(--ease-fluid) both;
   }
   .motion-panel {
-    animation: cadence-panel-in 240ms var(--ease-fluid) both;
+    animation: cadence-panel-in 240ms var(--ease-fluid) backwards;
   }
   .motion-dock {
     animation: cadence-dock-in 280ms var(--ease-fluid) both;
@@ -440,7 +440,7 @@
     transform: rotate(180deg);
   }
   details.card[open] > :not(summary) {
-    animation: cadence-panel-in 220ms var(--ease-fluid) both;
+    animation: cadence-panel-in 220ms var(--ease-fluid) backwards;
   }
 }
 
